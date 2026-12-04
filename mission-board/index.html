@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Board</title>
+  <meta name="description" content="Mission Board: a medieval to-do list with quill sounds, subquests and optional Notion sync. No login.">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+</head>
+<body>
+  <div class="layout">
+
+    <nav id="sitebar" class="sitebar" hidden></nav>
+
+    <header class="masthead">
+      <h1 class="sign"><span class="sword">⚔</span> Mission Board <span class="sword">⚔</span></h1>
+      <div class="subtitle">~ quests, chores &amp; heroic errands ~</div>
+      <div id="decor" class="decor"></div>
+    </header>
+
+    <!-- ===== Barra izquierda ===== -->
+    <aside class="side left">
+      <div class="box">
+        <h3 class="box-title">Scrolls</h3>
+        <nav id="tabs" class="tabs"></nav>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Options</h3>
+        <ul class="opts">
+          <li><button id="btn-overview" class="link" title="Bird's-eye view of the board">the map</button></li>
+          <li><button id="btn-mute" class="link" title="Mute sounds"></button></li>
+          <li><button id="btn-hide" class="link" title="Hide completed quests">hide done</button></li>
+          <li><a id="home-link" class="link" hidden>back home</a></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Spellbook</h3>
+        <dl class="keys">
+          <dt>Enter</dt><dd>new quest</dd>
+          <dt>Tab</dt><dd>make subquest</dd>
+          <dt>Shift+Tab</dt><dd>unindent</dd>
+          <dt>Ctrl+Enter</dt><dd>complete</dd>
+          <dt>Backspace</dt><dd>burn empty quest</dd>
+        </dl>
+      </div>
+    </aside>
+
+    <!-- ===== Centro ===== -->
+    <main class="board">
+      <section id="overview" class="overview" hidden></section>
+      <article id="scroll" class="parchment">
+        <div class="parchment-body">
+          <div class="scroll-head">
+            <h2 id="scroll-title" class="scroll-title"></h2>
+            <div id="scroll-meta" class="scroll-meta"></div>
+          </div>
+          <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+          <div id="status" class="status"></div>
+          <ul id="tasks" class="tasks root"></ul>
+          <button id="btn-add" class="add-quest">✒ new quest</button>
+        </div>
+      </article>
+    </main>
+
+    <!-- ===== Barra derecha ===== -->
+    <aside class="side right">
+      <div class="box">
+        <h3 class="box-title">Quest Log</h3>
+        <div id="quest-log" class="quest-log"></div>
+      </div>
+      <div class="box" id="blinkies-box" hidden>
+        <h3 class="box-title">Shrine</h3>
+        <div id="blinkies" class="blinkies"></div>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Visitors</h3>
+        <div class="counter-line">you've been here<br><span id="visit-counter" class="counter">000000</span><br>times</div>
+      </div>
+      <div class="badges">
+        <span class="badge b-notion">NOTION<br><b>POWERED</b></span>
+        <a class="badge b-goblin" href="https://3dgoblindev.neocities.org/" target="_top">3D GOBLIN<br><b>DEV</b></a>
+      </div>
+    </aside>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <dialog id="dlg-scroll" class="scroll-dialog">
+    <form method="dialog" id="form-scroll">
+      <h3 class="box-title">Pin a new scroll</h3>
+      <div class="dialog-body">
+        <label>Name
+          <input name="name" placeholder="This week's quests" autocomplete="off">
+        </label>
+        <fieldset>
+          <label><input type="radio" name="type" value="local" checked> Local scroll (no Notion)</label>
+          <label><input type="radio" name="type" value="notion"> Pact with Notion</label>
+        </fieldset>
+        <label class="notion-only">Notion page or block URL / ID
+          <input name="notion" placeholder="https://www.notion.so/.../My-Planner-2fe3deba…" autocomplete="off">
+        </label>
+        <label class="notion-only check-label"><input type="checkbox" name="split" checked> Split by toggles (one scroll per toggle block)</label>
+        <label class="notion-only">Your Notion key <span class="soft">(saved in this browser; each request passes through this site's Cloudflare bridge to reach Notion)</span>
+          <input name="token" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <details class="notion-only howto">
+          <summary>How do I get a key?</summary>
+          <ol>
+            <li>Go to <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener">notion.so/profile/integrations</a> → <b>New integration</b> (internal).</li>
+            <li>Enable <i>Read, Update and Insert content</i> and copy the <b>Internal Integration Secret</b>.</li>
+            <li>On your Notion page: <b>••• → Connections</b> → add the integration. If the page uses synced blocks, connect it to the original pages too (or to their parent page).</li>
+          </ol>
+          <p class="soft">The key only leaves your browser to talk to Notion. Don't use it on shared computers.</p>
+        </details>
+        <button type="button" id="btn-forget" class="notion-only link" hidden>forget the saved key</button>
+        <p class="notion-only small" id="notion-warning"></p>
+        <menu>
+          <button value="cancel" formnovalidate class="link">cancel</button>
+          <button value="ok" class="seal">✦ Pin it ✦</button>
+        </menu>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js?v=3"></script>
+  <script src="notion.js?v=3"></script>
+  <script src="sound.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

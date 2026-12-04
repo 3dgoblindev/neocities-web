@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <title>Frogs 🐸</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+    }
+
+    img {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* barra del navegador en móvil */
+      object-fit: contain; /* usa 'cover' si quieres que recorte */
+      cursor: pointer;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <img id="frogImg" src="Images/frogs/frog1.webp" alt="frog">
+  <a href="more.html" style="position:fixed;top:10px;left:10px;color:#b3ffcc;font-family:monospace;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:6px;text-decoration:none;">← back</a>
+
+  <script>
+    const frogs = [
+      "Images/frogs/frog1.webp",
+      "Images/frogs/frog2.webp",
+      "Images/frogs/frog3.webp"
+    ];
+
+    let current = 0;
+    const img = document.getElementById("frogImg");
+
+    img.addEventListener("click", () => {
+      current = (current + 1) % frogs.length;
+      img.src = frogs[current];
+    });
+  </script>
+
+</body>
+</html>

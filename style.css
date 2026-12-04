@@ -1,0 +1,116 @@
+/* --- GLOBAL --- */
+body {
+  background-color: #1e1f1c;
+  color: #cce0c1;
+  font-family: 'Courier New', monospace;
+  background-image: url('Images/bg.png');
+  background-repeat: repeat;
+  padding: 20px;
+  margin: 0;
+  background-size: 300px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+header {
+  text-align: center;
+  background-color: rgba(40, 60, 42, 0.8);
+  border: 2px solid #6c8c67;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+.left, .right {
+  width: 20%;
+  background-color: rgba(50, 70, 52, 0.8);
+  padding: 10px;
+  border: 1px solid #6c8c67;
+  border-radius: 10px;
+}
+
+.center {
+  width: 60%;
+  background-color: rgba(40, 60, 42, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px dashed #7bbf7a;
+}
+
+a {
+  color: #b3ffcc;
+  text-decoration: none;
+}
+a:hover {
+  color: #eaffea;
+  background-color: #325d34;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  border: 3px ridge #6f8c6a;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #3e5e41;
+}
+
+@keyframes scrollBackground {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+body {
+  animation: scrollBackground 15s linear infinite;
+}
+
+.footer {
+  background-color: rgba(40, 60, 42, 0.8); /* mismo fondo que el header y el center */
+  border: 2px dashed #7bbf7a;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+  color: #cce0c1;
+  box-shadow: 0 0 10px #3e5e41;
+  text-shadow: 1px 1px 2px #000;
+}
+
+
+.footer h2 {
+  font-size: 1.5em;
+  margin-bottom: 1em;
+}
+
+.footer .gifs {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+.footer .gifs img {
+  max-height: 100px;
+  width: auto;          /* Añadido para mantener la proporción */
+  border-radius: 10px;
+  box-shadow: 0 0 10px black;
+  transition: transform 0.3s ease;
+}
+
+.footer .gifs img:hover {
+  transform: scale(1.1);
+}
+

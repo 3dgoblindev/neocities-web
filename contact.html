@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - 3DGoblinDev</title>
+  <meta name="description" content="Contact Arturo Cáceres (3DGoblinDev) for small commissions, one-off projects, prototypes, tabletop games, jams or just a chat about games.">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <style>
+    /* ===== CONTACT PAGE EXTRAS ===== */
+
+    /* Fuerza una columna en todos los tamaños */
+    .contact-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Bloque genérico con fondo */
+    .contact-block {
+      background-color: rgba(15, 25, 15, 0.92);
+      border: 1px solid #3a5a3d;
+      border-radius: 10px;
+      padding: 20px 20px;
+    }
+
+    /* Texto intro */
+    .intro-text {
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #ffffff;
+      line-height: 1.8;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    /* Chip de disponibilidad */
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(20, 50, 22, 0.85);
+      border: 1px solid #3a8a3d;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 1px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .availability::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4adf4a;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px #4adf4a;
+    }
+
+    /* Links de contacto */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 14px;
+      background-color: rgba(25, 40, 25, 0.95);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      transition: border-color 0.15s, background-color 0.15s;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .contact-link:hover {
+      border-color: #7bbf7a;
+      background-color: rgba(30, 55, 32, 0.95);
+      color: #b3ffcc;
+      padding: 12px 14px;
+    }
+
+    .contact-link-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background-color: rgba(25, 45, 25, 0.8);
+      border: 1px solid #3a5a3d;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .contact-link-label {
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    /* Fila de CVs */
+    .cv-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* FAQ accordion */
+    .faq-item {
+      background-color: rgba(20, 35, 20, 0.95);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .faq-item:last-child { margin-bottom: 0; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: 'Courier New', monospace;
+      font-size: clamp(0.85rem, 2.3vw, 0.92rem);
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.5px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      transition: background-color 0.15s;
+      min-height: 48px;
+    }
+
+    .faq-q:hover { background-color: rgba(40, 70, 42, 0.4); }
+
+    .faq-icon {
+      font-size: 1rem;
+      color: #7bbf7a;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    .faq-a-inner {
+      padding: 0 16px 14px;
+      border-top: 1px dashed #2e4e30;
+      font-size: clamp(0.85rem, 2.3vw, 0.92rem);
+      color: #ffffff;
+      line-height: 1.75;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .faq-a-inner a { color: #b3ffcc; }
+
+    /* Info label con fondo para que siempre se lea */
+    .info-label {
+      font-size: clamp(0.78rem, 2.2vw, 0.85rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .info-label.highlight {
+      color: #b3ffcc;
+      text-shadow: 0 0 8px rgba(123, 191, 122, 0.4), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      border-bottom: 1px dashed #4a7a4d;
+      display: inline-block;
+      padding-bottom: 3px;
+      margin-bottom: 12px;
+    }
+
+    /* Texto dentro de bloques con fondo */
+    .block-text {
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #ffffff;
+      line-height: 1.75;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-top: 8px;
+    }
+
+    /* Botón email destacado */
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: clamp(0.85rem, 2.5vw, 0.9rem);
+      font-weight: bold;
+      color: #ffffff;
+      background-color: rgba(37, 58, 39, 0.9);
+      border: 1px solid #3a6a3d;
+      border-radius: 4px;
+      padding: 10px 18px;
+      letter-spacing: 1px;
+      transition: all 0.15s;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      min-height: 44px;
+      text-decoration: none;
+    }
+
+    .email-btn:hover {
+      background-color: #325d34;
+      border-color: #7bbf7a;
+      box-shadow: 0 0 8px rgba(80,180,90,0.4);
+      color: #b3ffcc;
+      padding: 10px 18px;
+    }
+
+    /* Card-link override para CVs */
+    .card-link {
+      font-size: clamp(0.85rem, 2.5vw, 0.9rem);
+      font-weight: bold;
+      color: #ffffff;
+      background-color: rgba(37, 58, 39, 0.9);
+      border: 1px solid #3a6a3d;
+      border-radius: 4px;
+      padding: 8px 16px;
+      letter-spacing: 1px;
+      transition: all 0.15s;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      background-color: #325d34;
+      border-color: #7bbf7a;
+      box-shadow: 0 0 6px rgba(80,180,90,0.5);
+      color: #b3ffcc;
+      padding: 8px 16px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 600px) {
+      .contact-block {
+        padding: 16px 14px;
+      }
+      .cv-row {
+        flex-direction: column;
+      }
+      .cv-row .card-link {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+    <a href="contact.html" class="active">✉️ Contact</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="page">
+
+  <div class="page-title">
+    <h1>Get in touch</h1>
+    <p>I read everything and reply to most things</p>
+  </div>
+
+  <div class="contact-col">
+
+    <!-- Disponibilidad + intro -->
+    <div class="contact-block">
+      <div class="availability">Open to commissions</div>
+      <p class="intro-text">
+        Got a small commission, a one-off project, a jam to team up on, or just want to say hi? Reach out through any of these channels. I'm mostly focused on finishing my own game right now, but my inbox is open.
+      </p>
+    </div>
+
+    <!-- Links de contacto -->
+    <div class="contact-block">
+      <div class="info-label highlight">📡 Find me here</div>
+      <div class="contact-links">
+        <a href="mailto:3dgoblindev@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <span class="contact-link-label">3dgoblindev@gmail.com</span>
+        </a>
+        <a href="https://linktr.ee/3dgoblindev" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🌿</span>
+          <span class="contact-link-label">Linktree — all socials</span>
+        </a>
+        <a href="https://github.com/3dgoblindev" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🐙</span>
+          <span class="contact-link-label">GitHub — 3dgoblindev</span>
+        </a>
+        <a href="https://3dgoblindev.itch.io" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🎮</span>
+          <span class="contact-link-label">itch.io — 3dgoblindev</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mejor forma de contacto -->
+    <div class="contact-block">
+      <div class="info-label highlight">✉️ Best way to reach me</div>
+      <p class="block-text">
+        Just send me an email directly 🫡, it's the fastest and most reliable way to get in touch. I usually reply within a couple of days.
+      </p>
+      <p class="block-text">
+        We can also sit and talk for a bit in a meeting! Check out my availability and choose a time that works for you.
+      </p>
+      <a href="mailto:3dgoblindev@gmail.com" class="email-btn">📧 3dgoblindev@gmail.com</a> 
+      <a href="https://calendar.app.google/zZorhLkLyjZzkLSZA" class="card-link">📞 Book a call</a>
+    </div>
+
+    <!-- CVs -->
+    <div class="contact-block">
+      <div class="info-label highlight">📄 Download my CV</div>
+      <div class="cv-row">
+        <a href="pdfs/GAME DESIGNER CV.pdf" target="_blank" class="card-link">Game Designer CV</a>
+        <a href="pdfs/GAMEPLAY PROGRAMMER & GAME DESIGNER.pdf" target="_blank" class="card-link">Programmer CV</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="contact-block">
+      <div class="info-label highlight">❓ FAQ</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you take commissions? <span class="faq-icon">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Yes! Small commissions and one-off projects: digital games, tabletop / print-and-play, educational games, and design consultations. I'm mostly focused on finishing my own game, so I keep it to a few projects at a time. Just reach out and we'll figure out if it's a good fit.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are you open to full-time roles? <span class="faq-icon">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            I'm not actively looking right now, since I'm focused on finishing my own game, but I'm happy to hear about interesting roles. I've just finished my MA in Game Design (ESADA), and I'm especially drawn to design and gameplay programming positions.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What engines do you work with? <span class="faq-icon">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Unreal Engine 5, Godot, Unity, and Narrat primarily. For tabletop I use Photoshop and the good old pen and paper. I'm fast at picking up new tools when a project calls for it.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does a commission take? <span class="faq-icon">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Depends a lot on scope. A simple prototype can be done in 1–2 weeks, a fuller small game usually 4–8 weeks. The best first step is a short conversation about what you have in mind.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you do game jams? <span class="faq-icon">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Constantly. Check my <a href="https://3dgoblindev.itch.io" target="_blank">itch.io</a> for the latest. I'm also open to teaming up. Reach out if you're looking for a designer/programmer for a jam.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /contact-col -->
+
+</main>
+
+
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>

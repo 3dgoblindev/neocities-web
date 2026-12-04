@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-T-Texts - fancy retro text maker - 3DGoblinDev</title>
+<meta name="description" content="T-T-Texts: make loud retro titles and logos in your browser. One-click style gallery (chrome, 3D extrusion, neon glow, flames, glitter, marble, halftone…), WordArt-style warps (arch, wave, inflate, perspective, fan), outlines, bevels and shadows. Export transparent PNG or an animated GIF.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🅰️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Audiowide&family=Bangers&family=Black+Ops+One&family=Bowlby+One&family=Bungee&family=Chango&family=Cinzel+Decorative:wght@400;700;900&family=Creepster&family=Faster+One&family=Fredoka:wght@400;700&family=Lilita+One&family=Lobster&family=Luckiest+Guy&family=Monoton&family=Orbitron:wght@400;700;900&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Press+Start+2P&family=Righteous&family=Rubik+Mono+One&family=Rye&family=Shrikhand&family=Sigmar+One&family=Special+Elite&family=Titan+One&family=Ultra&family=UnifrakturMaguntia&family=VT323&family=Bungee+Shade&family=Bungee+Inline&family=Nosifer&family=Metal+Mania&family=New+Rocker&family=Fascinate+Inline&family=Ewert&family=Rampart+One&family=Frijole&family=Henny+Penny&family=Londrina+Solid:wght@400;900&family=Racing+Sans+One&family=Russo+One&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;700&family=Wallpoet&family=Rubik+Wet+Paint&family=Rubik+Puddles&family=Mountains+of+Christmas:wght@400;700&family=Eater&family=Butcherman&family=Cherry+Bomb+One&family=Zen+Dots&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools-theme/win98.css">
+<style>
+  @font-face { font-family: 'Orange Juice'; src: url('../Fonts/orange_juice.ttf') format('truetype'); font-display: swap; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; background: #fff; box-shadow: var(--sunken); }
+  .gallery button { margin: 0; padding: 2px; min-height: 0; background: #fff; box-shadow: none; outline: 1px solid #d0d0d0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .gallery button:hover { outline: 1px solid #000080; }
+  .gallery button.on { outline: 2px solid #000080; background: #dde6ff; }
+  .gallery button:active { padding: 2px; }
+  .gallery canvas { width: 100%; height: 46px; object-fit: contain; display: block; }
+  #gallery { max-height: 340px; overflow-y: auto; align-content: start; }
+  .gallery span { font-size: 10px; line-height: 1.1; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .warps canvas { height: 30px; }
+  .texpool { grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .texpool button { padding: 1px; }
+  .texpool { max-height: 236px; overflow-y: auto; align-content: start; }
+  .texpool canvas, .texpool img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; image-rendering: pixelated; display: block; }
+  .thanks { margin-top: 4px; font-size: 11.5px; }
+  .thanks a { color: #000080; font-weight: bold; }
+  .checks { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .checks label { display: flex; align-items: center; gap: 4px; }
+  .colors-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  #text { height: 54px; }
+  .lock { border: 0; background: none; padding: 0 2px; margin-left: 3px; cursor: pointer; font-size: 12px; line-height: 1; opacity: 0.35; vertical-align: middle; filter: grayscale(1); }
+  .lock:hover { opacity: 0.8; }
+  .lock.on { opacity: 1; filter: none; }
+  #phraseBox { margin: 4px 0 6px; } #phraseBox summary { cursor: pointer; font-size: 12px; } #phrases { width: 100%; box-sizing: border-box; margin-top: 4px; font: 12px monospace; }
+  .tool-stage.dark { background: #1b1b1b; }
+  /* phones: the preview sits on top and stays there while you scroll through the controls */
+  @media (max-width: 880px) {
+    .tool-view { order: -1; position: sticky; top: 0; z-index: 30; background: var(--face); padding: 2px 0 4px; box-shadow: 0 2px 0 var(--sh); }
+    .tool-toolbar { flex-wrap: nowrap; overflow-x: auto; gap: 4px 8px; padding-bottom: 4px; white-space: nowrap; }
+    .tool-toolbar > span[style] { display: none; }
+    .tool-stage { min-height: 0; height: 30vh; padding: 6px; }
+    .tool-stage.fit canvas { max-height: calc(30vh - 14px); }
+    .tool-status { font-size: 11px; margin-top: 2px; }
+    #gallery { max-height: 240px; }
+    .lock { font-size: 16px; padding: 2px 4px; }
+    .tool-panel button, .tool-panel select { min-height: 30px; }
+    input[type=range] { min-height: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="tool-head">
+  <div class="win-title"><span class="ico">A</span><span class="ttl">T-T-Texts - [Untitled.ttx]</span><span class="win-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+  <nav class="tool-nav">
+    <a class="tool-back" href="../more.html">back to the tools</a>
+    <a href="../index.html">home</a>
+    <a href="../portfolio.html">portfolio</a>
+    <a href="../library/">grimoire</a>
+    <a href="../more.html">more</a>
+    <a href="../ascii-mosaic/">ascii mosaic</a>
+    <a href="../dither/">dither engraver</a>
+    <a href="../colors/">choosing colors</a>
+    <a class="here" aria-current="page">t-t-texts</a>
+    <a href="../contact.html">contact</a>
+  </nav>
+  <div class="inner">
+    <h1 class="tool-title"><canvas id="hero" title="click me" aria-label="T-T-Texts"></canvas></h1>
+    <div class="tool-sub"><b>Insert → Picture → Loud Letters.</b> Type something, pick a style from the gallery, bend it, and take it home as a transparent PNG or an animated GIF. Click the logo for another look.
+      <div class="thanks">♥ Mega inspired by <a href="https://www.makewordart.com/" target="_blank" rel="noopener">makewordart.com</a> and <a href="https://cooltext.com/" target="_blank" rel="noopener">cooltext.com</a>. Thank you both for being awesome! Textures from hekate2's <a href="https://hekate2.github.io/website-tools/archive/backgrounds.html" target="_blank" rel="noopener">Background Archive</a>.</div></div>
+  </div>
+</header>
+
+<div class="tool-app">
+<aside class="tool-panel" id="panel">
+
+  <fieldset class="sect">
+    <legend><span class="n">01</span>Text</legend>
+    <textarea id="text" spellcheck="false" aria-label="Text">Fancy Text</textarea>
+    <div class="row"><button type="button" id="rndText" title="Put a random phrase in the text box">🎲 random text</button><button type="button" id="rndAll" title="Random text and random style">🎲 random everything</button></div>
+    <details id="phraseBox"><summary>my phrase list</summary>
+      <textarea id="phrases" spellcheck="false" rows="5" aria-label="My phrase list" placeholder="One phrase per line. When this list has something, the random text buttons pick from it instead of the built-in phrases. Saved in this browser."></textarea>
+    </details>
+    <div class="f"><span class="k">Font</span><select id="font"></select></div>
+    <div class="f"><span class="k">Own font</span><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></div>
+    <div class="f"><span class="k">Weight</span><select id="weight"><option value="400">Regular</option><option value="700">Bold</option><option value="900">Black</option></select>
+      <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="italic"> italic</label>
+      <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="caps"> CAPS</label></div>
+    <div class="f"><span class="k">Size px</span><input type="range" id="size" min="20" max="300" step="1" value="120" data-min="8" data-max="800"></div>
+    <div class="f"><span class="k">Letter spacing</span><input type="range" id="spacing" min="-0.2" max="0.8" step="0.01" value="0" data-min="-1" data-max="4"></div>
+    <div class="f"><span class="k">Line height</span><input type="range" id="lineH" min="0.6" max="2" step="0.01" value="1.05" data-min="0.2" data-max="5"></div>
+    <div class="f"><span class="k">Align</span><select id="align"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+    <div class="f"><span class="k">Slant</span><input type="range" id="skew" min="-0.6" max="0.6" step="0.01" value="0" data-min="-2" data-max="2"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">02</span>Style Gallery</legend>
+    <div class="f"><span class="k">Collection</span><select id="galSet">
+      <option value="all">All styles</option>
+      <option value="og">OG WordArt</option>
+      <option value="christmas">Christmas</option>
+      <option value="monster">Monster</option>
+      <option value="fire">Fire</option>
+      <option value="scifi">Sci-fi</option>
+      <option value="girly">Girly</option>
+      <option value="classic">Office 97 vibes</option>
+      <option value="logo">Logo shop</option>
+      <option value="mine">Goblin originals</option></select></div>
+    <div class="gallery" id="gallery"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">03</span>Randomizer</legend>
+    <div class="f"><span class="k">Shuffle</span><span class="checks">
+      <label><input type="checkbox" id="rndFont" checked> font</label>
+      <label><input type="checkbox" id="rndFill" checked> fill</label>
+      <label><input type="checkbox" id="rndFx" checked> effects</label>
+      <label><input type="checkbox" id="rndShape"> shape</label></span></div>
+    <div class="f"><span class="k">Fill kinds</span><span class="checks">
+      <label><input type="checkbox" id="rndSolid" checked> solid</label>
+      <label><input type="checkbox" id="rndGrad" checked> gradient</label>
+      <label><input type="checkbox" id="rndTex" checked> texture</label></span></div>
+    <div class="f"><span class="k">Textures from</span><select id="rndTexSrc">
+      <option value="shown">Category shown in Fill</option>
+      <option value="any">Whole archive</option></select></div>
+    <div class="f"><span class="k">Colours</span><select id="rndCol">
+      <option value="harmony">New random harmony</option>
+      <option value="palette">From Choosing Colors</option>
+      <option value="keep">Keep my colours</option></select></div>
+    <div class="row"><button type="button" id="rndBtn">🎲 randomize</button><button type="button" id="rndUndo" disabled>↶ back</button></div>
+    <div class="hint">or press the <b>spacebar</b> (when you're not typing). <b>back</b> walks through the previous looks</div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">04</span>Shape</legend>
+    <div class="gallery warps" id="warpGallery"></div>
+    <div class="f"><span class="k">Warp</span><select id="warp"></select></div>
+    <div class="f"><span class="k">Bend</span><input type="range" id="warpAmt" min="-1" max="1" step="0.01" value="0.5" data-min="-3" data-max="3"></div>
+    <div class="f"><span class="k">Waves</span><input type="range" id="warpFreq" min="0.25" max="4" step="0.05" value="1" data-min="0.05" data-max="20"></div>
+    <div class="f"><span class="k">Wave phase °</span><input type="range" id="warpPhase" min="0" max="360" step="1" value="0" data-min="-3600" data-max="3600"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">05</span>Fill</legend>
+    <div class="f"><span class="k">Fill</span><select id="fill">
+      <option value="solid">Solid colour</option>
+      <option value="gradient">Gradient</option>
+      <option value="chrome">Chrome (sky / horizon / ground)</option>
+      <option value="rainbow">Rainbow</option>
+      <option value="stripes">Stripes</option>
+      <option value="checker">Checkerboard</option>
+      <option value="halftone">Halftone dots</option>
+      <option value="glitter">Glitter</option>
+      <option value="stone">Stone (noise)</option>
+      <option value="marble">Marble</option>
+      <option value="fire">Fire</option>
+      <option value="plasma">Plasma</option>
+      <option value="image">Image texture</option>
+    </select></div>
+    <div class="f"><span class="k">Colours</span><span class="colors-row">
+      <input type="color" id="c1" value="#fff27a" aria-label="Colour 1"><input type="color" id="c2" value="#ff9a1f" aria-label="Colour 2"><input type="color" id="c3" value="#ff2d7a" aria-label="Colour 3"><input type="color" id="c4" value="#5a0fa0" aria-label="Colour 4"></span></div>
+    <div class="f"><span class="k">Gradient stops</span><select id="stops"><option value="2">2 colours</option><option value="3" selected>3 colours</option><option value="4">4 colours</option></select></div>
+    <div class="f"><span class="k">From palette</span><select id="palPick"><option value="">— Choosing Colors —</option></select></div>
+    <div class="hint" id="palHint">takes the palette open in <a href="../colors/" target="_blank">Choosing Colors</a> (or one of your saved ones) as colours 1–4</div>
+    <div class="f"><span class="k">Angle °</span><input type="range" id="angle" min="0" max="360" step="1" value="0"></div>
+    <div class="f"><span class="k">Per line</span><input type="checkbox" id="perLine" checked><span class="hint" style="margin:0">gradients restart on every line</span></div>
+    <div class="f"><span class="k">Texture scale</span><input type="range" id="texScale" min="0.2" max="4" step="0.05" value="1" data-min="0.05" data-max="20"></div>
+    <div class="f"><span class="k">Texture seed</span><input type="range" id="seed" min="1" max="99" step="1" value="7" data-max="99999"></div>
+    <div class="f"><span class="k">Texture pool</span><select id="texCat" aria-label="Texture category"></select></div>
+    <div class="gallery texpool" id="texPool"></div>
+    <div class="hint" id="texCredit">old-web backgrounds from the <a href="https://hekate2.github.io/website-tools/archive/backgrounds.html" target="_blank" rel="noopener">Background Archive</a> by hekate2, which keeps the grsites.com collection alive. thank you!</div>
+    <div class="f"><span class="k">Image fit</span><select id="imgFit"><option value="tile">Tile (repeat)</option><option value="cover">Cover the text</option></select></div>
+    <div class="f" id="imgRow"><span class="k">Add your own</span><input type="file" id="texFile" accept="image/*" multiple></div>
+    <div class="hint">or drop / paste pictures anywhere: they join the pool (for this visit only). <b>Texture scale</b> resizes the tiles</div>
+    <div class="f"><span class="k">Hue shift °</span><input type="range" id="hue" min="0" max="360" step="1" value="0" data-min="-3600" data-max="3600"></div>
+    <div class="f"><span class="k">Fill opacity</span><input type="range" id="faceOp" min="0" max="1" step="0.01" value="1"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">06</span>Shine &amp; Bevel</legend>
+    <div class="f"><span class="k">Gloss</span><input type="range" id="gloss" min="0" max="1" step="0.01" value="0"></div>
+    <div class="f"><span class="k">Shine band</span><input type="range" id="shine" min="0" max="1" step="0.01" value="0"></div>
+    <div class="f"><span class="k">Shine position</span><input type="range" id="shinePos" min="-0.3" max="1.3" step="0.01" value="0.3" data-min="-5" data-max="5"></div>
+    <div class="f"><span class="k">Bevel</span><input type="range" id="bevel" min="0" max="1" step="0.01" value="0" data-max="3"></div>
+    <div class="f"><span class="k">Bevel size</span><input type="range" id="bevelSize" min="1" max="40" step="0.5" value="8" data-max="200"></div>
+    <div class="f"><span class="k">Bevel shape</span><select id="bevelStyle"><option value="round">Pillow</option><option value="chisel">Chisel</option></select></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">07</span>Outline</legend>
+    <div class="f"><span class="k">Inner line</span><input type="range" id="ol1" min="0" max="30" step="0.5" value="0" data-max="200"><input type="color" id="ol1C" value="#000000" aria-label="Inner line colour"></div>
+    <div class="f"><span class="k">Outer line</span><input type="range" id="ol2" min="0" max="30" step="0.5" value="0" data-max="200"><input type="color" id="ol2C" value="#ffffff" aria-label="Outer line colour"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">08</span>3D &amp; Shadow</legend>
+    <div class="f"><span class="k">3D type</span><select id="exMode"><option value="block">Solid block</option><option value="echo">Echo layers</option></select></div>
+    <div class="f"><span class="k">3D depth</span><input type="range" id="exDepth" min="0" max="80" step="1" value="0" data-max="400"></div>
+    <div class="f"><span class="k">3D angle °</span><input type="range" id="exAngle" min="0" max="360" step="1" value="45" data-min="-3600" data-max="3600"></div>
+    <div class="f"><span class="k">Near / far</span><input type="color" id="exC" value="#7a1a8c" aria-label="3D near colour"><input type="color" id="exC2" value="#22042e" aria-label="3D far colour"></div>
+    <div class="f"><span class="k">Echo layers</span><input type="range" id="exBands" min="2" max="10" step="1" value="4" data-max="40"></div>
+    <div class="f"><span class="k">Shadow</span><input type="range" id="shOp" min="0" max="1" step="0.01" value="0"><input type="color" id="shC" value="#000000" aria-label="Shadow colour"></div>
+    <div class="f"><span class="k">Shadow x</span><input type="range" id="shX" min="-60" max="60" step="1" value="8" data-min="-500" data-max="500"></div>
+    <div class="f"><span class="k">Shadow y</span><input type="range" id="shY" min="-60" max="60" step="1" value="10" data-min="-500" data-max="500"></div>
+    <div class="f"><span class="k">Shadow blur</span><input type="range" id="shBlur" min="0" max="60" step="1" value="12" data-max="300"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">09</span>Glow, Flames &amp; Sparkles</legend>
+    <div class="f"><span class="k">Glow</span><input type="range" id="glow" min="0" max="60" step="1" value="0" data-max="300"><input type="color" id="glowC" value="#00e5ff" aria-label="Glow colour"></div>
+    <div class="f"><span class="k">Glow strength</span><input type="range" id="glowStr" min="0" max="3" step="0.05" value="1" data-max="10"></div>
+    <div class="f"><span class="k">Flames</span><input type="range" id="flames" min="0" max="1.5" step="0.01" value="0" data-max="4"></div>
+    <div class="f"><span class="k">Flame time</span><input type="range" id="flameT" min="0" max="1" step="0.01" value="0" data-min="-100" data-max="100"></div>
+    <div class="f"><span class="k">Flame pixels</span><input type="range" id="flamePix" min="1" max="12" step="1" value="1" data-max="40"></div>
+    <div class="hint">1 = smooth fire, more = chunky pixel fire like an old GIF</div>
+    <div class="f"><span class="k">Flame randomness</span><input type="range" id="flameRand" min="0" max="1" step="0.01" value="0.35" data-max="3"></div>
+    <div class="f"><span class="k">Flame spacing</span><input type="range" id="flameGap" min="0.3" max="3" step="0.05" value="1" data-min="0.1" data-max="10"></div>
+    <div class="hint">spacing = distance between pixel-fire tongues (lower = closer together)</div>
+    <div class="f"><span class="k">Flame hue °</span><input type="range" id="flameHue" min="0" max="360" step="1" value="0" data-min="-3600" data-max="3600"></div>
+    <div class="f"><span class="k">Sparkles</span><input type="range" id="sparkles" min="0" max="40" step="1" value="0" data-max="400"><input type="color" id="sparkC" value="#ffffff" aria-label="Sparkle colour"></div>
+    <div class="f"><span class="k">Sparkle size</span><input type="range" id="sparkSize" min="0.2" max="3" step="0.05" value="1" data-max="10"></div>
+    <div class="f"><span class="k">Twinkle</span><input type="range" id="twinkle" min="0" max="1" step="0.01" value="0" data-min="-100" data-max="100"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">10</span>Animate</legend>
+    <div class="f"><span class="k">Quick loop</span><select id="animPreset">
+      <option value="">— pick one —</option>
+      <option value="wave">Rolling wave</option>
+      <option value="shine">Shine sweep</option>
+      <option value="hue">Colour cycle</option>
+      <option value="glow">Glow pulse</option>
+      <option value="flames">Flame flicker</option>
+      <option value="twinkle">Twinkle</option>
+      <option value="bounce">Bend bounce</option>
+      <option value="spin3d">Swinging 3D</option>
+    </select></div>
+    <div class="hint">loads a ready-made animation below (and turns on the effect it needs). press <b>▶ preview</b>, then <b>export gif</b></div>
+    <div id="animBox"></div>
+  </fieldset>
+
+  <fieldset class="sect closed">
+    <legend><span class="n">11</span>Readme</legend>
+    <p class="readme">Pick a <b>style</b> in the gallery: it sets the font, fill, lines, 3D, shadow and effects in one click (your text and size stay). Then tweak anything below it.</p>
+    <p class="readme"><b>Randomizer</b> shuffles the font, the fill (solid, gradient or texture) and the effects, each one only if ticked. Spacebar rolls again, <b>back</b> undoes.</p>
+    <p class="readme"><b>Shape</b> bends the whole text like a sheet of rubber. <b>Fill</b> paints the letters: gradients, chrome, textures or your own image. <b>Outline</b> adds two lines around them, <b>3D</b> pushes them back as a solid block or stacked echo copies.</p>
+    <p class="readme">The result is a <b>transparent PNG</b> cropped to the letters (save it, or copy it with Ctrl+C and paste it anywhere). <b>Animate</b> moves any slider over time and exports a looping GIF: GIFs only have on/off transparency, so for soft glows pick a background colour.</p>
+    <p class="readme">Sliders go further if you type a number (↑/↓ to nudge, Shift for ×10). Nothing is uploaded: it all runs here, in your browser.</p>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">12</span>Credits &amp; Thanks</legend>
+    <p class="readme">T-T-Texts is a love letter to two great sites: <a href="https://www.makewordart.com/" target="_blank" rel="noopener"><b>makewordart.com</b></a>, which brought the WordArt gallery back to the browser, and <a href="https://cooltext.com/" target="_blank" rel="noopener"><b>cooltext.com</b></a>, the logo generator that has been making the web louder for decades. This tool is mega inspired by both. Thank you for being awesome! (The styles, names and code here are my own.)</p>
+    <p class="readme">The texture pool comes from the <a href="https://hekate2.github.io/website-tools/archive/backgrounds.html" target="_blank" rel="noopener"><b>Background Archive</b></a> of hekate2's <a href="https://hekate2.github.io/website-tools/index.html" target="_blank" rel="noopener">website-tools</a>, which preserves the classic web 1.0 backgrounds of grsites.com after that site shut down in 2021. Categories and file names are kept as in the archive.</p>
+  </fieldset>
+</aside>
+
+<main class="tool-view">
+  <div class="tool-toolbar">
+    <label>zoom <select id="zoom" style="flex:none;width:auto"><option value="fit">fit</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option></select></label>
+    <label>padding <input type="number" class="num" id="pad" value="16" min="0" max="2000" style="width:52px"></label>
+    <label><input type="checkbox" id="bgOn"> background <input type="color" id="bgC" value="#ffffff" aria-label="Background colour"></label>
+    <label><input type="checkbox" id="darkStage"> dark desk</label>
+    <span style="flex:1"></span>
+    <button type="button" id="rndTop" title="Random font, fill and effects (spacebar)">🎲 random style</button>
+    <button type="button" id="savePng">save png</button>
+    <button type="button" id="copyPng" title="Copy the image (Ctrl+C)">copy png</button>
+  </div>
+  <div id="stage" class="tool-stage fit"><canvas id="out" width="10" height="10"></canvas></div>
+  <div id="status" class="tool-status"><span class="msg">loading fonts…</span><span id="dims">0 × 0 px</span><span id="tms">— ms</span></div>
+</main>
+</div>
+<div id="drop">drop a texture!</div>
+
+<div class="start-menu" id="startMenu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="../more.html">🧰 More tools</a>
+  <hr>
+  <a href="../colors/">🎨 Choosing Colors</a>
+  <a href="../dither/">▒ Dither Engraver</a>
+  <a href="../ascii-mosaic/">▓ ASCII Mosaic</a>
+  <hr>
+  <a href="../portfolio.html">💼 Portfolio</a>
+  <a href="../library/">📚 Grimoire</a>
+  <a href="../contact.html">✉ Contact</a>
+</div>
+<div class="taskbar">
+  <button type="button" class="start" id="startBtn"><i></i>Start</button>
+  <button type="button" class="task" tabindex="-1">🅰 T-T-Texts</button>
+  <span class="tray" id="clock">--:--</span>
+</div>
+
+<script src="../tools-theme/tool-ui.js"></script>
+<script src="../tools-theme/animate.js"></script>
+<script src="../tools-theme/palette-link.js"></script>
+<script src="textures/list.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { numVal, setVal, status } = ToolUI;
+
+/* =====================================================================
+   small helpers
+   ===================================================================== */
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const rgbHex = c => '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+const mixRgb = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const mixHex = (a, b, t) => rgbHex(mixRgb(hexRgb(a), hexRgb(b), t));
+const rgba = (h, a) => { const c = hexRgb(h); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
+function canvasOf(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
+function rng(seed) { let a = seed | 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// value noise, optionally periodic (for seamless loops)
+function hash2(x, y, s) { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 982451653)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function vnoise(x, y, s, py) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const y0 = py ? ((yi % py) + py) % py : yi, y1 = py ? (((yi + 1) % py) + py) % py : yi + 1;
+  const a = hash2(xi, y0, s), b = hash2(xi + 1, y0, s), c = hash2(xi, y1, s), d = hash2(xi + 1, y1, s);
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, s, oct = 4, py = 0) {
+  let t = 0, amp = 0.5, f = 1, norm = 0;
+  for (let i = 0; i < oct; i++) { t += amp * vnoise(x * f, y * f, s + i * 31, py ? py * f : 0); norm += amp; amp *= 0.5; f *= 2; }
+  return t / norm;
+}
+// 256-entry colour ramp through evenly spaced stops
+function ramp(hexes, cyclic) {
+  const cs = hexes.map(hexRgb); if (cyclic) cs.push(cs[0]);
+  const lut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255 * (cs.length - 1), k = Math.min(cs.length - 2, Math.floor(t)), f = t - k;
+    const c = cs.length > 1 ? mixRgb(cs[k], cs[k + 1], f) : cs[0];
+    lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2];
+  }
+  return lut;
+}
+// hue rotation matrix (luma-preserving, like CSS hue-rotate)
+function hueMatrix(deg) {
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return [0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928,
+          0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.140, 0.072 - c * 0.072 - s * 0.283,
+          0.213 - c * 0.213 - s * 0.787, 0.715 - c * 0.715 + s * 0.715, 0.072 + c * 0.928 + s * 0.072];
+}
+// exact euclidean distance transform (Felzenszwalb): distance from every pixel to the nearest "site"
+function edt(sites, w, h) {
+  const INF = 1e20, g = new Float32Array(w * h), n = Math.max(w, h);
+  const f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+  for (let i = 0; i < w * h; i++) g[i] = sites[i] ? 0 : INF;
+  const pass = len => {
+    v[0] = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1, k = 0, s = 0; q < len; q++) {
+      do { const r = v[k]; s = (f[q] - f[r] + q * q - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1);
+      k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+    }
+    for (let q = 0, k = 0; q < len; q++) { while (z[k + 1] < q) k++; const r = v[k]; d[q] = (q - r) * (q - r) + f[r]; }
+  };
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) f[y] = g[y * w + x]; pass(h); for (let y = 0; y < h; y++) g[y * w + x] = d[y]; }
+  for (let y = 0; y < h; y++) { const o = y * w; for (let x = 0; x < w; x++) f[x] = g[o + x]; pass(w); for (let x = 0; x < w; x++) g[o + x] = Math.sqrt(d[x]); }
+  return g;
+}
+
+// separable box blur of a float field, in place
+function blurF(a, w, h, r) {
+  const t = new Float32Array(Math.max(w, h)), k = 1 / (2 * r + 1);
+  for (let y = 0; y < h; y++) {
+    const o = y * w; let acc = 0;
+    for (let x = -r; x <= r; x++) acc += a[o + clamp(x, 0, w - 1)];
+    for (let x = 0; x < w; x++) { t[x] = acc * k; acc += a[o + Math.min(w - 1, x + r + 1)] - a[o + Math.max(0, x - r)]; }
+    for (let x = 0; x < w; x++) a[o + x] = t[x];
+  }
+  for (let x = 0; x < w; x++) {
+    let acc = 0;
+    for (let y = -r; y <= r; y++) acc += a[clamp(y, 0, h - 1) * w + x];
+    for (let y = 0; y < h; y++) { t[y] = acc * k; acc += a[Math.min(h - 1, y + r + 1) * w + x] - a[Math.max(0, y - r) * w + x]; }
+    for (let y = 0; y < h; y++) a[y * w + x] = t[y];
+  }
+}
+
+/* =====================================================================
+   fonts
+   ===================================================================== */
+const FONTS = [
+  ['Bowlby One', 'Bowlby One'], ['Titan One', 'Titan One'], ['Lilita One', 'Lilita One'], ['Luckiest Guy', 'Luckiest Guy'],
+  ['Bangers', 'Bangers'], ['Chango', 'Chango'], ['Ultra', 'Ultra'], ['Sigmar One', 'Sigmar One'], ['Bungee', 'Bungee'],
+  ['Rubik Mono One', 'Rubik Mono One'], ['Fredoka', 'Fredoka'], ['Shrikhand', 'Shrikhand'], ['Righteous', 'Righteous'],
+  ['Audiowide', 'Audiowide'], ['Orbitron', 'Orbitron'], ['Monoton', 'Monoton'], ['Faster One', 'Faster One'],
+  ['Black Ops One', 'Black Ops One'], ['Press Start 2P', 'Press Start 2P'], ['VT323', 'VT323'],
+  ['Pacifico', 'Pacifico'], ['Lobster', 'Lobster'], ['Permanent Marker', 'Permanent Marker'], ['Creepster', 'Creepster'],
+  ['Abril Fatface', 'Abril Fatface'], ['Cinzel Decorative', 'Cinzel Decorative'], ['Rye', 'Rye'], ['Pirata One', 'Pirata One'],
+  ['UnifrakturMaguntia', 'UnifrakturMaguntia'], ['Special Elite', 'Special Elite'], ['Orange Juice', 'Orange Juice'],
+  ['Bungee Shade', 'Bungee Shade'], ['Bungee Inline', 'Bungee Inline'], ['Nosifer', 'Nosifer'], ['Metal Mania', 'Metal Mania'],
+  ['New Rocker', 'New Rocker'], ['Fascinate Inline', 'Fascinate Inline'], ['Ewert', 'Ewert'], ['Rampart One', 'Rampart One'],
+  ['Frijole', 'Frijole'], ['Henny Penny', 'Henny Penny'], ['Londrina Solid', 'Londrina Solid'], ['Racing Sans One', 'Racing Sans One'],
+  ['Russo One', 'Russo One'], ['Silkscreen', 'Silkscreen'], ['Pixelify Sans', 'Pixelify Sans'], ['Wallpoet', 'Wallpoet'],
+  ['Rubik Wet Paint', 'Rubik Wet Paint'], ['Rubik Puddles', 'Rubik Puddles'],
+  ['Mountains of Christmas', 'Mountains of Christmas'], ['Eater', 'Eater'], ['Butcherman', 'Butcherman'],
+  ['Cherry Bomb One', 'Cherry Bomb One'], ['Zen Dots', 'Zen Dots'], ['Michroma', 'Michroma'],
+  ['Arial', 'Arial'], ['Arial Black', 'Arial Black'], ['Impact', 'Impact'], ['Georgia', 'Georgia'], ['Times New Roman', 'Times New Roman'],
+  ['Comic Sans MS', 'Comic Sans MS'], ['Courier New', 'Courier New'], ['Trebuchet MS', 'Trebuchet MS'],
+];
+FONTS.forEach(([v, l]) => $('font').add(new Option(l, v)));
+const fontCSS = (P, size) => `${P.italic ? 'italic ' : ''}${P.weight} ${size}px "${P.font}", "Arial Black", sans-serif`;
+const fontReady = new Set();
+function ensureFont(P) {
+  const key = `${P.italic}|${P.weight}|${P.font}`;
+  if (fontReady.has(key) || !document.fonts) return Promise.resolve();
+  return document.fonts.load(fontCSS(P, 40), 'AaBbWw09').catch(() => {}).then(() => { fontReady.add(key); });
+}
+
+/* =====================================================================
+   warps: forward map (for bounds) + inverse map (for sampling), in pixels,
+   centred on the text block (hw, hh = half width / height)
+   ===================================================================== */
+const WARPS = {
+  none:        { label: 'None' },
+  arch:        { label: 'Arch' },
+  circle:      { label: 'Circle' },
+  wave:        { label: 'Wave' },
+  flag:        { label: 'Flag' },
+  inflate:     { label: 'Inflate / pinch' },
+  bridge:      { label: 'Bulge bottom' },
+  hill:        { label: 'Bulge top' },
+  perspective: { label: 'Perspective' },
+  fan:         { label: 'Fan' },
+  chevron:     { label: 'Chevron' },
+  slant:       { label: 'Rise' },
+};
+Object.entries(WARPS).forEach(([k, w]) => $('warp').add(new Option(w.label, k)));
+// gallery entries: a warp + a starting bend
+const WARP_TILES = [
+  ['none', 0, 'None'], ['arch', 0.7, 'Arch up'], ['arch', -0.7, 'Arch down'], ['circle', 1, 'Circle'],
+  ['wave', 0.45, 'Wave'], ['flag', 0.6, 'Flag'], ['inflate', 0.45, 'Inflate'], ['inflate', -0.4, 'Pinch'],
+  ['bridge', 0.5, 'Bulge bottom'], ['hill', 0.5, 'Bulge top'], ['perspective', 0.6, 'Grow →'], ['perspective', -0.6, '← Grow'],
+  ['fan', 0.55, 'Fan'], ['fan', -0.5, 'Funnel'], ['chevron', 0.35, 'Chevron'], ['slant', 0.5, 'Rise'],
+];
+
+function makeWarp(P, SW, SH) {
+  const hw = SW / 2, hh = SH / 2, a = P.warpAmt, kind = P.warp;
+  const ph = P.warpPhase * Math.PI / 180, fr = P.warpFreq;
+  const U = sx => (sx + hw) / SW;
+  const id = { fwd: (x, y) => [x, y], inv: (x, y) => [x, y], identity: true };
+  if (kind === 'none' || Math.abs(a) < 1e-4) return id;
+  if (kind === 'arch' || kind === 'circle') {
+    const sweep = clamp(a * (kind === 'circle' ? 2 : 1), -2, 2) * Math.PI;
+    const R = SW / Math.abs(sweep), up = sweep > 0;
+    const fu = (sx, sy) => { const th = sx / R, r = R - sy; return [r * Math.sin(th), R - r * Math.cos(th)]; };
+    const iu = (X, Y) => { const dy = Y - R, r = Math.hypot(X, dy), th = Math.atan2(X, -dy); return [th * R, R - r]; };
+    return up ? { fwd: fu, inv: iu } : { fwd: (x, y) => { const p = fu(x, -y); return [p[0], -p[1]]; }, inv: (X, Y) => { const p = iu(X, -Y); return [p[0], -p[1]]; } };
+  }
+  if (kind === 'wave' || kind === 'flag') {
+    const A = a * SH * 0.35, pin = kind === 'flag';
+    const off = sx => { const u = U(sx); return A * (pin ? u : 1) * Math.sin(2 * Math.PI * fr * u + ph); };
+    return { fwd: (x, y) => [x, y + off(x)], inv: (X, Y) => [X, Y - off(X)] };
+  }
+  if (kind === 'inflate' || kind === 'bridge' || kind === 'hill') {
+    const s = sx => Math.max(0.05, 1 + a * Math.sin(Math.PI * clamp(U(sx), 0, 1)));
+    if (kind === 'inflate') return { fwd: (x, y) => [x, y * s(x)], inv: (X, Y) => [X, Y / s(X)] };
+    if (kind === 'bridge') return { fwd: (x, y) => [x, -hh + (y + hh) * s(x)], inv: (X, Y) => [X, -hh + (Y + hh) / s(X)] };
+    return { fwd: (x, y) => [x, hh - (hh - y) * s(x)], inv: (X, Y) => [X, hh - (hh - Y) / s(X)] };
+  }
+  if (kind === 'perspective') {
+    const k = clamp(a, -0.95, 0.95);
+    const s = u => 1 + k * (2 * u - 1);
+    const xf = u => SW * (u + k * (u * u - u)) - hw;   // letters squeeze where the text is small
+    const xi = X => { const Uu = (X + hw) / SW; return Math.abs(k) < 1e-6 ? Uu : (-(1 - k) + Math.sqrt(Math.max(0, (1 - k) * (1 - k) + 4 * k * Uu))) / (2 * k); };
+    return { fwd: (x, y) => { const u = U(x); return [xf(u), y * s(u)]; }, inv: (X, Y) => { const u = xi(X); return [u * SW - hw, Y / s(u)]; } };
+  }
+  if (kind === 'fan') {
+    const f = y => Math.max(0.05, 1 + a * (-y / hh));
+    return { fwd: (x, y) => [x * f(y), y], inv: (X, Y) => [X / f(Y), Y] };
+  }
+  if (kind === 'chevron') {
+    const off = sx => -a * SH * 0.6 * (1 - Math.abs(2 * U(sx) - 1));
+    return { fwd: (x, y) => [x, y + off(x)], inv: (X, Y) => [X, Y - off(X)] };
+  }
+  if (kind === 'slant') return { fwd: (x, y) => [x, y - a * x * 0.4], inv: (X, Y) => [X, Y + a * X * 0.4] };
+  return id;
+}
+
+// resample src (SW×SH) through the warp. returns the warped canvas and its origin in warp coordinates
+function warpCanvas(src, P) {
+  const SW = src.width, SH = src.height, W = makeWarp(P, SW, SH);
+  if (W.identity) return { c: src, x0: -SW / 2, y0: -SH / 2 };
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const N = 48, M = 16;
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) {
+    const p = W.fwd(-SW / 2 + SW * i / N, -SH / 2 + SH * j / M);
+    if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+  }
+  x0 = Math.floor(x0) - 2; y0 = Math.floor(y0) - 2; x1 = Math.ceil(x1) + 2; y1 = Math.ceil(y1) + 2;
+  const ow = x1 - x0, oh = y1 - y0;
+  if (ow * oh > 40e6) throw new Error('that warp makes the image too big: lower the size or the bend');
+  const sd = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, SW, SH).data;
+  const out = canvasOf(ow, oh), oc = out.getContext('2d'), od = oc.createImageData(ow, oh), o = od.data;
+  const hw = SW / 2, hh = SH / 2;
+  for (let y = 0; y < oh; y++) {
+    const Y = y0 + y + 0.5;
+    for (let x = 0; x < ow; x++) {
+      const s = W.inv(x0 + x + 0.5, Y);
+      const fx = s[0] + hw - 0.5, fy = s[1] + hh - 0.5;
+      if (!(fx > -1 && fy > -1 && fx < SW && fy < SH)) continue;
+      const ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
+      let r = 0, g = 0, b = 0, al = 0;
+      // bilinear, premultiplied (no dark fringes)
+      for (let k = 0; k < 4; k++) {
+        const px = ix + (k & 1), py = iy + (k >> 1);
+        if (px < 0 || py < 0 || px >= SW || py >= SH) continue;
+        const wgt = ((k & 1) ? tx : 1 - tx) * ((k >> 1) ? ty : 1 - ty), i = (py * SW + px) * 4, A = sd[i + 3] * wgt;
+        r += sd[i] * A; g += sd[i + 1] * A; b += sd[i + 2] * A; al += A;
+      }
+      if (al <= 0) continue;
+      const oi = (y * ow + x) * 4;
+      o[oi] = r / al; o[oi + 1] = g / al; o[oi + 2] = b / al; o[oi + 3] = al;
+    }
+  }
+  oc.putImageData(od, 0, 0);
+  return { c: out, x0, y0 };
+}
+
+/* =====================================================================
+   text layout + fills (in the flat, unwarped text block)
+   ===================================================================== */
+const scratch = canvasOf(4, 4).getContext('2d');
+function layout(P) {
+  let txt = P.caps ? P.text.toUpperCase() : P.text;
+  const lines = txt.replace(/\r/g, '').split('\n');
+  const size = P.size, font = fontCSS(P, size), sp = P.spacing * size;
+  scratch.font = font;
+  const mH = scratch.measureText('H'), mG = scratch.measureText('Hgjpqy');
+  const capH = mH.actualBoundingBoxAscent || size * 0.72;
+  const desc = mG.actualBoundingBoxDescent || size * 0.22;
+  let asc = capH;
+  const L = lines.map(t => {
+    const m = scratch.measureText(t || ' ');
+    asc = Math.max(asc, m.actualBoundingBoxAscent || 0);
+    let w = 0;
+    if (!sp) w = m.width;
+    else { for (const ch of t) w += scratch.measureText(ch).width + sp; w = Math.max(0, w - sp); }
+    // glyphs can overhang their advance (italics, script fonts)
+    const left = Math.max(0, m.actualBoundingBoxLeft || 0), right = Math.max(w, m.actualBoundingBoxRight || 0);
+    return { t, w, left, right };
+  });
+  const lineH = size * P.lineH, n = L.length;
+  const blockH = asc + desc + lineH * (n - 1);
+  const maxW = Math.max(1, ...L.map(l => l.left + l.right));
+  const pad = Math.ceil(size * 0.2 + 4), skewPad = Math.abs(P.skew) * (blockH + pad * 2) / 2;
+  const SW = Math.ceil(maxW + pad * 2 + skewPad * 2), SH = Math.ceil(blockH + pad * 2);
+  L.forEach((l, i) => {
+    const span = l.left + l.right;
+    l.x = pad + skewPad + l.left + (P.align === 'left' ? 0 : P.align === 'right' ? maxW - span : (maxW - span) / 2);
+    l.base = pad + asc + i * lineH;
+    l.top = l.base - capH; l.bot = l.base + desc * 0.6;
+  });
+  return { font, sp, L, SW, SH, capH, asc, desc, lineH, size };
+}
+function drawText(ctx, Lo, P) {
+  ctx.font = Lo.font; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.setTransform(1, 0, -P.skew, 1, P.skew * Lo.SH / 2, 0);
+  for (const l of Lo.L) {
+    if (!Lo.sp) { ctx.fillText(l.t, l.x, l.base); continue; }
+    let x = l.x;
+    for (const ch of l.t) { ctx.fillText(ch, x, l.base); x += ctx.measureText(ch).width + Lo.sp; }
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+const colorsOf = P => [P.c1, P.c2, P.c3, P.c4].slice(0, P.stops);
+function gradientIn(ctx, x, y, w, h, angDeg, stops) {
+  const a = angDeg * Math.PI / 180, dx = Math.sin(a), dy = Math.cos(a);
+  const L = Math.abs(w / 2 * dx) + Math.abs(h / 2 * dy), cx = x + w / 2, cy = y + h / 2;
+  const g = ctx.createLinearGradient(cx - dx * L, cy - dy * L, cx + dx * L, cy + dy * L);
+  stops.forEach(([t, c]) => g.addColorStop(clamp(t, 0, 1), c));
+  return g;
+}
+const even = cs => cs.map((c, i) => [cs.length > 1 ? i / (cs.length - 1) : 0, c]);
+function chromeStops(P) {
+  const sky = P.c1, ground = P.c2, hor = P.c3;
+  return [[0, mixHex(sky, '#ffffff', 0.85)], [0.18, mixHex(sky, '#ffffff', 0.45)], [0.47, sky], [0.5, hor], [0.53, ground],
+          [0.75, mixHex(ground, '#ffffff', 0.35)], [1, mixHex(ground, '#ffffff', 0.85)]];
+}
+// rows of each line (for per-line gradients): bands split halfway between lines
+function lineBands(Lo) {
+  return Lo.L.map((l, i) => {
+    const y0 = i === 0 ? 0 : (Lo.L[i - 1].bot + l.top) / 2, y1 = i === Lo.L.length - 1 ? Lo.SH : (l.bot + Lo.L[i + 1].top) / 2;
+    return { y0, y1, top: l.top, bot: l.bot };
+  });
+}
+
+const texCache = new Map();
+function texture(P, Lo) {
+  const W = Lo.SW, H = Lo.SH, S = Lo.size * P.texScale;
+  const key = [P.fill, P.c1, P.c2, P.c3, P.c4, P.stops, P.angle, P.perLine, P.texScale, P.seed, W, H, Lo.size, P.fill === 'image' ? texImgId + P.imgFit : 0, Lo.L.map(l => l.base).join()].join('|');
+  if (texCache.has(key)) return texCache.get(key);
+  const c = canvasOf(W, H), x = c.getContext('2d');
+  const cs = colorsOf(P);
+  const bands = lineBands(Lo);
+  switch (P.fill) {
+    case 'solid': x.fillStyle = P.c1; x.fillRect(0, 0, W, H); break;
+    case 'gradient': case 'chrome': {
+      const st = P.fill === 'chrome' ? chromeStops(P) : even(cs);
+      if (P.perLine) for (const b of bands) { x.fillStyle = gradientIn(x, 0, b.top, W, b.bot - b.top, P.angle, st); x.fillRect(0, b.y0, W, b.y1 - b.y0 + 1); }
+      else { x.fillStyle = gradientIn(x, 0, Lo.L[0].top, W, Lo.L[Lo.L.length - 1].bot - Lo.L[0].top, P.angle, st); x.fillRect(0, 0, W, H); }
+      break;
+    }
+    case 'rainbow': {
+      const st = []; for (let i = 0; i <= 12; i++) st.push([i / 12, `hsl(${i * 30},100%,${55}%)`]);
+      x.fillStyle = gradientIn(x, 0, 0, W, H, P.angle + 90, st); x.fillRect(0, 0, W, H); break;
+    }
+    case 'stripes': case 'checker': {
+      const s = Math.max(2, S * (P.fill === 'stripes' ? 0.14 : 0.2));
+      const t = canvasOf(s * 2, s * 2), tx = t.getContext('2d');
+      tx.fillStyle = P.c1; tx.fillRect(0, 0, s * 2, s * 2); tx.fillStyle = P.c2;
+      if (P.fill === 'stripes') tx.fillRect(s, 0, s, s * 2); else { tx.fillRect(s, 0, s, s); tx.fillRect(0, s, s, s); }
+      const pat = x.createPattern(t, 'repeat'), d = Math.hypot(W, H);
+      x.translate(W / 2, H / 2); x.rotate((P.angle + (P.fill === 'stripes' ? 0 : 0)) * Math.PI / 180);
+      x.fillStyle = pat; x.fillRect(-d, -d, d * 2, d * 2); x.setTransform(1, 0, 0, 1, 0, 0);
+      break;
+    }
+    case 'halftone': {
+      x.fillStyle = P.c2; x.fillRect(0, 0, W, H); x.fillStyle = P.c1;
+      const g = Math.max(3, S * 0.11), d = Math.hypot(W, H);
+      x.translate(W / 2, H / 2); x.rotate((P.angle + 45) * Math.PI / 180);
+      for (let yy = -d / 2, row = 0; yy < d / 2; yy += g, row++) for (let xx = -d / 2 + (row & 1) * g / 2; xx < d / 2; xx += g) {
+        // dot size follows the original (unrotated) height: small at the top, big at the bottom
+        const a = -(P.angle + 45) * Math.PI / 180, oy = xx * Math.sin(a) + yy * Math.cos(a) + H / 2;
+        const r = g * 0.55 * clamp(0.18 + 0.9 * oy / H, 0.12, 1);
+        x.beginPath(); x.arc(xx, yy, r, 0, Math.PI * 2); x.fill();
+      }
+      x.setTransform(1, 0, 0, 1, 0, 0); break;
+    }
+    case 'image': {
+      x.fillStyle = P.c1; x.fillRect(0, 0, W, H);
+      if (texImg && P.imgFit === 'tile') {
+        // tiles keep their pixels: scaled with the text size, so thumbnails and big renders look alike
+        const k = P.texScale * Lo.size / 120, pat = x.createPattern(texImg, 'repeat');
+        pat.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0]));
+        x.imageSmoothingEnabled = k < 1; x.fillStyle = pat; x.fillRect(0, 0, W, H);
+      } else if (texImg) {
+        const k = Math.max(W / texImg.width, H / texImg.height) * P.texScale, iw = texImg.width * k, ih = texImg.height * k;
+        x.drawImage(texImg, (W - iw) / 2, (H - ih) / 2, iw, ih);
+      }
+      break;
+    }
+    default: {   // per-pixel textures (computed at half size for the smooth ones)
+      const half = P.fill !== 'glitter', k = half ? 0.5 : 1, w = Math.ceil(W * k), h = Math.ceil(H * k), sc = S * k;
+      const t = half ? canvasOf(w, h) : c, tx = t.getContext('2d'), id = tx.createImageData(w, h), d = id.data;
+      const seed = P.seed | 0;
+      const lut = P.fill === 'plasma' ? ramp([P.c1, P.c2, P.c3, P.c4], true) : ramp(cs.length > 1 ? cs : [P.c1, P.c2]);
+      // vertical position inside each line (fire)
+      const rowV = new Float32Array(h);
+      for (let y = 0; y < h; y++) {
+        const Y = y / k, b = bands.find(bb => Y >= bb.y0 && Y <= bb.y1 + 1) || bands[0];
+        rowV[y] = clamp((Y - b.top) / Math.max(1, b.bot - b.top), 0, 1);
+      }
+      const gs = Math.max(1, Math.round(sc * 0.035));
+      for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+        let v;
+        if (P.fill === 'glitter') {
+          const cx = Math.floor(xx / gs), cy = Math.floor(y / gs), hsh = hash2(cx, cy, seed);
+          v = clamp(0.15 + hsh * 0.7 + 0.25 * Math.sin((xx + y) / (sc * 0.4)), 0, 1);
+          const i = (y * w + xx) * 4, li = Math.round(v * 255) * 3;
+          const spark = hash2(cx + 7, cy - 3, seed + 1) > 0.965;
+          d[i] = spark ? 255 : lut[li]; d[i + 1] = spark ? 255 : lut[li + 1]; d[i + 2] = spark ? 255 : lut[li + 2]; d[i + 3] = 255;
+          continue;
+        }
+        const nx = xx / sc, ny = y / sc;
+        if (P.fill === 'stone') { const n = fbm(nx * 2.5, ny * 2.5, seed, 5); v = clamp((n - 0.5) * 2.2 + 0.5 + (hash2(xx, y, seed) - 0.5) * 0.18, 0, 1); }
+        else if (P.fill === 'marble') { const n = fbm(nx * 1.6, ny * 1.6, seed, 5); const s = 0.5 + 0.5 * Math.sin((nx * 2.2 + ny * 0.9) * 3 + n * 9); v = Math.pow(s, 0.35); v = 1 - v; v = clamp(v * 1.4, 0, 1); }
+        else if (P.fill === 'fire') { const n = fbm(nx * 3, ny * 3, seed, 4); v = clamp(rowV[y] * 0.85 + (n - 0.5) * 0.9 + 0.08, 0, 1); }
+        else { v = (Math.sin(nx * 3.1) + Math.sin(ny * 2.3 + nx * 1.1) + Math.sin(Math.hypot(nx - w / sc / 2, ny - h / sc / 2) * 2.6) + Math.sin(fbm(nx, ny, seed, 2) * 6)) / 8 + 0.5; v = v - Math.floor(v); }
+        const i = (y * w + xx) * 4, li = Math.round(clamp(v, 0, 1) * 255) * 3;
+        d[i] = lut[li]; d[i + 1] = lut[li + 1]; d[i + 2] = lut[li + 2]; d[i + 3] = 255;
+      }
+      tx.putImageData(id, 0, 0);
+      if (half) { x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, W, H); }
+    }
+  }
+  if (texCache.size > 24) texCache.delete(texCache.keys().next().value);
+  texCache.set(key, c);
+  return c;
+}
+
+// the painted letters, flat (before the warp)
+function face(P, Lo) {
+  const c = canvasOf(Lo.SW, Lo.SH), x = c.getContext('2d', { willReadFrequently: true });
+  x.fillStyle = '#fff'; drawText(x, Lo, P);
+  x.globalCompositeOperation = 'source-in';
+  x.drawImage(texture(P, Lo), 0, 0);
+  x.globalCompositeOperation = 'source-atop';
+  if (P.gloss > 0) for (const l of Lo.L) {
+    const top = l.top - Lo.capH * 0.15, mid = l.top + Lo.capH * 0.5;
+    const g = x.createLinearGradient(0, top, 0, mid);
+    g.addColorStop(0, `rgba(255,255,255,${0.95 * P.gloss})`); g.addColorStop(0.85, `rgba(255,255,255,${0.35 * P.gloss})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, top - Lo.size, Lo.SW, mid - top + Lo.size);
+    // a soft rim of light at the bottom, like plastic
+    const g2 = x.createLinearGradient(0, l.base - Lo.capH * 0.25, 0, l.base + 2);
+    g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(1, `rgba(255,255,255,${0.25 * P.gloss})`);
+    x.fillStyle = g2; x.fillRect(0, l.base - Lo.capH * 0.25, Lo.SW, Lo.capH * 0.25 + 2);
+  }
+  if (P.shine > 0) {
+    const w = Lo.size * 0.55, dx = 0.9, dy = 0.44;
+    const cx = -Lo.SH * 0.3 + P.shinePos * (Lo.SW + Lo.SH * 0.6), cy = Lo.SH / 2;
+    const g = x.createLinearGradient(cx - dx * w, cy - dy * w, cx + dx * w, cy + dy * w);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.42, `rgba(255,255,255,${0.55 * P.shine})`);
+    g.addColorStop(0.5, `rgba(255,255,255,${0.95 * P.shine})`); g.addColorStop(0.58, `rgba(255,255,255,${0.55 * P.shine})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, Lo.SW, Lo.SH);
+  }
+  return c;
+}
+
+/* =====================================================================
+   the full render: face → warp → lines, bevel, 3D, glow, flames, shadow, sparkles → crop
+   ===================================================================== */
+let animLock = false, lockBox = null;
+function render(P, opts = {}) {
+  if (!P.text.trim()) return null;
+  const Lo = layout(P);
+  if (Lo.SW * Lo.SH > 30e6) throw new Error('text too big: lower the size');
+  const F = warpCanvas(face(P, Lo), P);
+
+  // working canvas with room for every effect
+  const R = P.ol1 + P.ol2, sz = P.size;
+  const glowR = P.glow > 0 ? P.glow * 3 * Math.max(0.6, Math.min(2.2, P.glowStr)) : 0;
+  const exR = P.exDepth;
+  const shR = P.shOp > 0 ? Math.max(Math.abs(P.shX), Math.abs(P.shY)) + P.shBlur * 1.5 : 0;
+  const spR = P.sparkles > 0 ? sz * 0.18 * P.sparkSize : 0;
+  const M = Math.ceil(R + Math.max(glowR, exR + shR, spR) + 4);
+  const MT = Math.ceil(P.flames > 0 ? P.flames * sz * 1.6 : 0);
+  const fw = F.c.width, fh = F.c.height, W = fw + M * 2, H = fh + M * 2 + MT;
+  if (W * H > 36e6) throw new Error(`image would be ${W}×${H}px: lower the size or the effects`);
+  const ox = F.x0 - M, oy = F.y0 - M - MT;     // warp coordinates of the working canvas' top-left pixel
+  const fX = M, fY = M + MT;                   // where the face sits in it
+
+  const fd = F.c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, fw, fh).data;
+  const N = W * H;
+  const S = new Uint8Array(N);                 // face coverage
+  for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) S[(y + fY) * W + x + fX] = fd[(y * fw + x) * 4 + 3];
+
+  // ---- distance fields
+  const needOut = R > 0 || P.glow > 0;
+  let Dout = null, Din = null;
+  if (needOut) { const site = new Uint8Array(N); for (let i = 0; i < N; i++) site[i] = S[i] >= 128 ? 1 : 0; Dout = edt(site, W, H); }
+  if (P.bevel > 0) { const site = new Uint8Array(N); for (let i = 0; i < N; i++) site[i] = S[i] < 128 ? 1 : 0; Din = edt(site, W, H); }
+
+  // ---- body = outlines + face (bevel, hue shift, opacity)
+  const body = canvasOf(W, H), bx = body.getContext('2d', { willReadFrequently: true });
+  const bd = bx.createImageData(W, H), b = bd.data;
+  const c1 = hexRgb(P.ol1C), c2 = hexRgb(P.ol2C), hm = P.hue % 360 ? hueMatrix(P.hue) : null;
+  const bs = Math.max(0.5, P.bevelSize), bev = P.bevel, chisel = P.bevelStyle === 'chisel';
+  let HB = null;
+  if (Din) {
+    HB = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const t = Math.min(1, Din[i] / bs); HB[i] = chisel ? t : Math.sqrt(1 - (1 - t) * (1 - t)); }
+    // a distance field is made of straight ridges (the letter's skeleton): soften it so the light rolls smoothly
+    const rb = Math.max(1, Math.round(bs * (chisel ? 0.12 : 0.28)));
+    blurF(HB, W, H, rb); blurF(HB, W, H, rb);
+  }
+  const lN = Math.hypot(0.5, 0.62, 0.6), lx = -0.5 / lN, ly = -0.62 / lN, lz = 0.6 / lN;
+  const hN = Math.hypot(lx, ly, lz + 1), hx = lx / hN, hy = ly / hN, hz = (lz + 1) / hN, hz30 = Math.pow(hz, 30);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, s = S[i] / 255;
+    let a1 = 0, a2 = 0;
+    if (Dout) {
+      const d = Dout[i];
+      if (P.ol1 > 0) a1 = clamp(P.ol1 + 1 - d, 0, 1);
+      if (P.ol2 > 0) a2 = clamp(R + 1 - d, 0, 1);
+    }
+    // outer line, then inner line over it, only where the letters are not
+    let r = 0, g = 0, bl = 0, al = 0;
+    if (a2 > 0) { r = c2[0] * a2; g = c2[1] * a2; bl = c2[2] * a2; al = a2; }
+    if (a1 > 0) { r = c1[0] * a1 + r * (1 - a1); g = c1[1] * a1 + g * (1 - a1); bl = c1[2] * a1 + bl * (1 - a1); al = a1 + al * (1 - a1); }
+    const ring = 1 - s;
+    r *= ring; g *= ring; bl *= ring; al *= ring;
+    if (s > 0) {
+      const fx = x - fX, fy = y - fY, fi = (fy * fw + fx) * 4;
+      let fr = fd[fi], fg = fd[fi + 1], fb = fd[fi + 2];
+      if (hm) { const nr = fr * hm[0] + fg * hm[1] + fb * hm[2], ng = fr * hm[3] + fg * hm[4] + fb * hm[5], nb = fr * hm[6] + fg * hm[7] + fb * hm[8]; fr = nr; fg = ng; fb = nb; }
+      if (HB && x > 0 && y > 0 && x < W - 1 && y < H - 1) {
+        const gx = (HB[i + 1] - HB[i - 1]) * bs * 0.5, gy = (HB[i + W] - HB[i - W]) * bs * 0.5;
+        const nl = Math.hypot(gx, gy, 1), nx = -gx / nl, ny = -gy / nl, nz = 1 / nl;
+        const sh = (nx * lx + ny * ly + nz * lz - lz) * bev * 1.6;
+        if (sh > 0) { const k = Math.min(1, sh); fr += (255 - fr) * k; fg += (255 - fg) * k; fb += (255 - fb) * k; }
+        else { const k = Math.max(0, 1 + sh); fr *= k; fg *= k; fb *= k; }
+        // a soft specular hot spot on the slopes facing the light
+        const sp = Math.min(1, Math.max(0, Math.pow(Math.max(0, nx * hx + ny * hy + nz * hz), 30) - hz30) * bev * 1.4);
+        if (sp > 0) { fr += (255 - fr) * sp; fg += (255 - fg) * sp; fb += (255 - fb) * sp; }
+      }
+      const fa = s * P.faceOp;
+      r += fr * fa; g += fg * fa; bl += fb * fa; al += fa;
+      // with a see-through fill the lines still close the gap
+    }
+    if (al <= 0) continue;
+    const o = i * 4;
+    b[o] = r / al; b[o + 1] = g / al; b[o + 2] = bl / al; b[o + 3] = al * 255;
+  }
+  bx.putImageData(bd, 0, 0);
+
+  // silhouette (for 3D, glow, flames, shadow): lines + full face, whatever the fill opacity
+  const sil = canvasOf(W, H), sx = sil.getContext('2d', { willReadFrequently: true });
+  {
+    const sd = sx.createImageData(W, H), q = sd.data;
+    for (let i = 0; i < N; i++) {
+      let a = S[i] / 255;
+      if (Dout && R > 0) a = Math.max(a, clamp(R + 1 - Dout[i], 0, 1));
+      q[i * 4 + 3] = a * 255;
+    }
+    sx.putImageData(sd, 0, 0);
+  }
+  const tint = col => { const t = canvasOf(W, H), x = t.getContext('2d'); x.drawImage(sil, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return t; };
+
+  // ---- object = 3D + body
+  const obj = canvasOf(W, H), ob = obj.getContext('2d');
+  if (P.exDepth > 0) {
+    const a = P.exAngle * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+    if (P.exMode === 'echo') {
+      const n = Math.max(1, Math.round(P.exBands));
+      for (let k = n; k >= 1; k--) ob.drawImage(tint(mixHex(P.exC, P.exC2, n > 1 ? (k - 1) / (n - 1) : 0)), dx * P.exDepth * k / n, dy * P.exDepth * k / n);
+    } else {
+      const steps = Math.min(400, Math.ceil(P.exDepth)), K = Math.min(10, steps);
+      const tints = Array.from({ length: K }, (_, j) => tint(mixHex(P.exC, P.exC2, K > 1 ? j / (K - 1) : 0)));
+      for (let s = steps; s >= 1; s--) {
+        const d = P.exDepth * s / steps, t = tints[Math.min(K - 1, Math.floor((s - 1) / steps * K))];
+        ob.drawImage(t, dx * d, dy * d);
+      }
+      // a thin dark seam where the face meets the block reads as an edge
+      ob.globalAlpha = 0.35; ob.drawImage(tint(mixHex(P.exC2, '#000000', 0.4)), dx, dy); ob.globalAlpha = 1;
+    }
+  }
+  ob.drawImage(body, 0, 0);
+
+  // ---- flames (classic heat propagation, rising from the silhouette). Flame pixels > 1 = chunky old-web fire
+  let flame = null;
+  if (P.flames > 0) {
+    const px = Math.max(1, Math.round(P.flamePix)), gw = Math.ceil(W / px), gh = Math.ceil(H / px), GN = gw * gh;
+    let sdat;
+    if (px === 1) sdat = sx.getImageData(0, 0, W, H).data;
+    else { const sm = canvasOf(gw, gh), smx = sm.getContext('2d', { willReadFrequently: true }); smx.imageSmoothingQuality = 'high'; smx.drawImage(sil, 0, 0, gw, gh); sdat = smx.getImageData(0, 0, gw, gh).data; }
+    const fhgt = P.flames * sz * 1.4 / px, decay = Math.pow(0.06, 1 / Math.max(3, fhgt));
+    const heat = new Float32Array(GN), sc = Math.max(1.5, Math.max(4, sz * 0.12) / px), per = 4, seed = P.seed | 0;
+    // noise at half resolution
+    const nw = Math.ceil(gw / 2), nh = Math.ceil(gh / 2), nz = new Float32Array(nw * nh);
+    // scrolling noise, cross-faded with itself one period behind: flameT 0 and 1 give the same frame (seamless loops)
+    const ft = P.flameT - Math.floor(P.flameT);
+    for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
+      const nx = x * 2 / sc, ny = y * 2 / (sc * 1.6) + ft * per;
+      const n1 = fbm(nx, ny, seed + 5, 3), n2 = ft > 0 ? fbm(nx, ny - per, seed + 5, 3) : 0;
+      nz[y * nw + x] = n1 * (1 - ft) + n2 * ft + (0.5 - Math.abs(ft - 0.5)) * (n1 - 0.5) * 0.35;
+    }
+    const chunky = px > 1;
+    // chunky fire burns in separate tongues: a per-column mask, moving on a circle in noise space so the loop stays seamless
+    let tongue = null, sway = null;
+    if (chunky) {
+      const tw = Math.max(1.2, sz * 0.2 / px * P.flameGap), an = ft * Math.PI * 2, M = Math.ceil(tw * 3), rd = P.flameRand;
+      tongue = new Float32Array(gw + 2 * M); sway = new Int16Array(gh);
+      // each row is shifted sideways a little, so the tongues lick and bend instead of standing like bars
+      for (let y = 0; y < gh; y++) sway[y] = M + Math.round((fbm(y / (tw * 2.2) + 0.6 * Math.cos(an), 3 + 0.6 * Math.sin(an), seed + 17, 2) - 0.5) * tw * 2.2 * (0.4 + 1.6 * rd));
+      for (let x = -M; x < gw + M; x++) {
+        // randomness: how far the tongues drift from an even comb, and how much their heights differ
+        const ph = (fbm(x / (tw * 2) + 0.45 * Math.sin(an), 7 + 0.45 * Math.cos(an), seed + 11, 2) - 0.5) * 2.2 * (0.2 + 2 * rd);
+        const t = clamp((0.5 + 0.5 * Math.sin(x / tw * Math.PI * 1.4 + ph) - 0.3) / 0.4, 0, 1);
+        const tall = Math.max(0.35, 1 + rd * 5 * (fbm(x / (tw * 1.3) + 0.5 * Math.cos(an), 11 + 0.5 * Math.sin(an), seed + 23, 2) - 0.5));
+        tongue[x + M] = 0.45 / tall + 3.4 * (1 - t * t * (3 - 2 * t));   // low inside a tongue (taller if 'tall' is big), ~3.9 in the gaps
+      }
+    }
+    const wc = chunky ? 0.7 : 0.5, ws = (1 - wc) / 2;
+    for (let y = gh - 1; y >= 0; y--) for (let x = 0; x < gw; x++) {
+      const i = y * gw + x, src = sdat[i * 4 + 3] / 255 * (chunky ? 1 : 0.9);
+      let up = 0;
+      if (y < gh - 1) { const j = i + gw; up = heat[j] * wc + (x > 0 ? heat[j - 1] : 0) * ws + (x < gw - 1 ? heat[j + 1] : 0) * ws; }
+      const n = nz[(y >> 1) * nw + (x >> 1)];
+      heat[i] = Math.max(src, up * Math.pow(decay, (tongue ? Math.max(0.3, 1.2 + (0.3 + 2.5 * P.flameRand) * (n - 0.5)) : 0.35 + 2.2 * n * n * P.flameRand / 0.35) * (tongue ? tongue[clamp(x + sway[y], 0, tongue.length - 1)] : 1)));
+    }
+    const small = canvasOf(gw, gh), smc = small.getContext('2d'), fdx = smc.createImageData(gw, gh), q = fdx.data;
+    // chunky fire: mostly reds, few colours, ordered (Bayer) dither between them and a dithered ragged edge, like an old GIF
+    const PAL = ['#3c0000', '#7a0000', '#b80000', '#e81000', '#ff3c00', '#ff7a00', '#ffb800', '#ffec70'];
+    const lut = chunky ? null : ramp(['#3a0000', '#c21400', '#ff6a00', '#ffc21a', '#fff7c0']);
+    const pal = PAL.map(hexRgb), NL = PAL.length;
+    const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const hm2 = P.flameHue % 360 ? hueMatrix(P.flameHue) : null;
+    for (let i = 0; i < GN; i++) {
+      const h = heat[i];
+      let r, g, bl, al;
+      if (chunky) {
+        const x = i % gw, y = (i / gw) | 0, d = (BAY[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+        if (h < 0.06 + d * 0.16) continue;
+        const k = Math.min(NL - 1, Math.floor(Math.pow(h, 1.5) * (NL - 0.2) + d - 0.25));
+        const c = pal[Math.max(0, k)]; r = c[0]; g = c[1]; bl = c[2]; al = 255;
+      } else {
+        if (h < 0.04) continue;
+        const li = Math.round(clamp(h * 1.05, 0, 1) * 255) * 3;
+        r = lut[li]; g = lut[li + 1]; bl = lut[li + 2]; al = clamp((h - 0.04) / 0.3, 0, 1) * 255;
+      }
+      if (hm2) { const nr = r * hm2[0] + g * hm2[1] + bl * hm2[2], ng = r * hm2[3] + g * hm2[4] + bl * hm2[5], nb = r * hm2[6] + g * hm2[7] + bl * hm2[8]; r = nr; g = ng; bl = nb; }
+      q[i * 4] = r; q[i * 4 + 1] = g; q[i * 4 + 2] = bl; q[i * 4 + 3] = al;
+    }
+    smc.putImageData(fdx, 0, 0);
+    flame = canvasOf(W, H);
+    const fc = flame.getContext('2d'); fc.imageSmoothingEnabled = false; fc.drawImage(small, 0, 0, gw * px, gh * px);
+  }
+
+  // ---- glow (exponential falloff of the distance to the letters)
+  let glow = null;
+  if (P.glow > 0) {
+    glow = canvasOf(W, H);
+    const gc = glow.getContext('2d'), gd = gc.createImageData(W, H), q = gd.data, gcol = hexRgb(P.glowC), k = 1 / (P.glow * 0.45);
+    for (let i = 0; i < N; i++) {
+      const d = Math.max(0, Dout[i] - R * 0.6), a = clamp(P.glowStr * Math.exp(-d * k), 0, 1);
+      if (a < 0.004) continue;
+      q[i * 4] = gcol[0]; q[i * 4 + 1] = gcol[1]; q[i * 4 + 2] = gcol[2]; q[i * 4 + 3] = a * 255;
+    }
+    gc.putImageData(gd, 0, 0);
+  }
+
+  // ---- compose
+  const out = canvasOf(W, H), x = out.getContext('2d', { willReadFrequently: true });
+  if (P.shOp > 0) {
+    const off = W + H + 200;
+    x.save();
+    x.shadowColor = rgba(P.shC, P.shOp); x.shadowBlur = P.shBlur; x.shadowOffsetX = P.shX + off; x.shadowOffsetY = P.shY;
+    x.drawImage(obj, -off, 0);
+    if (flame) x.drawImage(flame, -off, 0);
+    x.restore();
+  }
+  if (glow) x.drawImage(glow, 0, 0);
+  if (flame) x.drawImage(flame, 0, 0);
+  x.drawImage(obj, 0, 0);
+
+  // ---- sparkles (seeded spots on the letters, twinkle is seamless over 0 → 1)
+  if (P.sparkles > 0) {
+    const r = rng((P.seed | 0) * 7919 + 13), sd = sx.getImageData(0, 0, W, H).data;
+    const col = hexRgb(P.sparkC);
+    let placed = 0, tries = 0;
+    while (placed < P.sparkles && tries < P.sparkles * 60) {
+      tries++;
+      const px = Math.floor(r() * W), py = Math.floor(r() * H), ph = r(), sr = r();
+      if (sd[(py * W + px) * 4 + 3] < 140) continue;
+      placed++;
+      const s = sz * 0.13 * P.sparkSize * (0.45 + 0.75 * sr) * (0.15 + 0.85 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (P.twinkle + ph))));
+      const g = x.createRadialGradient(px, py, 0, px, py, s * 0.7);
+      g.addColorStop(0, `rgba(${col},0.9)`); g.addColorStop(1, `rgba(${col},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, s * 0.7, 0, Math.PI * 2); x.fill();
+      x.fillStyle = `rgb(${col})`; x.beginPath();
+      const t = s * 0.12;
+      x.moveTo(px, py - s); x.lineTo(px + t, py - t); x.lineTo(px + s, py); x.lineTo(px + t, py + t);
+      x.lineTo(px, py + s); x.lineTo(px - t, py + t); x.lineTo(px - s, py); x.lineTo(px - t, py - t); x.closePath(); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, Math.max(0.8, s * 0.1), 0, Math.PI * 2); x.fill();
+    }
+  }
+
+  // ---- crop to what is visible (box kept in warp coordinates so animations stay put)
+  const od = x.getImageData(0, 0, W, H).data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) { const row = y * W * 4; for (let xx = 0; xx < W; xx++) if (od[row + xx * 4 + 3] > 2) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  if (x1 < 0) return null;
+  const pad = opts.pad != null ? opts.pad : P.pad;
+  let box = { x0: x0 + ox - pad, y0: y0 + oy - pad, x1: x1 + 1 + ox + pad, y1: y1 + 1 + oy + pad };
+  if (opts.lock) {
+    if (lockBox) box = { x0: Math.min(box.x0, lockBox.x0), y0: Math.min(box.y0, lockBox.y0), x1: Math.max(box.x1, lockBox.x1), y1: Math.max(box.y1, lockBox.y1) };
+    lockBox = box;
+  }
+  const res = canvasOf(box.x1 - box.x0, box.y1 - box.y0);
+  res.getContext('2d').drawImage(out, ox - box.x0, oy - box.y0);
+  return res;
+}
+
+/* =====================================================================
+   settings
+   ===================================================================== */
+const D = {
+  text: 'Fancy Text', font: 'Bowlby One', weight: '400', italic: false, caps: false, size: 120, spacing: 0, lineH: 1.05, align: 'center', skew: 0,
+  warp: 'none', warpAmt: 0.5, warpFreq: 1, warpPhase: 0,
+  fill: 'gradient', c1: '#fff27a', c2: '#ff9a1f', c3: '#ff2d7a', c4: '#5a0fa0', stops: 3, angle: 0, perLine: true, texScale: 1, seed: 7, hue: 0, faceOp: 1, imgFit: 'tile',
+  gloss: 0, shine: 0, shinePos: 0.3, bevel: 0, bevelSize: 8, bevelStyle: 'round',
+  ol1: 0, ol1C: '#000000', ol2: 0, ol2C: '#ffffff',
+  exMode: 'block', exDepth: 0, exAngle: 45, exC: '#7a1a8c', exC2: '#22042e', exBands: 4,
+  shOp: 0, shC: '#000000', shX: 8, shY: 10, shBlur: 12,
+  glow: 0, glowC: '#00e5ff', glowStr: 1, flames: 0, flameT: 0, flameHue: 0, flamePix: 1, flameRand: 0.35, flameGap: 1,
+  sparkles: 0, sparkC: '#ffffff', sparkSize: 1, twinkle: 0,
+  pad: 16,
+};
+const NUM = new Set(Object.keys(D).filter(k => typeof D[k] === 'number'));
+function readP() {
+  const P = {};
+  for (const k in D) {
+    const el = $(k); if (!el) { P[k] = D[k]; continue; }
+    if (el.type === 'checkbox') P[k] = el.checked;
+    else if (el.type === 'range') P[k] = numVal(k);
+    else if (NUM.has(k)) { const v = parseFloat(el.value); P[k] = isNaN(v) ? D[k] : v; }
+    else P[k] = el.value;
+  }
+  P.pad = clamp(P.pad, 0, 2000);
+  return P;
+}
+function writeP(P) {
+  for (const k in P) {
+    const el = $(k); if (!el) continue;
+    if (el.type === 'checkbox') el.checked = !!P[k];
+    else if (el.type === 'range') setVal(k, P[k]);
+    else el.value = P[k];
+  }
+}
+
+/* ---------------------------------------------------------------- styles (original presets) */
+const STYLES = [
+  ['Sunset Slab',   { font: 'Bowlby One', fill: 'gradient', c1: '#fff27a', c2: '#ff9a1f', c3: '#ff2d7a', stops: 3, ol1: 5, ol1C: '#3a0a52', exDepth: 22, exAngle: 62, exC: '#8a1fa0', exC2: '#22042e', shOp: 0.35, shBlur: 16, shX: 6, shY: 14 }],
+  ['Hubcap',        { font: 'Audiowide', fill: 'chrome', c1: '#8fc8ff', c2: '#a57f52', c3: '#10141f', ol1: 3, ol1C: '#0b0f1a', bevel: 0.45, bevelSize: 5, bevelStyle: 'chisel', shOp: 0.45, shBlur: 10, shX: 4, shY: 8 }],
+  ['Arcade Tube',   { font: 'Monoton', fill: 'solid', c1: '#ffe6fb', ol1: 2.5, ol1C: '#ff2bd6', glow: 18, glowC: '#ff2bd6', glowStr: 1.5 }],
+  ['Dragon Breath', { font: 'Luckiest Guy', fill: 'fire', c1: '#7a0a00', c2: '#ff3d0d', c3: '#ffb321', c4: '#fff6b0', stops: 4, ol1: 3, ol1C: '#2a0500', flames: 0.7, glow: 8, glowC: '#ff5a00', glowStr: 0.7 }],
+  ['Disco Dust',    { font: 'Fredoka', weight: '700', fill: 'glitter', c1: '#8a0d6b', c2: '#ff4fd8', c3: '#ffd1f5', stops: 3, ol1: 4, ol1C: '#ffffff', ol2: 4, ol2C: '#5a0848', sparkles: 14, shine: 0.45 }],
+  ['Bubblegum',     { font: 'Titan One', fill: 'gradient', c1: '#ffc4ec', c2: '#ff4fb8', stops: 2, gloss: 0.75, ol1: 5, ol1C: '#ffffff', ol2: 4, ol2C: '#a5126f', warp: 'inflate', warpAmt: 0.35, shOp: 0.3, shBlur: 12 }],
+  ['Pool Party',    { font: 'Lilita One', fill: 'gradient', c1: '#d2fcff', c2: '#29c6ff', c3: '#0a5fd6', stops: 3, gloss: 0.55, ol1: 4, ol1C: '#032d6b', exDepth: 9, exAngle: 75, exC: '#0a3d8f', exC2: '#021a40', warp: 'wave', warpAmt: 0.35 }],
+  ['Lava Lamp',     { font: 'Shrikhand', fill: 'plasma', c1: '#ff3d00', c2: '#ffb300', c3: '#ff0080', c4: '#7a00ff', stops: 4, texScale: 1.3, ol1: 3, ol1C: '#26001a', bevel: 0.4, bevelSize: 10, gloss: 0.3 }],
+  ['Museum Plinth', { font: 'Cinzel Decorative', weight: '900', fill: 'marble', c1: '#f6f3ec', c2: '#cfc8bc', c3: '#5c564c', stops: 3, bevel: 0.55, bevelSize: 4, bevelStyle: 'chisel', shOp: 0.45, shX: 6, shY: 8, shBlur: 6 }],
+  ['Toxic Ooze',    { font: 'Creepster', fill: 'gradient', c1: '#f2ff7a', c2: '#59e01b', c3: '#0f6b12', stops: 3, ol1: 3, ol1C: '#0a2a06', glow: 16, glowC: '#7dff2b', glowStr: 1, gloss: 0.3 }],
+  ['Peppermint',    { font: 'Chango', fill: 'stripes', c1: '#e8132b', c2: '#ffffff', angle: 45, ol1: 4, ol1C: '#7a0010', gloss: 0.4, exDepth: 6, exC: '#9a0018', exC2: '#4a000a' }],
+  ['Pharaoh',       { font: 'Ultra', fill: 'gradient', c1: '#fff6c2', c2: '#ffcf3f', c3: '#b5700a', c4: '#ffe58a', stops: 4, bevel: 0.55, bevelSize: 6, bevelStyle: 'chisel', exDepth: 14, exAngle: 55, exC: '#7a4306', exC2: '#2a1402', ol1: 2, ol1C: '#3a1e00' }],
+  ['Frostbite',     { font: 'Fredoka', weight: '700', fill: 'gradient', c1: '#ffffff', c2: '#bff3ff', c3: '#4fc3ff', stops: 3, glow: 14, glowC: '#9feaff', glowStr: 0.9, ol1: 3, ol1C: '#0e4f8a', sparkles: 7, gloss: 0.4 }],
+  ['Kaboom',        { font: 'Bangers', fill: 'solid', c1: '#ffe600', ol1: 6, ol1C: '#000000', shOp: 1, shBlur: 0, shX: 10, shY: 10, shC: '#ff1e3c', warp: 'slant', warpAmt: 0.35 }],
+  ['Mall Rat 2000', { font: 'Audiowide', fill: 'gradient', angle: 90, c1: '#ff6ad5', c2: '#c774e8', c3: '#8795e8', c4: '#94d0ff', stops: 4, perLine: false, ol1: 2, ol1C: '#ffffff', exMode: 'echo', exBands: 3, exDepth: 18, exAngle: 135, exC: '#00f0ff', exC2: '#ff00aa', warp: 'perspective', warpAmt: 0.35 }],
+  ['Double Rainbow',{ font: 'Luckiest Guy', fill: 'rainbow', ol1: 4, ol1C: '#ffffff', ol2: 4, ol2C: '#1b1b1b', warp: 'arch', warpAmt: 0.55, shOp: 0.3, shBlur: 10 }],
+  ['Old Stone',     { font: 'Black Ops One', fill: 'stone', c1: '#4d4740', c2: '#b9b2a6', stops: 2, bevel: 0.7, bevelSize: 6, bevelStyle: 'chisel', ol1: 2, ol1C: '#1d1a16', shOp: 0.5, shX: 5, shY: 7, shBlur: 8 }],
+  ['Ghost Ink',     { font: 'Pacifico', fill: 'solid', c1: '#ffffff', faceOp: 0, ol1: 3, ol1C: '#1a1a7a', glow: 6, glowC: '#7a7aff', glowStr: 0.6 }],
+  ['Groovy 73',     { font: 'Shrikhand', fill: 'solid', c1: '#fff4d6', ol1: 3, ol1C: '#3b1f00', exMode: 'echo', exBands: 4, exDepth: 32, exAngle: 40, exC: '#ffb000', exC2: '#b5179e', warp: 'wave', warpAmt: 0.2 }],
+  ['Comic Dots',    { font: 'Bangers', fill: 'halftone', c1: '#ff2d55', c2: '#ffd84a', texScale: 1.2, ol1: 5, ol1C: '#000000', shOp: 1, shBlur: 0, shX: 7, shY: 7 }],
+  ['Grape Jelly',   { font: 'Titan One', fill: 'gradient', c1: '#e0b3ff', c2: '#7a1fe0', stops: 2, bevel: 0.8, bevelSize: 14, gloss: 0.5, ol1: 3, ol1C: '#3a0a73' }],
+  ['Pixel Hero',    { font: 'Press Start 2P', fill: 'gradient', c1: '#ffffff', c2: '#ffd24a', stops: 2, ol1: 4, ol1C: '#000000', exDepth: 10, exAngle: 45, exC: '#e23b1f', exC2: '#7a1200' }],
+  ['Night Castle',  { font: 'UnifrakturMaguntia', fill: 'gradient', c1: '#ff5a5a', c2: '#8a0000', c3: '#2b0000', stops: 3, ol1: 2, ol1C: '#000000', glow: 12, glowC: '#ff1a1a', glowStr: 0.6, shine: 0.3 }],
+  ['Drag Strip',    { font: 'Faster One', fill: 'gradient', c1: '#ffffff', c2: '#ffd000', c3: '#ff3b00', stops: 3, ol1: 2, ol1C: '#200000', flames: 0.45, skew: 0.15 }],
+];
+// 'Office 97' feel: system fonts, flat bright gradients, hard grey shadows
+const CLASSIC = [
+  ['Rainbow Memo',   { font: 'Arial Black', fill: 'rainbow', angle: 0, ol1: 1.5, ol1C: '#5a5a5a', shOp: 0.55, shBlur: 0, shX: 7, shY: 7, shC: '#8c8c8c', warp: 'slant', warpAmt: 0.25 }],
+  ['Blue Report',    { font: 'Times New Roman', weight: '700', italic: true, fill: 'gradient', c1: '#9cd2ff', c2: '#1d5fe0', c3: '#00176b', stops: 3, ol1: 1, ol1C: '#000a33', shOp: 0.6, shBlur: 0, shX: 6, shY: 6, shC: '#9a9aa8' }],
+  ['Brass Plaque',   { font: 'Times New Roman', weight: '700', fill: 'gradient', angle: 90, perLine: false, c1: '#7a5200', c2: '#ffe28a', c3: '#b98200', c4: '#fff3c2', stops: 4, exDepth: 12, exAngle: 45, exC: '#7a5a10', exC2: '#2e2000' }],
+  ['Grape Soda 97',  { font: 'Arial Black', fill: 'gradient', c1: '#f2d0ff', c2: '#9a2de0', c3: '#3c005e', stops: 3, ol1: 1.5, ol1C: '#1c0030', warp: 'perspective', warpAmt: 0.45, shOp: 0.5, shBlur: 0, shX: 5, shY: 8, shC: '#9a9a9a' }],
+  ['Grey Matter',    { font: 'Impact', fill: 'gradient', c1: '#ffffff', c2: '#a8a8a8', c3: '#5a5a5a', stops: 3, exDepth: 22, exAngle: 120, exC: '#7d7d7d', exC2: '#2a2a2a', warp: 'slant', warpAmt: -0.3 }],
+  ['Wavy Ribbon',    { font: 'Arial Black', fill: 'gradient', angle: 90, perLine: false, c1: '#ff3b3b', c2: '#ffe23b', c3: '#3bff7a', c4: '#3b8bff', stops: 4, warp: 'wave', warpAmt: 0.45, shOp: 0.45, shBlur: 0, shX: 6, shY: 6, shC: '#808080' }],
+  ['Hollow Outline', { font: 'Times New Roman', weight: '700', fill: 'solid', c1: '#ffffff', faceOp: 0, ol1: 2, ol1C: '#000080', shOp: 0.5, shBlur: 0, shX: 4, shY: 4, shC: '#a0a0ff', warp: 'arch', warpAmt: 0.4 }],
+  ['Sunburst Banner',{ font: 'Impact', fill: 'gradient', c1: '#fff6a0', c2: '#ffb300', c3: '#ff4d00', stops: 3, ol1: 2, ol1C: '#7a1a00', warp: 'chevron', warpAmt: 0.25, shOp: 0.45, shBlur: 0, shX: 6, shY: 6, shC: '#8a8a8a' }],
+  ['Sea Glass',      { font: 'Arial Black', italic: true, fill: 'gradient', c1: '#d8fff4', c2: '#29c9a8', c3: '#00594a', stops: 3, ol1: 1, ol1C: '#00261f', warp: 'inflate', warpAmt: 0.3, shOp: 0.5, shBlur: 0, shX: 6, shY: 6, shC: '#9a9a9a' }],
+  ['Tall Tower',     { font: 'Impact', fill: 'gradient', c1: '#ffffff', c2: '#4aa0ff', c3: '#002a8a', stops: 3, spacing: 0.05, warp: 'fan', warpAmt: -0.4, ol1: 1.5, ol1C: '#00133d', exDepth: 10, exAngle: 90, exC: '#16357a', exC2: '#050d24' }],
+];
+// logo-shop feel: textures, glows, bevels and loud effects
+const LOGO = [
+  ['Pixel Campfire', { font: 'Luckiest Guy', fill: 'gradient', angle: 90, c1: '#fff27a', c2: '#ffb000', c3: '#ff4a00', stops: 3, ol1: 1.5, ol1C: '#3a0000', flames: 0.6, flamePix: 3 }],
+  ['Neon Diner',     { font: 'Pacifico', fill: 'solid', c1: '#e8ffff', ol1: 3, ol1C: '#00e5ff', ol2: 2, ol2C: '#ff2bd6', glow: 22, glowC: '#00c8ff', glowStr: 1.3 }],
+  ['Molten Steel',   { font: 'Russo One', fill: 'chrome', c1: '#ffd9a0', c2: '#ff5a00', c3: '#3a0a00', ol1: 2, ol1C: '#2a0800', glow: 16, glowC: '#ff4a00', glowStr: 1.1, bevel: 0.45, bevelSize: 6 }],
+  ['Ice Sculpture',  { font: 'Londrina Solid', weight: '900', fill: 'gradient', c1: '#ffffff', c2: '#c4f1ff', c3: '#5cc8ff', stops: 3, bevel: 0.7, bevelSize: 10, ol1: 2, ol1C: '#2a7fb8', sparkles: 10, glow: 10, glowC: '#bff4ff', glowStr: 0.8 }],
+  ['Alien Signal',   { font: 'Wallpoet', fill: 'gradient', c1: '#eaffd0', c2: '#5cff2b', c3: '#0a7a00', stops: 3, glow: 18, glowC: '#39ff14', glowStr: 1.2, ol1: 1.5, ol1C: '#022a00' }],
+  ['Swamp Thing',    { font: 'Rubik Wet Paint', fill: 'stone', c1: '#1a4d0f', c2: '#8fe03a', stops: 2, ol1: 3, ol1C: '#0b1f05', glow: 8, glowC: '#6dff3a', glowStr: 0.5 }],
+  ['Headbanger',     { font: 'Metal Mania', fill: 'chrome', c1: '#c8d4ff', c2: '#3a3a4a', c3: '#05050a', ol1: 3, ol1C: '#000000', ol2: 2, ol2C: '#b0b0c0', bevel: 0.5, bevelSize: 4, bevelStyle: 'chisel', shOp: 0.6, shBlur: 8 }],
+  ['Gold Doubloon',  { font: 'Cinzel Decorative', weight: '900', fill: 'chrome', c1: '#fff0a8', c2: '#b07800', c3: '#4a2a00', bevel: 0.7, bevelSize: 5, bevelStyle: 'chisel', ol1: 2, ol1C: '#3a2200', sparkles: 6, sparkC: '#fffbe0' }],
+  ['Midnight Drip',  { font: 'Nosifer', fill: 'gradient', c1: '#ff5a5a', c2: '#b00000', c3: '#3a0000', stops: 3, ol1: 2, ol1C: '#000000', glow: 14, glowC: '#ff0000', glowStr: 0.7 }],
+  ['Pumpkin Patch',  { font: 'Creepster', fill: 'gradient', c1: '#ffd24a', c2: '#ff7a00', c3: '#a33a00', stops: 3, ol1: 3, ol1C: '#1a0a00', exDepth: 8, exAngle: 70, exC: '#3a1800', exC2: '#0a0400', glow: 10, glowC: '#ff9a00', glowStr: 0.6 }],
+  ['Funfair',        { font: 'Fascinate Inline', fill: 'stripes', c1: '#ff2d55', c2: '#fff3d6', angle: 135, texScale: 0.8, ol1: 3, ol1C: '#4a0012', exDepth: 14, exAngle: 60, exC: '#b8002e', exC2: '#3a000c', gloss: 0.35 }],
+  ['Arcade Marquee', { font: 'Silkscreen', weight: '700', fill: 'gradient', c1: '#fff9b0', c2: '#ffd000', stops: 2, ol1: 3, ol1C: '#2a0060', exMode: 'echo', exBands: 4, exDepth: 24, exAngle: 45, exC: '#ff2bd6', exC2: '#2b6bff' }],
+  ['Racing Stripe',  { font: 'Racing Sans One', italic: false, fill: 'chrome', c1: '#a8d8ff', c2: '#6b6b6b', c3: '#101010', ol1: 2, ol1C: '#000000', ol2: 3, ol2C: '#ff2020', skew: 0.2, warp: 'perspective', warpAmt: 0.3, shOp: 0.5, shBlur: 10 }],
+  ['Stone Age',      { font: 'Frijole', fill: 'stone', c1: '#5a5045', c2: '#c9bfae', stops: 2, tex: 'stone/lrock067.jpg', bevel: 0.75, bevelSize: 6, bevelStyle: 'chisel', ol1: 2, ol1C: '#1e1a14', shOp: 0.5, shX: 5, shY: 7, shBlur: 8 }],
+  ['Lumberjack',     { font: 'Rye', fill: 'gradient', c1: '#e0a060', c2: '#8a4a1a', stops: 2, tex: 'wood/wood047.jpg', bevel: 0.6, bevelSize: 5, bevelStyle: 'chisel', ol1: 2.5, ol1C: '#2a1204', shOp: 0.5, shX: 5, shY: 7, shBlur: 6 }],
+  ['Galaxy Quest',   { font: 'Russo One', fill: 'gradient', c1: '#3a1a7a', c2: '#0a0a2a', stops: 2, tex: 'skyandstars/ss046.jpg', ol1: 2, ol1C: '#c8b4ff', glow: 16, glowC: '#7a5cff', glowStr: 1, sparkles: 8 }],
+  ['Diamond Plate',  { font: 'Black Ops One', fill: 'chrome', c1: '#e8eef5', c2: '#6a7280', c3: '#20242a', tex: 'metal/metal041.jpg', bevel: 0.55, bevelSize: 5, bevelStyle: 'chisel', ol1: 2, ol1C: '#0a0c10', shOp: 0.5, shBlur: 8 }],
+  ['Cotton Candy',   { font: 'Henny Penny', fill: 'gradient', c1: '#ffd6f2', c2: '#a8e6ff', stops: 2, angle: 90, perLine: false, gloss: 0.5, ol1: 3, ol1C: '#ffffff', ol2: 3, ol2C: '#c2187a', sparkles: 10 }],
+  ['Shadow Box',     { font: 'Bungee Shade', fill: 'gradient', c1: '#fff27a', c2: '#ff4d6d', stops: 2, shOp: 1, shBlur: 0, shX: 6, shY: 6, shC: '#2b1055' }],
+  ['Chunky Hero',    { font: 'Pixelify Sans', weight: '700', fill: 'gradient', c1: '#ffffff', c2: '#7ad7ff', c3: '#2b5bff', stops: 3, ol1: 4, ol1C: '#000000', exDepth: 12, exAngle: 45, exC: '#1b2a7a', exC2: '#050a2a', flames: 0.35, flamePix: 5, flameHue: 200 }],
+];
+// the 15 looks of the old desktop WordArt gallery (3 × 5, read left to right), rebuilt with this tool's effects
+const OG = [
+  ['Sky Squeeze',  { font: 'Impact', fill: 'gradient', angle: 0, c1: '#d2ecff', c2: '#58b4ff', c3: '#2a7ae8', stops: 3, perLine: false, ol1: 1, ol1C: '#1a4fa0', warp: 'wave', warpAmt: 0.3 }],
+  ['Rainbow Glide',{ font: 'Arial', fill: 'rainbow', angle: 0, shOp: 0.3, shBlur: 3, shX: -16, shY: 5, shC: '#9a9a9a', warp: 'perspective', warpAmt: -0.25 }],
+  ['Gold Slab',    { font: 'Impact', fill: 'gradient', angle: 0, c1: '#fff200', c2: '#ffa800', c3: '#e83800', stops: 3, perLine: false, exDepth: 16, exAngle: 60, exC: '#8a2200', exC2: '#2e0800', warp: 'slant', warpAmt: 0.22 }],
+  ['Hollow Grey',  { font: 'Arial', fill: 'solid', c1: '#ffffff', ol1: 1, ol1C: '#6a6a6a' }],
+  ['Ink Rise',     { font: 'Arial', weight: '700', fill: 'solid', c1: '#000000', warp: 'slant', warpAmt: 0.2 }],
+  ['Rose Serif',   { font: 'Times New Roman', fill: 'gradient', angle: 0, c1: '#ffffff', c2: '#ffd2dc', stops: 2, ol1: 1, ol1C: '#a02848', shOp: 0.85, shBlur: 0, shX: 3, shY: 3, shC: '#7a7ad8' }],
+  ['Candy Slab',   { font: 'Arial Black', fill: 'gradient', angle: 0, c1: '#ffffff', c2: '#d86a6a', c3: '#2a0a0a', stops: 3, ol1: 0.8, ol1C: '#000000', exDepth: 6, exAngle: 80, exC: '#000000', exC2: '#000000' }],
+  ['Violet Lean',  { font: 'Arial Black', fill: 'gradient', angle: 90, c1: '#8a00e8', c2: '#d84aff', stops: 2, perLine: false, warp: 'slant', warpAmt: 0.25, skew: -0.08 }],
+  ['Ghost Echo',   { font: 'Times New Roman', fill: 'solid', c1: '#244a24', shOp: 1, shBlur: 0, shX: -6, shY: -24, shC: '#d8e4d8' }],
+  ['Mossy Wave',   { font: 'Arial Black', fill: 'marble', c1: '#163410', c2: '#5a9a42', c3: '#2c5a22', c4: '#0c1e08', stops: 4, ol1: 1, ol1C: '#081405', exDepth: 5, exAngle: 45, exC: '#0c2008', exC2: '#000000', warp: 'wave', warpAmt: 0.35 }],
+  ['Grey Block',   { font: 'Impact', fill: 'gradient', angle: 0, c1: '#ffffff', c2: '#9a9a8c', stops: 2, perLine: false, exDepth: 18, exAngle: 45, exC: '#5e5e50', exC2: '#1a1a14', warp: 'perspective', warpAmt: -0.3 }],
+  ['Tilted Ink',   { font: 'Arial', weight: '700', fill: 'solid', c1: '#000000', warp: 'slant', warpAmt: 0.38 }],
+  ['Blue Blush',   { font: 'Arial Black', fill: 'gradient', angle: 0, c1: '#6a6aff', c2: '#2626b8', stops: 2, shOp: 0.9, shBlur: 0, shX: 3, shY: 3, shC: '#e48aa2' }],
+  ['Arc Serif',    { font: 'Times New Roman', fill: 'gradient', angle: 0, c1: '#a6d0ff', c2: '#2a64cc', stops: 2, perLine: false, warp: 'arch', warpAmt: 0.4 }],
+  ['Glass Italic', { font: 'Arial', italic: true, fill: 'solid', c1: '#ffffff', ol1: 1, ol1C: '#3a3a3a', shOp: 0.6, shBlur: 0, shX: 3, shY: 3, shC: '#a8a8a8' }],
+];
+STYLES.forEach(st => { st[2] = 'mine'; });
+OG.forEach(st => STYLES.push([st[0], st[1], 'og']));
+const THEMES = {
+  christmas: [
+    ['Candy Cane',     { font: 'Luckiest Guy', fill: 'stripes', c1: '#e8102a', c2: '#ffffff', angle: 135, texScale: 0.7, ol1: 3, ol1C: '#5a0010', gloss: 0.4, shOp: 0.4, shBlur: 6 }],
+    ['Snow Day',       { font: 'Mountains of Christmas', weight: '700', fill: 'gradient', c1: '#ff4a4a', c2: '#a00010', stops: 2, ol1: 3, ol1C: '#ffffff', ol2: 2, ol2C: '#0a5a1e', sparkles: 14, sparkC: '#ffffff', sparkSize: 0.8 }],
+    ['Tree Lights',    { font: 'Bowlby One', fill: 'gradient', c1: '#8ae85a', c2: '#0a6a1e', stops: 2, ol1: 2.5, ol1C: '#ffd700', glow: 12, glowC: '#ffe680', glowStr: 0.8, sparkles: 16, sparkC: '#ffde3a' }],
+    ['Gingerbread',    { font: 'Titan One', fill: 'gradient', c1: '#d88a3a', c2: '#8a4a14', stops: 2, bevel: 0.6, bevelSize: 6, ol1: 3, ol1C: '#ffffff', ol2: 2.5, ol2C: '#4a2006', shOp: 0.4, shBlur: 6 }],
+    ['Gold Bauble',    { font: 'Cinzel Decorative', weight: '900', fill: 'chrome', c1: '#fff0a8', c2: '#c08a00', c3: '#4a2a00', bevel: 0.6, bevelSize: 5, ol1: 2, ol1C: '#7a0010', glow: 12, glowC: '#ff2a3a', glowStr: 0.6, sparkles: 8, sparkC: '#fffbe0' }],
+  ],
+  monster: [
+    ['Goo Monster',    { font: 'Eater', fill: 'gradient', c1: '#c8ff4a', c2: '#2a8a00', stops: 2, ol1: 3, ol1C: '#0a2000', glow: 10, glowC: '#7aff00', glowStr: 0.7, warp: 'wave', warpAmt: 0.25 }],
+    ['Crypt Door',     { font: 'Butcherman', fill: 'stone', c1: '#3a4438', c2: '#a8b4a0', stops: 2, bevel: 0.5, bevelSize: 4, ol1: 2, ol1C: '#000000', shOp: 0.6, shBlur: 10 }],
+    ['Fang Club',      { font: 'Nosifer', fill: 'gradient', c1: '#ffffff', c2: '#c8c8c8', stops: 2, ol1: 3, ol1C: '#8a0000', ol2: 2, ol2C: '#000000', shOp: 0.5, shBlur: 8 }],
+    ['Purple Beast',   { font: 'Creepster', fill: 'gradient', c1: '#e888ff', c2: '#5a00a0', stops: 2, ol1: 3, ol1C: '#120020', exDepth: 10, exAngle: 60, exC: '#2a0040', exC2: '#08000e', warp: 'inflate', warpAmt: 0.3 }],
+    ['Mutant Mix',     { font: 'Rubik Wet Paint', fill: 'gradient', c1: '#faff3a', c2: '#4aff00', stops: 2, ol1: 3, ol1C: '#3a003a', glow: 16, glowC: '#c000ff', glowStr: 0.9 }],
+  ],
+  fire: [
+    ['Inferno',        { font: 'Bangers', fill: 'fire', c1: '#7a0a00', c2: '#ff3d0d', c3: '#ffb321', c4: '#fff6b0', stops: 4, ol1: 2, ol1C: '#200000', flames: 0.8, glow: 10, glowC: '#ff5a00', glowStr: 0.7 }],
+    ['Blue Blaze',     { font: 'Black Ops One', fill: 'gradient', c1: '#ffffff', c2: '#6ad0ff', c3: '#0050d0', stops: 3, ol1: 2, ol1C: '#001030', flames: 0.7, flameHue: 200, glow: 12, glowC: '#00b0ff', glowStr: 0.7 }],
+    ['Hot Coals',      { font: 'Ultra', fill: 'gradient', c1: '#ff7a00', c2: '#b01000', c3: '#2a0000', stops: 3, ol1: 2, ol1C: '#ffb000', glow: 20, glowC: '#ff3a00', glowStr: 1.1 }],
+    ['Pixel Hellfire', { font: 'Pixelify Sans', weight: '700', fill: 'gradient', c1: '#ffd23a', c2: '#e81000', stops: 2, ol1: 3, ol1C: '#000000', flames: 0.55, flamePix: 4 }],
+    ['Witchfire',      { font: 'Pirata One', fill: 'gradient', c1: '#e0ff8a', c2: '#2a9a00', stops: 2, ol1: 2, ol1C: '#0a2000', flames: 0.65, flameHue: 100, glow: 12, glowC: '#7aff3a', glowStr: 0.7 }],
+  ],
+  scifi: [
+    ['Laser Grid',     { font: 'Orbitron', fill: 'gradient', c1: '#ffffff', c2: '#00e5ff', c3: '#0040ff', stops: 3, ol1: 2, ol1C: '#001030', glow: 18, glowC: '#00c8ff', glowStr: 1, warp: 'perspective', warpAmt: 0.3 }],
+    ['Star Cruiser',   { font: 'Zen Dots', fill: 'chrome', c1: '#ffe9a0', c2: '#3a5aff', c3: '#000820', exDepth: 16, exAngle: 90, exC: '#0a1a4a', exC2: '#000000', sparkles: 8 }],
+    ['Android',        { font: 'Michroma', fill: 'stripes', c1: '#d0d8e2', c2: '#8a94a0', angle: 0, texScale: 0.25, ol1: 2, ol1C: '#00ff9a', glow: 10, glowC: '#00ff9a', glowStr: 0.8 }],
+    ['Mainframe',      { font: 'VT323', fill: 'solid', c1: '#39ff14', glow: 14, glowC: '#39ff14', glowStr: 1, exMode: 'echo', exBands: 3, exDepth: 12, exAngle: 0, exC: '#0a7a00', exC2: '#022a00' }],
+    ['Hyperdrive',     { font: 'Faster One', fill: 'gradient', c1: '#ff2bd6', c2: '#2b6bff', stops: 2, exMode: 'echo', exBands: 5, exDepth: 30, exAngle: 180, exC: '#ff2bd6', exC2: '#00e5ff', skew: 0.2 }],
+  ],
+  girly: [
+    ['Bubble Pop',     { font: 'Fredoka', weight: '700', fill: 'gradient', c1: '#ffc2e8', c2: '#ff5ab8', stops: 2, gloss: 0.6, ol1: 4, ol1C: '#ffffff', ol2: 3, ol2C: '#d6006e', sparkles: 8 }],
+    ['Princess',       { font: 'Cherry Bomb One', fill: 'glitter', c1: '#ff8ad8', c2: '#fff0fa', ol1: 3, ol1C: '#ffffff', ol2: 2, ol2C: '#b0007a', sparkles: 14, sparkC: '#ffffff' }],
+    ['Lip Gloss',      { font: 'Pacifico', fill: 'chrome', c1: '#ffe0f4', c2: '#ff3aa0', c3: '#5a0030', glow: 12, glowC: '#ff7ac8', glowStr: 0.8 }],
+    ['Pastel Dream',   { font: 'Fredoka', weight: '700', fill: 'gradient', angle: 90, perLine: false, c1: '#ffb8d8', c2: '#ffe6a8', c3: '#b8f0d0', c4: '#b8d4ff', stops: 4, ol1: 3, ol1C: '#ffffff', shOp: 0.5, shBlur: 0, shX: 4, shY: 4, shC: '#c88ad8' }],
+    ['Heartbreaker',   { font: 'Lobster', fill: 'gradient', c1: '#ff5a8a', c2: '#c0003a', stops: 2, ol1: 3, ol1C: '#ffffff', glow: 14, glowC: '#ff8ab8', glowStr: 0.8, warp: 'arch', warpAmt: 0.3 }],
+  ],
+};
+Object.entries(THEMES).forEach(([set, list]) => list.forEach(st => STYLES.push([st[0], st[1], set])));
+CLASSIC.forEach(st => STYLES.push([st[0], st[1], 'classic']));
+LOGO.forEach(st => STYLES.push([st[0], st[1], 'logo']));
+// some styles use a picture from the archive (textures/…): load it, or keep the drawn fill if it is missing
+const styleTex = st => st[1].tex ? archItems.find(a => a.src === 'textures/' + st[1].tex) : null;
+async function texForStyle(st) {
+  const it = styleTex(st); if (!it) return null;
+  try { return await loadArch(it); } catch (e) { return null; }
+}
+let currentStyle = 0;
+function applyStyle(i, opts = {}) {
+  const keep = readP();
+  const P = Object.assign({}, D, STYLES[i][1]);
+  for (const k of ['text', 'size', 'pad', 'lineH', 'align', 'caps']) P[k] = keep[k];
+  delete P.tex;
+  const pend = texForStyle(STYLES[i]).then(t => { if (t) { texImg = t.img; texImgId = t.id; $('fill').value = 'image'; $('imgFit').value = 'tile'; markTex(); } });
+  if (opts.keepWarp) { P.warp = keep.warp; P.warpAmt = keep.warpAmt; P.warpFreq = keep.warpFreq; P.warpPhase = keep.warpPhase; }
+  writeP(P);
+  currentStyle = i;
+  document.querySelectorAll('#gallery button').forEach((b, j) => b.classList.toggle('on', j === i));
+  Promise.all([ensureFont(P), pend]).then(schedule);
+}
+
+/* =====================================================================
+   galleries
+   ===================================================================== */
+function thumb(P, cw, ch) {
+  const c = canvasOf(cw, ch);
+  let r = null;
+  try { r = render(P, { pad: 2 }); } catch (e) { /* skip */ }
+  if (r) { const k = Math.min(cw / r.width, ch / r.height); c.getContext('2d').drawImage(r, (cw - r.width * k) / 2, (ch - r.height * k) / 2, r.width * k, r.height * k); }
+  return c;
+}
+async function buildGalleries() {
+  const g = $('gallery'), wg = $('warpGallery');
+  STYLES.forEach(([name, , set], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.title = name; b.dataset.set = set;
+    b.innerHTML = `<canvas width="160" height="92"></canvas><span>${name}</span>`;
+    b.addEventListener('click', () => applyStyle(i));
+    g.append(b);
+  });
+  WARP_TILES.forEach(([w, a, name]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.title = name;
+    b.innerHTML = `<canvas width="120" height="60"></canvas><span>${name}</span>`;
+    b.addEventListener('click', () => { $('warp').value = w; setVal('warpAmt', a); markWarp(); schedule(); });
+    wg.append(b);
+  });
+  // warp icons: plain dark letters
+  WARP_TILES.forEach(([w, a], i) => {
+    const P = Object.assign({}, D, { text: 'abcdef', font: 'Arial Black', size: 40, fill: 'solid', c1: '#000080', warp: w, warpAmt: a, warpFreq: 1 });
+    const c = thumb(P, 120, 60); wg.children[i].querySelector('canvas').getContext('2d').drawImage(c, 0, 0);
+  });
+  markWarp();
+  // style thumbnails, one per frame so the page stays responsive
+  await Promise.all(STYLES.map(([, s]) => ensureFont(Object.assign({}, D, s))));
+  for (let i = 0; i < STYLES.length; i++) {
+    const P = Object.assign({}, D, STYLES[i][1], { text: 'Wow', size: 64, pad: 2 });
+    const t = await texForStyle(STYLES[i]);
+    const keep = [texImg, texImgId];
+    if (t) { texImg = t.img; texImgId = t.id; P.fill = 'image'; P.imgFit = 'tile'; }
+    const c = thumb(P, 160, 92); g.children[i].querySelector('canvas').getContext('2d').drawImage(c, 0, 0);
+    [texImg, texImgId] = keep;
+    await new Promise(r => setTimeout(r, 0));
+  }
+}
+function markWarp() {
+  const w = $('warp').value, a = numVal('warpAmt');
+  let best = -1, bd = Infinity;
+  WARP_TILES.forEach(([k, v], i) => { if (k !== w) return; const d = k === 'none' ? 0 : Math.abs(v - a) + (Math.sign(v) !== Math.sign(a) ? 10 : 0); if (d < bd) { bd = d; best = i; } });
+  document.querySelectorAll('#warpGallery button').forEach((b, i) => b.classList.toggle('on', i === best));
+}
+
+/* =====================================================================
+   main render loop
+   ===================================================================== */
+let last = null, pending = false;
+const out = $('out');
+function renderNow() {
+  const P = readP(), t0 = performance.now();
+  let r;
+  try { r = render(P, { lock: animLock }); }
+  catch (e) { status(e.message, true); return; }
+  if (!r) { out.width = 1; out.height = 1; last = null; status('type some text first', true); $('dims').textContent = '0 × 0 px'; return; }
+  last = r;
+  out.width = r.width; out.height = r.height;
+  const x = out.getContext('2d');
+  if ($('bgOn').checked) { x.fillStyle = $('bgC').value; x.fillRect(0, 0, r.width, r.height); }
+  x.drawImage(r, 0, 0);
+  const ms = Math.round(performance.now() - t0);
+  $('dims').textContent = `${r.width} × ${r.height} px`; $('tms').textContent = `${ms} ms`;
+  if (!animLock) status($('bgOn').checked ? 'ready · png with background colour' : 'ready · transparent png');
+  document.querySelector('.win-title .ttl').textContent = `T-T-Texts - [${slug(P.text)}.ttx]`;
+}
+function schedule() {
+  if (pending) return; pending = true;
+  requestAnimationFrame(() => { pending = false; renderNow(); });
+}
+const slug = t => (t.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'title');
+
+$('panel').addEventListener('input', e => {
+  if (e.target.closest('#animBox')) return;
+  if (e.target.id === 'font' || e.target.id === 'weight' || e.target.id === 'italic') { ensureFont(readP()).then(schedule); return; }
+  if (e.target.id === 'warp' || e.target.id === 'warpAmt' || e.target.id === 'warpAmtN') markWarp();
+  schedule();
+});
+$('panel').addEventListener('change', e => { if (e.target.type === 'number' && !e.target.closest('#animBox')) schedule(); });
+['pad', 'bgOn', 'bgC'].forEach(id => $(id).addEventListener('input', schedule));
+$('darkStage').addEventListener('change', () => $('stage').classList.toggle('dark', $('darkStage').checked));
+$('zoom').addEventListener('change', () => {
+  const z = $('zoom').value, st = $('stage');
+  st.classList.toggle('fit', z === 'fit');
+  out.style.width = z === 'fit' ? '' : (out.width * +z) + 'px';
+});
+
+/* ---------------------------------------------------------------- palettes from Choosing Colors */
+function fillPalettes() {
+  const sel = $('palPick'); sel.length = 1;
+  const live = PaletteLink.live();
+  if (live && live.length) sel.add(new Option(`Open in Choosing Colors (${live.length})`, 'live'));
+  PaletteLink.saved().forEach((p, i) => sel.add(new Option(`My palette: ${p.name}`, 's' + i)));
+  Object.keys(PaletteLink.MONO).forEach(k => sel.add(new Option(k, 'm:' + k)));
+  $('palHint').style.display = live && live.length ? 'none' : '';
+}
+$('palPick').addEventListener('change', () => {
+  const v = $('palPick').value; if (!v) return;
+  let cs = v === 'live' ? PaletteLink.live() : v.startsWith('m:') ? PaletteLink.MONO[v.slice(2)] : (PaletteLink.saved()[+v.slice(1)] || {}).c;
+  if (!cs || cs.length < 1) return;
+  // spread the palette over the four colour slots
+  const pick = cs.length <= 4 ? cs : [0, 1, 2, 3].map(i => cs[Math.round(i * (cs.length - 1) / 3)]);
+  pick.forEach((c, i) => { $('c' + (i + 1)).value = c; });
+  $('stops').value = String(clamp(pick.length, 2, 4));
+  if ($('fill').value === 'solid') $('fill').value = 'gradient';
+  $('palPick').value = ''; schedule();
+});
+PaletteLink.watch(fillPalettes, fillPalettes);
+
+/* ---------------------------------------------------------------- image texture + own fonts */
+/* ---------------------------------------------------------------- texture pool */
+// built-in tiles, drawn here (seamless 128×128), + files listed in textures/list.js, + your uploads
+let texImg = null, texImgId = 0, upId = 5000;
+const TT = 128;
+function tnoise(x, y, s, px, py) {
+  const w = (v, p) => ((v % p) + p) % p, xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const a = hash2(w(xi, px), w(yi, py), s), b = hash2(w(xi + 1, px), w(yi, py), s), c = hash2(w(xi, px), w(yi + 1, py), s), d = hash2(w(xi + 1, px), w(yi + 1, py), s);
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+// tileable fbm: u, v in 0..1, px / py = lattice cells across the tile
+function tfbm(u, v, s, px, py, oct = 4) {
+  let t = 0, amp = 0.5, f = 1, n = 0;
+  for (let i = 0; i < oct; i++) { t += amp * tnoise(u * px * f, v * py * f, s + i * 31, px * f, py * f); n += amp; amp *= 0.5; f *= 2; }
+  return t / n;
+}
+function hslRgb(h, s, l) {
+  h = ((h % 360) + 360) % 360 / 360; s /= 100; l /= 100;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = t => { t = (t + 1) % 1; return 255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p); };
+  return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+}
+const hslHex = (h, s, l) => rgbHex(hslRgb(h, s, l));
+function pixTile(fn) {
+  const c = canvasOf(TT, TT), x = c.getContext('2d'), id = x.createImageData(TT, TT), d = id.data;
+  for (let y = 0; y < TT; y++) for (let xx = 0; xx < TT; xx++) {
+    const col = fn(xx / TT, y / TT, xx, y), i = (y * TT + xx) * 4;
+    d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+  }
+  x.putImageData(id, 0, 0); return c;
+}
+// draw something 9 times so whatever crosses an edge comes back on the other side
+function wrapped(x, fn) { for (const dx of [-TT, 0, TT]) for (const dy of [-TT, 0, TT]) { x.save(); x.translate(dx, dy); fn(); x.restore(); } }
+const rampAt = (lut, t) => { const i = Math.round(clamp(t, 0, 1) * 255) * 3; return [lut[i], lut[i + 1], lut[i + 2]]; };
+function star4(x, px, py, s) {
+  const t = s * 0.15; x.beginPath();
+  x.moveTo(px, py - s); x.lineTo(px + t, py - t); x.lineTo(px + s, py); x.lineTo(px + t, py + t);
+  x.lineTo(px, py + s); x.lineTo(px - t, py + t); x.lineTo(px - s, py); x.lineTo(px - t, py - t); x.closePath(); x.fill();
+}
+
+function markTex() {
+  const on = $('fill').value === 'image';
+  document.querySelectorAll('#texPool button').forEach(b => b.classList.toggle('on', on && +b.dataset.id === texImgId));
+}
+function selectTex(t) {
+  texImg = t.img; texImgId = t.id;
+  $('fill').value = 'image';
+  markTex(); schedule(); status('texture: ' + t.name + (t.cat ? ` (${t.cat})` : ''));
+}
+// own = your uploads; the archive (textures/list.js) is loaded one picture at a time, when used
+const ownTex = [];
+const ARCH = (window.TT_ARCHIVE && window.TT_ARCHIVE.categories) || [];
+const archItems = [];      // [{ id, name, cat, catId, src }]
+ARCH.forEach(c => c.files.forEach(f => archItems.push({ id: 10000 + archItems.length, name: f.replace(/\.[^.]+$/, ''), cat: c.name, catId: c.id, src: `textures/${c.id}/${f}` })));
+const archLoaded = new Map();
+function loadArch(t) {
+  if (archLoaded.has(t.id)) return archLoaded.get(t.id);
+  const pr = new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(Object.assign({}, t, { img }));
+    img.onerror = () => { archLoaded.delete(t.id); rej(new Error('could not load ' + t.src)); };
+    img.src = t.src;
+  });
+  archLoaded.set(t.id, pr); return pr;
+}
+function ownButton(t) {
+  const b = document.createElement('button'); b.type = 'button'; b.title = t.name; b.dataset.id = t.id;
+  const c = canvasOf(48, 48), x = c.getContext('2d');
+  // a 2×2 repeat shows whether it tiles
+  const k = 24 / Math.max(t.img.width, t.img.height);
+  x.fillStyle = x.createPattern(t.img, 'repeat'); x.setTransform(k, 0, 0, k, 0, 0); x.fillRect(0, 0, 48 / k, 48 / k);
+  b.append(c);
+  b.addEventListener('click', () => selectTex(t));
+  return b;
+}
+function archButton(t) {
+  const b = document.createElement('button'); b.type = 'button'; b.title = t.name; b.dataset.id = t.id;
+  const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = t.src;
+  im.onerror = () => b.remove();
+  b.append(im);
+  b.addEventListener('click', () => loadArch(t).then(selectTex).catch(e => status(e.message, true)));
+  return b;
+}
+function showCat() {
+  const id = $('texCat').value, box = $('texPool');
+  box.innerHTML = ''; box.scrollTop = 0;
+  box.append(...(id === 'own' ? ownTex.map(ownButton) : archItems.filter(t => t.catId === id).map(archButton)));
+  $('texCredit').style.display = id === 'own' ? 'none' : '';
+  markTex();
+}
+function buildTexPool() {
+  const sel = $('texCat');
+  ARCH.forEach(c => sel.add(new Option(`${c.name} (${c.files.length})`, c.id)));
+  sel.add(new Option(`Your uploads (${ownTex.length})`, 'own'));
+  sel.addEventListener('change', showCat);
+  showCat();
+}
+function useTexture(file) {
+  ToolUI.loadImage(file).then(img => {
+    const t = { name: file.name ? file.name.replace(/\.[^.]+$/, '') : 'pasted', img, id: ++upId };
+    ownTex.unshift(t);
+    $('texCat').querySelector('option[value="own"]').text = `Your uploads (${ownTex.length})`;
+    $('texCat').value = 'own'; showCat(); selectTex(t);
+  }).catch(e => status(e.message, true));
+}
+$('texFile').addEventListener('change', e => { [...e.target.files].forEach(useTexture); e.target.value = ''; });
+ToolUI.watchImages(useTexture);
+$('fill').addEventListener('change', markTex);
+
+/* ---------------------------------------------------------------- randomizer */
+const undo = [];
+function remember() {
+  undo.push({ P: readP(), tex: texImg, texId: texImgId });
+  if (undo.length > 50) undo.shift();
+  $('rndUndo').disabled = false;
+}
+$('rndUndo').addEventListener('click', () => {
+  const h = undo.pop(); if (!h) return;
+  texImg = h.tex; texImgId = h.texId;
+  writeP(h.P); markWarp(); markTex();
+  $('rndUndo').disabled = !undo.length;
+  ensureFont(h.P).then(schedule);
+});
+const lum = h => { const c = hexRgb(h); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+function randomPalette(r) {
+  const h = r() * 360, scheme = Math.floor(r() * 4);
+  const hs = [[h, h + 25, h + 50, h - 25], [h, h + 20, h + 180, h + 200], [h, h + 120, h + 240, h + 60], [h, h + 150, h + 210, h + 30]][scheme];
+  return [hslHex(hs[0], 95, 72), hslHex(hs[1], 95, 57), hslHex(hs[2], 85, 45), hslHex(hs[3], 75, 26)];
+}
+const RANDOM_FONTS = FONTS.map(f => f[0]).filter(f => !['Courier New', 'Times New Roman', 'Georgia', 'Trebuchet MS', 'Special Elite'].includes(f));
+// 🔒 locks: what the dice must not touch. Each lock sits next to the label of its first control.
+const LOCKS = {
+  text:     { at: 'rndText', name: 'text', keys: ['text'] },
+  font:     { at: 'font', name: 'font', keys: ['font', 'weight', 'italic'] },
+  fill:     { at: 'fill', name: 'fill & texture', keys: ['fill', 'stops', 'angle', 'perLine', 'texScale', 'seed', 'imgFit', 'hue', 'faceOp'] },
+  colors:   { at: 'c1', name: 'colours', keys: ['c1', 'c2', 'c3', 'c4'] },
+  shape:    { at: 'warp', name: 'shape', keys: ['warp', 'warpAmt', 'warpFreq', 'warpPhase'] },
+  surface:  { at: 'gloss', name: 'gloss, shine & bevel', keys: ['gloss', 'shine', 'shinePos', 'bevel', 'bevelSize', 'bevelStyle'] },
+  outline:  { at: 'ol1', name: 'outlines', keys: ['ol1', 'ol1C', 'ol2', 'ol2C'] },
+  depth:    { at: 'exMode', name: '3D', keys: ['exMode', 'exDepth', 'exAngle', 'exC', 'exC2', 'exBands'] },
+  shadow:   { at: 'shOp', name: 'shadow', keys: ['shOp', 'shC', 'shX', 'shY', 'shBlur'] },
+  glow:     { at: 'glow', name: 'glow', keys: ['glow', 'glowC', 'glowStr'] },
+  flames:   { at: 'flames', name: 'flames', keys: ['flames', 'flamePix', 'flameHue', 'flameRand', 'flameGap'] },
+  sparkles: { at: 'sparkles', name: 'sparkles', keys: ['sparkles', 'sparkC', 'sparkSize'] },
+};
+const locked = new Set();
+try { JSON.parse(localStorage.getItem('tt-locks') || '[]').forEach(k => { if (LOCKS[k]) locked.add(k); }); } catch (e) {}
+Object.entries(LOCKS).forEach(([k, L]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'lock'; b.dataset.lock = k;
+  const paint = () => { const on = locked.has(k); b.classList.toggle('on', on); b.textContent = on ? '🔒' : '🔓'; b.title = (on ? 'Locked: the dice keep the ' : 'Lock the ') + L.name; b.setAttribute('aria-pressed', on); };
+  b.addEventListener('click', () => { locked.has(k) ? locked.delete(k) : locked.add(k); paint(); try { localStorage.setItem('tt-locks', JSON.stringify([...locked])); } catch (e) {} });
+  paint();
+  const el = $(L.at), row = el.closest('.f');
+  if (row) row.querySelector('.k').append(b); else el.parentNode.prepend(b);
+});
+let rolling = false;
+async function randomize() {
+  if (rolling) return;
+  const on = id => $(id).checked, r = Math.random, pick = a => a[Math.floor(r() * a.length)], rr = (a, b) => a + r() * (b - a);
+  if (!on('rndFont') && !on('rndFill') && !on('rndFx') && !on('rndShape')) { status('tick at least one thing to shuffle', true); return; }
+  remember(); rolling = true;
+  let texNote = '';
+  const P = readP(), before = readP(), texBefore = [texImg, texImgId];
+  // colours: light → dark
+  let pal = null;
+  const mode = $('rndCol').value;
+  if (mode === 'palette') {
+    const live = PaletteLink.live();
+    if (live && live.length >= 2) { const cs = [...live].sort((a, b) => lum(b) - lum(a)); pal = [0, 1, 2, 3].map(i => cs[Math.round(i * (cs.length - 1) / 3)]); }
+    else status('no palette open in Choosing Colors: using a random one');
+  }
+  if (mode === 'keep') pal = [P.c1, P.c2, P.c3, P.c4];
+  if (!pal) pal = randomPalette(r);
+  const darkest = [...pal].sort((a, b) => lum(a) - lum(b))[0], ink = mixHex(darkest, '#000000', 0.55);
+
+  if (on('rndFont')) { P.font = pick(RANDOM_FONTS); P.weight = '400'; P.italic = r() < 0.1; }
+  if (on('rndFill')) {
+    const kinds = [];
+    if (on('rndSolid')) kinds.push('solid');
+    if (on('rndGrad')) kinds.push('grad', 'grad');
+    if (on('rndTex')) kinds.push('tex', 'tex');
+    const k = kinds.length ? pick(kinds) : 'grad';
+    [P.c1, P.c2, P.c3, P.c4] = pal;
+    P.hue = 0; P.faceOp = 1; P.seed = 1 + Math.floor(r() * 99);
+    if (k === 'solid') { P.fill = 'solid'; P.c1 = pick(pal.slice(0, 3)); }
+    else if (k === 'grad') {
+      P.fill = pick(['gradient', 'gradient', 'gradient', 'chrome', 'rainbow']);
+      P.stops = pick([2, 3, 3, 4]); P.angle = pick([0, 0, 0, 90, 45, 135, 180]); P.perLine = r() < 0.8;
+      if (P.fill === 'chrome') { P.c1 = pick(['#8fc8ff', '#ffd27a', '#ff9ad5', pal[0]]); P.c2 = pick(['#a57f52', '#6b4a2a', pal[2]]); P.c3 = '#10141f'; }
+    } else if (r() < 0.7) {
+      // a picture from the pool: the category shown in Fill, the whole archive, or the built-in tiles
+      const src = $('rndTexSrc').value, shown = $('texCat').value;
+      let t = null;
+      try {
+        if (src === 'shown' && shown === 'own' && ownTex.length) t = pick(ownTex);
+        else t = await loadArch(pick(src === 'any' || shown === 'own' ? archItems : archItems.filter(a => a.catId === shown)));
+      } catch (e) { t = ownTex.length ? pick(ownTex) : null; }
+      if (!t) { P.fill = 'marble'; texNote = ''; } else {
+      texImg = t.img; texImgId = t.id;
+      P.fill = 'image'; P.imgFit = 'tile'; P.texScale = +rr(0.6, 1.5).toFixed(2);
+      texNote = ' · ' + t.name; }
+    } else {
+      P.fill = pick(['stripes', 'checker', 'halftone', 'glitter', 'stone', 'marble', 'fire', 'plasma']);
+      P.texScale = +rr(0.7, 1.5).toFixed(2); P.angle = pick([0, 45, 90, 135]); P.stops = 4;
+    }
+  }
+  if (on('rndFx')) {
+    Object.assign(P, { gloss: 0, shine: 0, bevel: 0, ol1: 0, ol2: 0, exDepth: 0, shOp: 0, glow: 0, flames: 0, sparkles: 0 });
+    if (r() < 0.85) { P.ol1 = Math.round(rr(2, 7)); P.ol1C = r() < 0.8 ? ink : '#ffffff'; }
+    if (r() < 0.35) { P.ol2 = Math.round(rr(2, 6)); P.ol2C = P.ol1C === '#ffffff' ? ink : pick(['#ffffff', '#ffffff', pal[0]]); }
+    if (r() < 0.45) {
+      P.exMode = r() < 0.7 ? 'block' : 'echo'; P.exDepth = Math.round(rr(6, 28)); P.exAngle = pick([30, 45, 60, 90, 120, 135]);
+      if (P.exMode === 'block') { P.exC = mixHex(pal[3], '#000000', 0.15); P.exC2 = mixHex(pal[3], '#000000', 0.7); }
+      else { P.exBands = Math.round(rr(2, 5)); P.exC = pal[1]; P.exC2 = pal[3]; }
+    }
+    if (r() < 0.5) {
+      const hard = r() < 0.35;
+      P.shOp = hard ? 1 : +rr(0.25, 0.5).toFixed(2); P.shBlur = hard ? 0 : Math.round(rr(6, 18));
+      P.shX = Math.round(rr(3, 10)); P.shY = Math.round(rr(5, 12)); P.shC = hard ? pick([ink, pal[2], '#000000']) : '#000000';
+    }
+    if (r() < 0.25) { P.glow = Math.round(rr(8, 22)); P.glowC = pick(pal); P.glowStr = +rr(0.7, 1.5).toFixed(2); }
+    const surf = pick(['gloss', 'gloss', 'bevel', 'bevel', 'shine', 'none']);
+    if (surf === 'gloss') P.gloss = +rr(0.35, 0.8).toFixed(2);
+    else if (surf === 'bevel') { P.bevel = +rr(0.3, 0.8).toFixed(2); P.bevelSize = Math.round(rr(4, 14)); P.bevelStyle = pick(['round', 'chisel']); }
+    else if (surf === 'shine') P.shine = +rr(0.4, 0.8).toFixed(2);
+    if (r() < 0.08) P.flames = +rr(0.35, 0.7).toFixed(2);
+    if (r() < 0.12) { P.sparkles = Math.round(rr(6, 16)); P.sparkC = '#ffffff'; }
+  }
+  if (on('rndShape')) {
+    if (r() < 0.3) P.warp = 'none';
+    else { const w = pick(WARP_TILES.slice(1)); P.warp = w[0]; P.warpAmt = +(w[1] * rr(0.6, 1.1)).toFixed(2); P.warpFreq = 1; P.warpPhase = 0; }
+  }
+  // put back whatever is locked
+  locked.forEach(k => LOCKS[k].keys.forEach(key => { P[key] = before[key]; }));
+  if (locked.has('fill')) { [texImg, texImgId] = texBefore; texNote = ''; }
+  writeP(P); markWarp(); markTex();
+  document.querySelectorAll('#gallery button').forEach(b => b.classList.remove('on'));
+  rolling = false;
+  ensureFont(P).then(() => { schedule(); status(`🎲 ${P.font} · ${P.fill === 'image' ? 'texture' + texNote : P.fill}${on('rndFx') ? ' · new effects' : ''}`); });
+}
+$('rndBtn').addEventListener('click', randomize);
+$('rndTop').addEventListener('click', randomize);
+// a nod to Hamilton: song titles only
+const PHRASES = ['Non-Stop', 'My Shot', 'Wait For It', 'Satisfied', 'Helpless', 'Right Hand Man', 'The Room Where It Happens',
+  'Yorktown', 'Guns and Ships', 'History Has Its Eyes on You'];
+// your own list (one per line, kept in localStorage) replaces the built-in phrases when it is not empty
+try { $('phrases').value = localStorage.getItem('tt-phrases') || ''; } catch (e) {}
+$('phrases').addEventListener('input', () => { try { localStorage.setItem('tt-phrases', $('phrases').value); } catch (e) {} });
+function randomText() {
+  if (locked.has('text')) { status('text is locked 🔒'); return; }
+  const own = $('phrases').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const list = own.length ? own : PHRASES, cur = $('text').value;
+  let t = list[Math.floor(Math.random() * list.length)];
+  for (let k = 0; k < 20 && t === cur && list.length > 1; k++) t = list[Math.floor(Math.random() * list.length)];
+  $('text').value = t; schedule();
+}
+$('rndText').addEventListener('click', randomText);
+$('rndAll').addEventListener('click', () => { randomText(); randomize(); });
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest('input, textarea, select, button, [contenteditable]')) return;
+  e.preventDefault(); randomize();
+});
+let userFonts = 0;
+$('fontFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const name = 'Own font ' + (++userFonts) + ' (' + f.name.replace(/\.[^.]+$/, '') + ')';
+    const ff = new FontFace(name, await f.arrayBuffer());
+    await ff.load(); document.fonts.add(ff);
+    $('font').add(new Option(name, name)); $('font').value = name;
+    fontReady.add(`${$('italic').checked}|${$('weight').value}|${name}`);
+    schedule(); status('font loaded: ' + f.name);
+  } catch (err) { status('could not read that font file', true); }
+});
+
+/* ---------------------------------------------------------------- export */
+function exportCanvas() { if (!last) throw new Error('empty'); return out; }
+$('savePng').addEventListener('click', () => {
+  if (!last) { status('nothing to save yet', true); return; }
+  out.toBlob(b => { ToolUI.download(b, slug(readP().text) + '.png'); status(`saved ${out.width}×${out.height}px png`); }, 'image/png');
+});
+$('copyPng').addEventListener('click', () => ToolUI.copyImage(exportCanvas));
+ToolUI.copyShortcut(() => ToolUI.copyImage(exportCanvas));
+
+/* ---------------------------------------------------------------- animation */
+const anim = Animator.attach({
+  panel: $('panel'), box: $('animBox'), name: 't-t-texts',
+  run: renderNow, canvas: () => out,
+  exclude: ['size', 'exBands', 'seed', 'texScale'],
+  sizes: [{ label: '100%', scale: 1, smooth: true }, { label: '75%', scale: 0.75, smooth: true }, { label: '50%', scale: 0.5, smooth: true }, { label: '25%', scale: 0.25, smooth: true }],
+  prepass: true,
+  onStart: () => { animLock = true; lockBox = null; },
+  onReset: () => { animLock = false; lockBox = null; },
+});
+const ANIMS = {
+  wave:    () => { if (!['wave', 'flag'].includes($('warp').value)) { $('warp').value = 'wave'; setVal('warpAmt', 0.35); markWarp(); } return [[{ key: 'warpPhase', from: 0, to: 360 }], { dur: 1.5, fps: 15, ease: 'linear', loop: 'once' }]; },
+  shine:   () => { if (numVal('shine') < 0.2) setVal('shine', 0.8); return [[{ key: 'shinePos', from: -0.3, to: 1.3 }], { dur: 1.6, fps: 15, ease: 'smooth', loop: 'once' }]; },
+  hue:     () => [[{ key: 'hue', from: 0, to: 360 }], { dur: 2, fps: 15, ease: 'linear', loop: 'once' }],
+  glow:    () => { const g = numVal('glow') || 12; if (!numVal('glow')) setVal('glow', g); return [[{ key: 'glow', from: g * 0.5, to: g * 1.6 }], { dur: 1.2, fps: 15, ease: 'sine', loop: 'ping' }]; },
+  flames:  () => { if (numVal('flames') < 0.2) setVal('flames', 0.6); return [[{ key: 'flameT', from: 0, to: 1 }], { dur: 1.2, fps: 15, ease: 'linear', loop: 'once' }]; },
+  twinkle: () => { if (numVal('sparkles') < 1) setVal('sparkles', 12); return [[{ key: 'twinkle', from: 0, to: 1 }], { dur: 1.2, fps: 15, ease: 'linear', loop: 'once' }]; },
+  bounce:  () => { if ($('warp').value === 'none') { $('warp').value = 'arch'; markWarp(); } const a = Math.abs(numVal('warpAmt')) || 0.5; return [[{ key: 'warpAmt', from: -a, to: a }], { dur: 1.6, fps: 15, ease: 'sine', loop: 'ping' }]; },
+  spin3d:  () => { if (numVal('exDepth') < 1) setVal('exDepth', 18); return [[{ key: 'exAngle', from: 0, to: 360 }], { dur: 2, fps: 15, ease: 'linear', loop: 'once' }]; },
+};
+$('animPreset').addEventListener('change', () => {
+  const k = $('animPreset').value; if (!k) return;
+  const [tracks, opt] = ANIMS[k]();
+  anim.setTracks(tracks, opt);
+  $('animPreset').value = ''; schedule();
+  status('animation loaded: press ▶ preview or export gif');
+});
+
+/* ---------------------------------------------------------------- hero logo + taskbar */
+let heroStyle = Math.floor(Math.random() * STYLES.length);
+function drawHero() {
+  const s = STYLES[heroStyle][1];
+  const P = Object.assign({}, D, s, { text: 'T-T-Texts', size: 78, pad: 4, warp: s.warp || 'arch', warpAmt: s.warp ? s.warpAmt : 0.22, flames: Math.min(0.4, s.flames || 0) });
+  ensureFont(P).then(() => {
+    try { const r = render(P); if (!r) return; const h = $('hero'); h.width = r.width; h.height = r.height; h.getContext('2d').drawImage(r, 0, 0); } catch (e) { /* the header is decoration */ }
+  });
+}
+$('galSet').addEventListener('change', () => {
+  const v = $('galSet').value;
+  document.querySelectorAll('#gallery button').forEach(b => { b.style.display = v === 'all' || b.dataset.set === v ? '' : 'none'; });
+});
+$('hero').addEventListener('click', () => { heroStyle = (heroStyle + 1) % STYLES.length; drawHero(); });
+$('startBtn').addEventListener('click', e => { e.stopPropagation(); $('startMenu').classList.toggle('open'); $('startBtn').classList.toggle('on'); });
+document.addEventListener('click', e => { if (!e.target.closest('#startMenu')) { $('startMenu').classList.remove('open'); $('startBtn').classList.remove('on'); } });
+const tick = () => { const d = new Date(); $('clock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+tick(); setInterval(tick, 15000);
+
+/* ---------------------------------------------------------------- boot */
+(async () => {
+  fillPalettes();
+  buildTexPool();
+  writeP(Object.assign({}, D));
+  // wait for the web fonts (but never forever)
+  const timeout = new Promise(r => setTimeout(r, 4000));
+  await Promise.race([Promise.all([ensureFont(D), document.fonts ? document.fonts.ready : null]), timeout]);
+  applyStyle(0);
+  renderNow();
+  drawHero();
+  buildGalleries();
+})();
+</script>
+</body>
+</html>

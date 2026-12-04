@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dither Engraver - 3DGoblinDev</title>
+<meta name="description" content="Dither Engraver: dither any image with error diffusion (Floyd-Steinberg, Atkinson, Jarvis, Stucki, Sierra...), ordered Bayer matrices, halftone and engraving line patterns, with preset, custom or auto-extracted palettes. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▒</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools-theme/crypt.css">
+<style>
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .sw { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .sw input[type=color] { width: 30px; height: 26px; }
+  .sw button { margin: 0; padding: 0 5px; font-size: 13px; line-height: 1.1; outline: none; }
+  #ramp { height: 14px; border: 1px solid var(--line2); margin: 4px 0; image-rendering: pixelated; width: 100%; display: block; }
+  #palText { height: 46px; font-size: 16px; }
+  .tool-stage canvas { image-rendering: pixelated; }
+  /* checkerboard under the result: transparent pixels show as squares, not as black */
+  .tool-stage #out { background: repeating-conic-gradient(#2c2236 0 25%, #191220 0 50%) 0 0 / 16px 16px; }
+  .tool-stage.fit canvas { max-width: none; max-height: none; }
+  /* invisible copy of the result at the export size, laid over the canvas:
+     right-click → copy / save image (or dragging it out) gives the export size, not the dithered pixels */
+  .tool-stage { position: relative; }
+  #outCopy { position: absolute; opacity: 0; display: none; }
+</style>
+</head>
+<body>
+
+<header class="tool-head">
+  <div class="art-glow" aria-hidden="true"></div>
+  <img class="art" src="../Images/tools/castle-head.png" alt="" width="400" height="200">
+  <a class="tool-back" href="../more.html">back to the tools</a>
+  <nav class="tool-nav">
+    <a href="../index.html">home</a>
+    <a href="../portfolio.html">portfolio</a>
+    <a href="../library/">grimoire</a>
+    <a href="../more.html">more</a>
+    <a href="../ascii-mosaic/">ascii mosaic</a>
+    <a class="here">dither engraver</a>
+    <a href="../colors/">choosing colors</a>
+    <a href="../wordart/">t-t-texts</a>
+    <a href="../contact.html">contact</a>
+  </nav>
+  <div class="inner">
+    <h1 class="tool-title">Dither Engraver</h1>
+    <div class="tool-sub">few colours, many dots · <b>✠</b> error diffusion, matrices &amp; burin lines</div>
+  </div>
+</header>
+
+<div class="tool-app">
+<aside class="tool-panel" id="panel">
+
+  <fieldset class="sect">
+    <legend><span class="n">I.</span>Source</legend>
+    <div class="row"><input type="file" id="srcFile" accept="image/*" multiple></div>
+    <div class="hint">or drag &amp; drop / paste (Ctrl+V) images anywhere: they all go to the pack below the picture</div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">II.</span>Prepare</legend>
+    <div class="f"><span class="k">Pixel size</span><input type="range" id="px" min="1" max="16" step="1" value="2" data-max="128"></div>
+    <div class="hint" id="sizeInfo"></div>
+    <div class="f"><span class="k">Brightness</span><input type="range" id="bright" min="-0.5" max="0.5" step="0.01" value="0" data-min="-1" data-max="1"></div>
+    <div class="f"><span class="k">Contrast</span><input type="range" id="contrast" min="0" max="3" step="0.05" value="1" data-max="10"></div>
+    <div class="f"><span class="k">Gamma</span><input type="range" id="gamma" min="0.2" max="3" step="0.05" value="1" data-min="0.05" data-max="10"></div>
+    <div class="f"><span class="k">Saturation</span><input type="range" id="sat" min="0" max="2" step="0.05" value="1" data-max="5"></div>
+    <div class="f"><span class="k">Sharpen</span><input type="range" id="sharp" min="0" max="2" step="0.05" value="0" data-max="6"></div>
+    <div class="f"><span class="k">Invert</span><input type="checkbox" id="invert"></div>
+    <div class="f"><span class="k">Transparency</span>
+      <select id="alphaMode">
+        <option value="dither" selected>Keep, dithered edges</option>
+        <option value="keep">Keep, hard cut</option>
+        <option value="off">Ignore (flatten)</option>
+      </select></div>
+    <div class="f" id="alphaRow"><span class="k">Alpha threshold</span><input type="range" id="alphaT" min="0" max="1" step="0.01" value="0.5"></div>
+    <div class="hint" id="alphaHint"></div>
+    <div class="f"><span class="k">Key out colour</span>
+      <select id="keyMode">
+        <option value="off" selected>Off</option>
+        <option value="auto">Auto (corner colour)</option>
+        <option value="pick">This colour</option>
+      </select>
+      <input type="color" id="keyColor" value="#000000" aria-label="Colour to make transparent"></div>
+    <div class="f" id="keyTolRow"><span class="k">Key tolerance</span><input type="range" id="keyTol" min="0" max="0.6" step="0.01" value="0.12" data-max="1"></div>
+    <div class="f" id="keyEdgeRow"><span class="k">Only outer bg</span><input type="checkbox" id="keyEdge" checked></div>
+    <div class="hint" id="keyHint">pasted images often lose their transparency (the Windows clipboard drops it). drop or open the file to keep it, or key the background out here</div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">III.</span>Dither</legend>
+    <div class="f"><span class="k">Algorithm</span>
+      <select id="algo">
+        <optgroup label="Error diffusion">
+          <option value="fs">Floyd–Steinberg</option>
+          <option value="atkinson" selected>Atkinson</option>
+          <option value="jjn">Jarvis–Judice–Ninke</option>
+          <option value="stucki">Stucki</option>
+          <option value="burkes">Burkes</option>
+          <option value="sierra">Sierra</option>
+          <option value="sierra2">Two-row Sierra</option>
+          <option value="sierralite">Sierra Lite</option>
+          <option value="falsefs">False Floyd–Steinberg</option>
+        </optgroup>
+        <optgroup label="Ordered">
+          <option value="bayer2">Bayer 2×2</option>
+          <option value="bayer4">Bayer 4×4</option>
+          <option value="bayer8">Bayer 8×8</option>
+          <option value="bayer16">Bayer 16×16</option>
+          <option value="ign">Interleaved gradient noise</option>
+          <option value="white">White noise</option>
+        </optgroup>
+        <optgroup label="Engraving &amp; print">
+          <option value="halftone">Halftone dots (45°)</option>
+          <option value="lines">Burin lines (diagonal)</option>
+          <option value="hlines">Burin lines (horizontal)</option>
+          <option value="cross">Cross-hatching</option>
+        </optgroup>
+        <optgroup label="None">
+          <option value="none">Threshold / posterize</option>
+        </optgroup>
+      </select></div>
+    <div class="f"><span class="k">Strength</span><input type="range" id="strength" min="0" max="1.5" step="0.05" value="1" data-max="4"></div>
+    <div class="f" id="scaleRow"><span class="k">Pattern size</span><input type="range" id="pscale" min="1" max="8" step="1" value="1" data-max="32"></div>
+    <div class="f" id="serpRow"><span class="k">Serpentine</span><input type="checkbox" id="serp" checked></div>
+    <div class="hint" id="algoHint"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">IV.</span>Palette</legend>
+    <div class="f"><span class="k">Preset</span><select id="palPreset"></select></div>
+    <div class="f"><span class="k">Mapping</span>
+      <select id="mapping">
+        <option value="luma">By brightness (ramp)</option>
+        <option value="nearest">Nearest colour</option>
+      </select></div>
+    <div class="f" id="sortRow"><span class="k">Sort by light</span><input type="checkbox" id="sortLum" checked></div>
+    <div class="hint" id="mapHint"></div>
+    <canvas id="ramp" height="1"></canvas>
+    <div class="swatches" id="swatches"></div>
+    <div class="hint" id="liveHint">follows the palette open in <a href="../colors/" target="_blank">Choosing colors</a>: change it there (other tab) and this updates by itself</div>
+    <div class="row"><button id="addCol">+ colour</button><button id="revPal">reverse</button><button id="toColors" title="Open this palette in Choosing colors (new tab)">edit in choosing colors ↗</button></div>
+    <div class="f" id="autoRow"><span class="k">Image colours</span><input type="range" id="autoN" min="2" max="32" step="1" value="8" data-max="256"></div>
+    <div class="hint" id="autoHint">colours taken from the original image (median cut + k-means), re-extracted when you load another image</div>
+    <textarea id="palText" spellcheck="false" aria-label="Palette as hex"></textarea>
+    <div class="row"><button id="applyHex">apply hex list</button><button id="copyHex">copy hex</button></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">V.</span>Export</legend>
+    <div class="f"><span class="k">Export size</span>
+      <select id="expScale">
+        <option value="1">1× (dithered pixels)</option>
+        <option value="2">2×</option>
+        <option value="3">3×</option>
+        <option value="4">4×</option>
+        <option value="8">8×</option>
+        <option value="src" selected>Source size</option>
+      </select></div>
+    <div class="hint" id="expInfo"></div>
+    <div class="row"><button id="savePng2">save png</button><button id="copyPng2">copy png</button></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">VI.</span>Animate</legend>
+    <div id="animBox"></div>
+  </fieldset>
+
+  <fieldset class="sect closed">
+    <legend><span class="n">VII.</span>Readme</legend>
+    <p class="readme"><b>Pixel size</b> shrinks the image first, so each dithered dot is that many source pixels wide.</p>
+    <p class="readme"><b>Transparency</b>: PNGs keep their see-through areas in the PNG and GIF exports (videos get a black background). The checkerboard behind the preview marks them.</p>
+    <p class="readme"><b>Error diffusion</b> pushes each pixel's rounding error onto its neighbours: organic grain. Atkinson keeps highlights clean, Jarvis and Stucki are smoother. <b>Ordered</b> matrices give the classic regular cross pattern. <b>Engraving</b> patterns grow lines or dots with darkness, like a burin or a newspaper.</p>
+    <p class="readme"><b>By brightness</b> treats the palette as a ramp from dark to light (great for duotones and gradient maps). <b>Nearest colour</b> picks the closest real colour (for full-colour palettes, or one extracted from the image).</p>
+    <p class="readme"><b>Animate</b> moves any setting from a start to an end value over time and exports a looping GIF or a video. Palette cycle, pattern drift and grain only exist as animation tracks.</p>
+    <p class="readme"><b>Copy</b> (button, Ctrl+C or right-click on the picture) gives the image at the <b>export size</b>, same as save png.</p>
+    <p class="readme"><b>Choosing colors</b>: pick <i>Live from Choosing colors</i> and keep that tool open in another tab; every palette you make there lands here. Your saved palettes from it are in the list too.</p>
+    <p class="readme">Sliders go further if you type a number (↑/↓ to nudge, Shift for ×10). Nothing is uploaded.</p>
+  </fieldset>
+</aside>
+
+<main class="tool-view">
+  <div class="tool-toolbar">
+    <label>zoom <select id="zoom" style="flex:none;width:auto"><option value="fit">fit</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+    <label><input type="checkbox" id="showOrig"> show original</label>
+    <span style="flex:1"></span>
+    <button id="savePng">save png</button>
+    <button id="copyPng" title="Copy at the export size (Ctrl+C)">copy png</button>
+  </div>
+  <div id="stage" class="tool-stage fit"><canvas id="out"></canvas><canvas id="orig" style="display:none"></canvas><img id="outCopy" alt="dithered image"></div>
+  <div id="tray" class="tool-tray"></div>
+  <div id="status" class="tool-status"><span class="p">✝ crypt:\dither&gt;</span> <span class="msg">summoning…</span><span class="blink">_</span></div>
+</main>
+</div>
+<div id="drop">drop thy image</div>
+
+<script src="../tools-theme/tool-ui.js"></script>
+<script src="../tools-theme/animate.js"></script>
+<script src="../tools-theme/pack.js"></script>
+<script src="../tools-theme/palette-link.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { numVal, status } = ToolUI;
+
+// ---------------------------------------------------------------- palettes
+const gray = n => Array.from({ length: n }, (_, i) => { const v = Math.round(i / (n - 1) * 255).toString(16).padStart(2, '0'); return '#' + v + v + v; });
+const PAL_PRESETS = {
+  'Crypt': { c: ['#07050b', '#2a1240', '#6b1f6e', '#ff2e97', '#eadfc6'], m: 'luma' },
+  'Engraving ink': { c: ['#1b130c', '#f1e6cc'], m: 'luma' },
+  'Engraving, three inks': { c: ['#140d08', '#7a5a3a', '#f1e6cc'], m: 'luma' },
+  'Blood moon': { c: ['#050203', '#3d0710', '#c3143c', '#ff8a5c', '#ffe9c9'], m: 'luma' },
+  'Bone & violet': { c: ['#0a0612', '#5b2a9a', '#eadfc6'], m: 'luma' },
+  'Synth dusk': { c: ['#0d0221', '#261447', '#ff3864', '#ff9e3d', '#2de2e6', '#f9f0ff'], m: 'nearest' },
+  '1-bit': { c: ['#000000', '#ffffff'], m: 'luma' },
+  'Grayscale 4': { c: gray(4), m: 'luma' },
+  'Grayscale 8': { c: gray(8), m: 'luma' },
+  'Handheld green': { c: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'], m: 'luma' },
+  'Amber CRT': { c: ['#000000', '#3b1d00', '#ffb000', '#fff3c0'], m: 'luma' },
+  'Sepia': { c: ['#1b0f05', '#704214', '#d9b382', '#fff6e5'], m: 'luma' },
+  'Ice': { c: ['#00040f', '#0a2a5c', '#3fa7ff', '#e6f7ff'], m: 'luma' },
+  'CGA cyan/magenta': { c: ['#000000', '#55ffff', '#ff55ff', '#ffffff'], m: 'nearest' },
+  'CGA red/green': { c: ['#000000', '#55ff55', '#ff5555', '#ffff55'], m: 'nearest' },
+  'EGA 16': { c: ['#000000', '#0000aa', '#00aa00', '#00aaaa', '#aa0000', '#aa00aa', '#aa5500', '#aaaaaa', '#555555', '#5555ff', '#55ff55', '#55ffff', '#ff5555', '#ff55ff', '#ffff55', '#ffffff'], m: 'nearest' },
+  'RGB cube 8': { c: ['#000000', '#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffffff'], m: 'nearest' },
+  'CMYK': { c: ['#ffffff', '#00aeef', '#ec008c', '#fff200', '#000000'], m: 'nearest' },
+  'CMYK + overprints': { c: ['#ffffff', '#00aeef', '#ec008c', '#fff200', '#ed1c24', '#00a651', '#2e3192', '#000000'], m: 'nearest' },
+};
+let palette = [];   // array of '#rrggbb'
+
+// ---------------------------------------------------------------- algorithms
+const KERNELS = {
+  fs: [16, [1, 0, 7], [-1, 1, 3], [0, 1, 5], [1, 1, 1]],
+  falsefs: [8, [1, 0, 3], [0, 1, 3], [1, 1, 2]],
+  atkinson: [8, [1, 0, 1], [2, 0, 1], [-1, 1, 1], [0, 1, 1], [1, 1, 1], [0, 2, 1]],
+  jjn: [48, [1, 0, 7], [2, 0, 5], [-2, 1, 3], [-1, 1, 5], [0, 1, 7], [1, 1, 5], [2, 1, 3], [-2, 2, 1], [-1, 2, 3], [0, 2, 5], [1, 2, 3], [2, 2, 1]],
+  stucki: [42, [1, 0, 8], [2, 0, 4], [-2, 1, 2], [-1, 1, 4], [0, 1, 8], [1, 1, 4], [2, 1, 2], [-2, 2, 1], [-1, 2, 2], [0, 2, 4], [1, 2, 2], [2, 2, 1]],
+  burkes: [32, [1, 0, 8], [2, 0, 4], [-2, 1, 2], [-1, 1, 4], [0, 1, 8], [1, 1, 4], [2, 1, 2]],
+  sierra: [32, [1, 0, 5], [2, 0, 3], [-2, 1, 2], [-1, 1, 4], [0, 1, 5], [1, 1, 4], [2, 1, 2], [-1, 2, 2], [0, 2, 3], [1, 2, 2]],
+  sierra2: [16, [1, 0, 4], [2, 0, 3], [-2, 1, 1], [-1, 1, 2], [0, 1, 3], [1, 1, 2], [2, 1, 1]],
+  sierralite: [4, [1, 0, 2], [-1, 1, 1], [0, 1, 1]],
+};
+const HINTS = {
+  fs: 'the classic: fine, even grain', falsefs: 'cheaper cousin of Floyd–Steinberg, a bit streaky',
+  atkinson: 'diffuses only 3/4 of the error: crisp highlights and deep shadows, very 1-bit',
+  jjn: 'wide kernel, smooth and soft', stucki: 'wide kernel, a touch sharper than Jarvis',
+  burkes: 'fast Stucki variant', sierra: 'smooth, between Floyd–Steinberg and Jarvis',
+  sierra2: 'two-row Sierra, lighter', sierralite: 'tiny kernel, gritty',
+  bayer2: 'ordered matrix, very coarse', bayer4: 'ordered matrix, the retro cross pattern', bayer8: 'ordered matrix, finer steps', bayer16: 'ordered matrix, smoothest gradients',
+  ign: 'noise without clumps, close to blue noise', white: 'plain random noise, grainy like film',
+  halftone: 'round dots on a 45° grid, like print', lines: 'diagonal lines thicken in the dark, like a burin cut',
+  hlines: 'horizontal engraving lines', cross: 'one set of lines for midtones, a crossing set for shadows',
+  none: 'no dithering, just the nearest step: posterize',
+};
+function bayer(n) {
+  let m = [[0]];
+  while (m.length < n) {
+    const s = m.length, k = [];
+    for (let y = 0; y < s * 2; y++) { k[y] = []; for (let x = 0; x < s * 2; x++) k[y][x] = 4 * m[y % s][x % s] + [0, 2, 3, 1][(y >= s) * 2 + (x >= s)]; }
+    m = k;
+  }
+  const N = n * n;
+  return (x, y) => (m[y % n][x % n] + 0.5) / N;
+}
+function hash(x, y) { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+const tri = t => Math.abs(2 * (t - Math.floor(t)) - 1);   // 0 at the middle of a line, 1 between lines
+// threshold functions: m(x, y) in [0,1); a pixel turns lighter when brightness + m - 0.5 crosses a step
+function patternFn(algo, scale) {
+  const per = 3 + 3 * scale;   // period of the print patterns
+  const s = scale;
+  switch (algo) {
+    case 'bayer2': { const b = bayer(2); return (x, y) => b(Math.floor(x / s), Math.floor(y / s)); }
+    case 'bayer4': { const b = bayer(4); return (x, y) => b(Math.floor(x / s), Math.floor(y / s)); }
+    case 'bayer8': { const b = bayer(8); return (x, y) => b(Math.floor(x / s), Math.floor(y / s)); }
+    case 'bayer16': { const b = bayer(16); return (x, y) => b(Math.floor(x / s), Math.floor(y / s)); }
+    case 'ign': return (x, y) => { x = Math.floor(x / s); y = Math.floor(y / s); const f = 52.9829189 * ((0.06711056 * x + 0.00583715 * y) % 1); return f - Math.floor(f); };
+    case 'white': return (x, y) => hash(Math.floor(x / s), Math.floor(y / s));
+    case 'halftone': return (x, y) => {
+      const u = (x + y) / per, v = (x - y) / per;
+      const fx = u - Math.floor(u) - 0.5, fy = v - Math.floor(v) - 0.5;
+      return Math.min(0.999, Math.sqrt(fx * fx + fy * fy) / 0.7072);
+    };
+    case 'lines': return (x, y) => Math.min(0.999, tri((x + y) / per + 0.5));
+    case 'hlines': return (x, y) => Math.min(0.999, tri(y / (per * 0.75) + 0.5));
+    case 'cross': return (x, y) => {
+      const a = 1 - tri((x + y) / per + 0.5), b = 0.55 * (1 - tri((x - y) / per + 0.5));
+      return Math.min(0.999, 1 - Math.max(a, b));
+    };
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- state
+let srcImg = null, srcId = 0;
+// animation-only effects (all zero = no effect); driven by the Animate tracks
+const FX = { cycle: 0, driftX: 0, driftY: 0, grain: 0, seed: 0 };
+let prepCache = { key: null, data: null };
+let last = null;
+
+// ---------------------------------------------------------------- UI
+// monochrome ramps of a few base colours (shades → tints of one hue)
+for (const k in PaletteLink.MONO) PAL_PRESETS[k] = { c: PaletteLink.MONO[k], m: 'luma', group: 'Monochrome' };
+const PAL_GROUPS = ['Moods', 'Monochrome', 'Gray & screens', 'Retro computers', 'Print'];
+const PAL_GROUP_OF = {
+  '1-bit': 'Gray & screens', 'Grayscale 4': 'Gray & screens', 'Grayscale 8': 'Gray & screens', 'Handheld green': 'Gray & screens', 'Amber CRT': 'Gray & screens', 'Sepia': 'Gray & screens', 'Ice': 'Gray & screens',
+  'CGA cyan/magenta': 'Retro computers', 'CGA red/green': 'Retro computers', 'EGA 16': 'Retro computers', 'RGB cube 8': 'Retro computers',
+  'CMYK': 'Print', 'CMYK + overprints': 'Print',
+};
+for (const k in PAL_GROUP_OF) if (PAL_PRESETS[k]) PAL_PRESETS[k].group = PAL_GROUP_OF[k];
+let savedPals = [];
+function fillPresets() {
+  const sel = $('palPreset'), cur = sel.value;
+  sel.innerHTML = '';
+  const grp = label => { const g = document.createElement('optgroup'); g.label = label; sel.append(g); return g; };
+  grp('From the image').append(new Option('Image colours (auto)', 'auto'));
+  const cc = grp('Choosing colors');
+  cc.append(new Option('Live from Choosing colors', 'live'));
+  savedPals = PaletteLink.saved();
+  savedPals.forEach((p, i) => cc.append(new Option('★ ' + p.name, 'saved:' + i)));
+  // sections, in this order (like the algorithm menu)
+  const groups = {};
+  for (const g of PAL_GROUPS) groups[g] = grp(g);
+  for (const k in PAL_PRESETS) { const g = PAL_PRESETS[k].group || 'Moods'; (groups[g] = groups[g] || grp(g)).append(new Option(k, k)); }
+  grp('Your own').append(new Option('Custom', 'custom'));
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+fillPresets();
+function setPreset(name) {
+  if (name === 'auto') { extractFromImage(); return; }
+  if (name === 'live') {
+    const c = PaletteLink.live();
+    if (!c || c.length < 2) { status('no palette from Choosing colors yet: open it, make one, and it shows up here', true); return; }
+    palette = c.slice(); $('mapping').value = 'luma'; renderSwatches(); return;
+  }
+  if (name.startsWith('saved:')) { const p = savedPals[+name.slice(6)]; if (p) { palette = p.c.slice(); $('mapping').value = 'luma'; renderSwatches(); } return; }
+  const p = PAL_PRESETS[name]; if (!p) return;
+  palette = p.c.slice(); $('mapping').value = p.m; renderSwatches();
+}
+// live link: Choosing colors (in another tab) changed its palette / its saved list
+PaletteLink.watch(c => {
+  if ($('palPreset').value !== 'live' || c.length < 2) return;
+  palette = c.slice(); renderSwatches(); schedule();
+}, () => fillPresets());
+$('toColors').addEventListener('click', () => window.open(PaletteLink.colorsURL(palette), '_blank'));
+// palette from the ORIGINAL image (before brightness/contrast/etc.)
+function extractFromImage() {
+  if (!srcImg) return;
+  const iw = srcImg.naturalWidth || srcImg.width, ih = srcImg.naturalHeight || srcImg.height;
+  const k = Math.min(1, 240 / Math.max(iw, ih)), w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
+  const d = downscale(srcImg, w, h), n = w * h;
+  const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n), A = new Uint8Array(n);
+  for (let i = 0; i < n; i++) { R[i] = d[i * 4]; G[i] = d[i * 4 + 1]; B[i] = d[i * 4 + 2]; A[i] = d[i * 4 + 3]; }
+  palette = medianCut({ w, h, R, G, B, A }, Math.max(2, Math.round(numVal('autoN'))));
+  if (palette.length < 2) palette.push(palette[0] === '#ffffff' ? '#000000' : '#ffffff');
+  $('mapping').value = 'nearest';
+  renderSwatches();
+}
+$('palPreset').addEventListener('change', () => setPreset($('palPreset').value));
+$('autoN').addEventListener('input', () => { if ($('palPreset').value === 'auto') extractFromImage(); });
+$('autoNN').addEventListener('input', () => { if ($('palPreset').value === 'auto') extractFromImage(); });
+$('palPreset').value = 'auto';   // demo starts with the image's own colours (extracted once it loads)
+// sent from Choosing colors ("Dither it"): start with that palette, following it live
+{ const h = PaletteLink.fromHash(); if (h && h.length >= 2) { $('palPreset').value = 'live'; palette = h; $('mapping').value = 'luma'; renderSwatches(); } }
+
+function markCustom() { $('palPreset').value = 'custom'; }
+function renderSwatches() {
+  const box = $('swatches'); box.innerHTML = '';
+  palette.forEach((c, i) => {
+    const w = document.createElement('span'); w.className = 'sw';
+    const inp = document.createElement('input'); inp.type = 'color'; inp.value = c; inp.title = c; inp.setAttribute('aria-label', 'Palette colour ' + (i + 1));
+    const del = document.createElement('button'); del.textContent = '×'; del.title = 'Remove colour';
+    inp.addEventListener('input', () => { palette[i] = inp.value; inp.title = inp.value; markCustom(); syncPalText(); });
+    del.addEventListener('click', () => { if (palette.length > 2) { palette.splice(i, 1); markCustom(); renderSwatches(); schedule(); } else status('a palette needs at least 2 colours', true); });
+    w.append(inp, del); box.append(w);
+  });
+  syncPalText();
+}
+function syncPalText() { $('palText').value = palette.join(' '); }
+$('addCol').addEventListener('click', () => { if (palette.length < 256) { palette.push(palette[palette.length - 1] === '#ffffff' ? '#808080' : '#ffffff'); markCustom(); renderSwatches(); schedule(); } });
+$('revPal').addEventListener('click', () => { palette.reverse(); markCustom(); renderSwatches(); schedule(); });
+$('applyHex').addEventListener('click', () => {
+  const found = ($('palText').value.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|\b[0-9a-f]{6}\b/gi) || []).map(h => {
+    h = h.replace('#', '').toLowerCase(); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return '#' + h;
+  });
+  if (found.length < 2) { status('need at least 2 hex colours, e.g. #000 #ff2e97 #eadfc6', true); return; }
+  palette = found.slice(0, 256); markCustom(); renderSwatches(); schedule();
+});
+$('copyHex').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(palette.join(' ')); status('palette copied to clipboard'); }
+  catch (e) { status('clipboard not available', true); }
+});
+
+function updateVisibility() {
+  const a = $('algo').value, diff = !!KERNELS[a];
+  $('serpRow').style.display = diff ? '' : 'none';
+  $('scaleRow').style.display = (diff || a === 'none') ? 'none' : '';
+  $('algoHint').textContent = HINTS[a] || '';
+  const am = $('alphaMode').value;
+  $('alphaRow').style.display = am === 'off' ? 'none' : '';
+  $('alphaHint').textContent = am === 'dither' ? 'soft edges become a pattern of see-through dots. threshold: lower keeps more of the edge'
+    : am === 'keep' ? 'pixels below the threshold opacity become fully transparent' : 'transparent areas are treated as black';
+  const km = $('keyMode').value;
+  $('keyTolRow').style.display = $('keyEdgeRow').style.display = km === 'off' ? 'none' : '';
+  $('keyColor').style.visibility = km === 'off' ? 'hidden' : '';
+  const auto = $('palPreset').value === 'auto';
+  $('autoRow').style.display = $('autoHint').style.display = auto ? '' : 'none';
+  $('liveHint').style.display = $('palPreset').value === 'live' ? '' : 'none';
+  const luma = $('mapping').value === 'luma';
+  $('sortRow').style.display = luma ? '' : 'none';
+  $('mapHint').textContent = luma
+    ? (($('sortLum').checked) ? 'palette used as a ramp, sorted from dark to light' : 'palette used as a ramp in the order shown: left = shadows, right = highlights')
+    : 'each pixel takes the closest colour of the palette';
+}
+
+let timer = 0;
+function schedule() { updateVisibility(); clearTimeout(timer); timer = setTimeout(run, 40); }
+$('panel').addEventListener('input', e => { if (e.target.id !== 'palText') schedule(); });
+$('panel').addEventListener('change', e => { if (e.target.id !== 'palText') schedule(); });
+
+// ---------------------------------------------------------------- source
+function useSource(img) { srcImg = img; srcId++; if ($('palPreset').value === 'auto') extractFromImage(); schedule(); }
+function clearSource() {
+  srcImg = null; last = null; srcId++;
+  const c = $('out'); c.width = c.height = 0;
+  status('the pack is empty: add, drop or paste an image');
+}
+// several images: the pack tray under the picture (Ctrl+V / drop / file picker all add to it)
+const pack = Pack.attach({
+  tray: $('tray'), use: useSource, clear: clearSource, run,
+  exportBlob: () => new Promise(r => exportCanvas().toBlob(r, 'image/png')),
+  suffix: '_dither', zipName: 'dithered_pack',
+});
+$('srcFile').addEventListener('change', async e => { for (const f of e.target.files) await pack.addFile(f); e.target.value = ''; });
+ToolUI.watchImages(pack.addFile, {
+  // the clipboard gave us a flat bitmap: if it has no transparency at all, point at Key out colour
+  onFlatPaste: () => setTimeout(() => {
+    if (!srcImg || $('keyMode').value !== 'off') return;
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const x = c.getContext('2d'); x.drawImage(srcImg, 0, 0, 64, 64);
+    const a = x.getImageData(0, 0, 64, 64).data;
+    for (let i = 3; i < a.length; i += 4) if (a[i] < 250) return;
+    status('the pasted image came without transparency (the clipboard drops it). Key out colour → Auto removes its background', true);
+    const k = $('keyMode'); k.focus(); k.closest('.f').animate([{ background: 'rgba(255,46,151,.35)' }, { background: 'transparent' }], { duration: 1600 });
+  }, 250),
+});
+
+// ---------------------------------------------------------------- params
+function params() {
+  const v = id => $(id).value, n = numVal, c = id => $(id).checked;
+  return {
+    px: Math.max(1, n('px')), bright: n('bright'), contrast: n('contrast'), gamma: n('gamma'), sat: n('sat'), sharp: n('sharp'),
+    invert: c('invert'), alphaMode: v('alphaMode'), alphaT: n('alphaT'),
+    keyMode: v('keyMode'), keyColor: v('keyColor'), keyTol: n('keyTol'), keyEdge: c('keyEdge'),
+    algo: v('algo'), strength: n('strength'), pscale: Math.max(1, Math.round(n('pscale'))), serp: c('serp'),
+    mapping: v('mapping'), sortLum: c('sortLum'),
+  };
+}
+
+// ---------------------------------------------------------------- prepare (resize + adjust)
+function downscale(src, w, h) {
+  let cur = src, cw = src.naturalWidth || src.width, ch = src.naturalHeight || src.height;
+  while (cw > w * 2 || ch > h * 2) {
+    const nw = Math.max(w, Math.floor(cw / 2)), nh = Math.max(h, Math.floor(ch / 2));
+    const c = document.createElement('canvas'); c.width = nw; c.height = nh;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, nw, nh);
+    cur = c; cw = nw; ch = nh;
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+}
+function prepare(P) {
+  const iw = srcImg.naturalWidth || srcImg.width, ih = srcImg.naturalHeight || srcImg.height;
+  const w = Math.max(1, Math.round(iw / P.px)), h = Math.max(1, Math.round(ih / P.px));
+  const key = JSON.stringify([srcId, w, h, P.bright, P.contrast, P.gamma, P.sat, P.sharp, P.invert, P.keyMode, P.keyMode === 'pick' ? P.keyColor : '', P.keyTol, P.keyEdge]);
+  if (prepCache.key === key) return prepCache.data;
+  const d = downscale(srcImg, w, h), n = w * h;
+  const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n), A = new Uint8Array(n);
+  const ig = 1 / P.gamma;
+  const adj = v => {
+    v = (v / 255 - 0.5) * P.contrast + 0.5 + P.bright;
+    v = v < 0 ? 0 : v > 1 ? 1 : v;
+    if (P.gamma !== 1) v = Math.pow(v, ig);
+    if (P.invert) v = 1 - v;
+    return v * 255;
+  };
+  for (let i = 0; i < n; i++) {
+    const j = i * 4; let r = d[j], g = d[j + 1], b = d[j + 2];
+    if (P.sat !== 1) { const l = 0.2126 * r + 0.7152 * g + 0.0722 * b; r = l + (r - l) * P.sat; g = l + (g - l) * P.sat; b = l + (b - l) * P.sat; }
+    R[i] = adj(r); G[i] = adj(g); B[i] = adj(b); A[i] = d[j + 3];
+  }
+  if (P.keyMode !== 'off') keyOut(d, A, w, h, P);
+  if (P.sharp > 0) {
+    for (const C of [R, G, B]) {
+      const src = C.slice();
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        let s = 0, c = 0;
+        for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue; for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= w) continue; s += src[yy * w + xx]; c++; } }
+        const i = y * w + x, v = src[i] + P.sharp * (src[i] - s / c);
+        C[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+    }
+  }
+  const data = { w, h, R, G, B, A, iw, ih };
+  prepCache = { key, data };
+  return data;
+}
+
+
+// "key out colour": turns a flat background (e.g. the black/white a pasted image comes with) transparent.
+// soft ramp around the tolerance so edges fade; "only outer bg" flood-fills from the borders so
+// matching colours inside the picture (black outlines…) survive.
+function keyOut(d, A, w, h, P) {
+  const n = w * h;
+  let kc;
+  if (P.keyMode === 'auto') {
+    const s = [0, 0, 0]; let c = 0;
+    for (const [x0, y0] of [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]])
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = Math.min(w - 1, Math.max(0, x0 + dx)), y = Math.min(h - 1, Math.max(0, y0 + dy)), j = (y * w + x) * 4;
+        if (d[j + 3] < 128) continue;
+        s[0] += d[j]; s[1] += d[j + 1]; s[2] += d[j + 2]; c++;
+      }
+    if (!c) return;   // corners already transparent: nothing to key
+    kc = s.map(v => Math.round(v / c));
+    $('keyColor').value = '#' + kc.map(v => v.toString(16).padStart(2, '0')).join('');
+  } else kc = hexToRgb(P.keyColor);
+  const tol = P.keyTol * 441.7, soft = Math.max(6, tol * 0.5);
+  const ka = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const j = i * 4, dist = Math.hypot(d[j] - kc[0], d[j + 1] - kc[1], d[j + 2] - kc[2]);
+    ka[i] = Math.min(1, Math.max(0, (dist - tol) / soft));
+  }
+  if (P.keyEdge) {
+    const seen = new Uint8Array(n), stack = [];
+    const push = i => { if (!seen[i] && ka[i] < 1) { seen[i] = 1; stack.push(i); } };
+    for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+    while (stack.length) {
+      const i = stack.pop(), x = i % w, y = (i / w) | 0;
+      if (ka[i] > 0.5) continue;   // reached the soft edge: keep it, do not spread through it
+      if (x > 0) push(i - 1); if (x < w - 1) push(i + 1); if (y > 0) push(i - w); if (y < h - 1) push(i + w);
+    }
+    for (let i = 0; i < n; i++) if (!seen[i]) ka[i] = 1;
+  }
+  for (let i = 0; i < n; i++) A[i] = Math.round(A[i] * ka[i]);
+}
+
+// ---------------------------------------------------------------- palette helpers
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+const lumOf = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+function medianCut(prep, n) {
+  const px = [];
+  const step = Math.max(1, Math.floor(prep.w * prep.h / 40000));
+  for (let i = 0; i < prep.w * prep.h; i += step) if (prep.A[i] >= 128) px.push([prep.R[i], prep.G[i], prep.B[i]]);
+  if (!px.length) return ['#000000', '#ffffff'];
+  let boxes = [px];
+  while (boxes.length < n) {
+    let bi = -1, bestRange = -1, bc = 0;
+    boxes.forEach((b, i) => {
+      if (b.length < 2) return;
+      for (let c = 0; c < 3; c++) {
+        let lo = 255, hi = 0; for (const p of b) { if (p[c] < lo) lo = p[c]; if (p[c] > hi) hi = p[c]; }
+        if (hi - lo > bestRange) { bestRange = hi - lo; bi = i; bc = c; }
+      }
+    });
+    if (bi < 0 || bestRange <= 0) break;
+    const b = boxes[bi].sort((p, q) => p[bc] - q[bc]), mid = b.length >> 1;
+    boxes.splice(bi, 1, b.slice(0, mid), b.slice(mid));
+  }
+  let cents = boxes.map(b => { const s = [0, 0, 0]; for (const p of b) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return s.map(v => v / b.length); });
+  // a few k-means passes to settle the colours
+  for (let it = 0; it < 4; it++) {
+    const acc = cents.map(() => [0, 0, 0, 0]);
+    for (const p of px) {
+      let bi = 0, bd = Infinity;
+      for (let i = 0; i < cents.length; i++) { const c = cents[i], d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (d < bd) { bd = d; bi = i; } }
+      const a = acc[bi]; a[0] += p[0]; a[1] += p[1]; a[2] += p[2]; a[3]++;
+    }
+    cents = cents.map((c, i) => acc[i][3] ? [acc[i][0] / acc[i][3], acc[i][1] / acc[i][3], acc[i][2] / acc[i][3]] : c);
+  }
+  return cents.sort((a, b) => lumOf(a) - lumOf(b))
+    .map(c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''));
+}
+
+// ---------------------------------------------------------------- dithering
+function dither(prep, P, pal) {
+  const { w, h, R, G, B, A } = prep, n = w * h, N = pal.length;
+  const out = new Int16Array(n).fill(-1);   // -1 = transparent
+  // difusión de error: si se reparte más error del que hay (ganancia > 1) se dispara y salen rayas,
+  // así que la fuerza se limita a lo que el kernel aguanta (FS 1.0, Atkinson 1.33). Los patrones sí admiten más.
+  const kern = KERNELS[P.algo], kGain = kern ? kern.slice(1).reduce((a, t) => a + t[2], 0) / kern[0] : 1;
+  const S = kern ? Math.min(P.strength, 1 / kGain) : P.strength, pat0 = patternFn(P.algo, P.pscale);
+  // pattern drift (animation): shift the threshold pattern; grain (animation): per-frame noise that makes the dither "boil"
+  const ox = ((Math.round(FX.driftX) % 4096) + 4096) % 4096, oy = ((Math.round(FX.driftY) % 4096) + 4096) % 4096;
+  const pat = pat0 && (ox || oy ? (x, y) => pat0(x + ox, y + oy) : pat0);
+  const gr = FX.grain, sx = FX.seed * 7919, sy = FX.seed * 104729;
+  const noise = gr ? (x, y) => (hash(x + sx, y + sy) - 0.5) * gr : null;
+  // transparency: "keep" cuts at the threshold; "dither" spreads soft edges (antialiasing, glows, smoke)
+  // into a Bayer pattern of see-through dots; "off" treats every pixel as opaque
+  const B8 = bayer(8), at = P.alphaT, aBias = 0.5 - at;
+  const transparent = P.alphaMode === 'off' ? () => false
+    : P.alphaMode === 'keep' ? i => A[i] < Math.max(1, at * 255)
+    : i => { const a = A[i] / 255; return a <= 0.004 || a + aBias < B8((i % w) + ox, ((i / w) | 0) + oy); };
+
+  if (P.mapping === 'luma') {
+    // palette as a ramp: position p in [0, N-1]
+    const order = pal.map((c, i) => i);
+    if (P.sortLum) order.sort((a, b) => lumOf(pal[a]) - lumOf(pal[b]));
+    const L = new Float32Array(n);
+    for (let i = 0; i < n; i++) L[i] = (0.2126 * R[i] + 0.7152 * G[i] + 0.0722 * B[i]) / 255 * (N - 1) + (noise ? noise(i % w, (i / w) | 0) : 0);
+    const q = v => { let k = Math.round(v); return k < 0 ? 0 : k > N - 1 ? N - 1 : k; };
+    if (kern) {
+      const div = kern[0], taps = kern.slice(1);
+      for (let y = 0; y < h; y++) {
+        const rev = P.serp && (y & 1);
+        for (let xi = 0; xi < w; xi++) {
+          const x = rev ? w - 1 - xi : xi, i = y * w + x;
+          if (transparent(i)) continue;
+          // acotamos el valor acumulado: con Strength > 1 el error crecería en cascada y saldrían rayas
+          const v = L[i] < -0.5 ? -0.5 : L[i] > N - 0.5 ? N - 0.5 : L[i], k = q(v), e = (v - k) * S;
+          out[i] = order[k];
+          if (e === 0) continue;
+          for (const [dx0, dy, wt] of taps) {
+            const xx = x + (rev ? -dx0 : dx0), yy = y + dy;
+            if (xx < 0 || xx >= w || yy >= h) continue;
+            L[yy * w + xx] += e * wt / div;
+          }
+        }
+      }
+    } else {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x; if (transparent(i)) continue;
+        out[i] = order[q(L[i] + (pat ? (pat(x, y) - 0.5) * S : 0))];
+      }
+    }
+    return out;
+  }
+
+  // nearest colour (6-bit/channel lookup cache)
+  const P3 = pal.map(hexToRgb);
+  const cache = new Int16Array(1 << 18).fill(-1);
+  const nearest = (r, g, b) => {
+    r = r < 0 ? 0 : r > 255 ? 255 : r; g = g < 0 ? 0 : g > 255 ? 255 : g; b = b < 0 ? 0 : b > 255 ? 255 : b;
+    const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+    let k = cache[key];
+    if (k >= 0) return k;
+    let bd = Infinity; k = 0;
+    for (let i = 0; i < N; i++) {
+      const c = P3[i], rm = (r + c[0]) / 2, dr = r - c[0], dg = g - c[1], db = b - c[2];
+      const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;   // "redmean" distance
+      if (d < bd) { bd = d; k = i; }
+    }
+    cache[key] = k;
+    return k;
+  };
+  if (kern) {
+    const r = R.slice(), g = G.slice(), b = B.slice(), div = kern[0], taps = kern.slice(1);
+    if (noise) for (let i = 0; i < n; i++) { const v = noise(i % w, (i / w) | 0) * 160; r[i] += v; g[i] += v; b[i] += v; }
+    for (let y = 0; y < h; y++) {
+      const rev = P.serp && (y & 1);
+      for (let xi = 0; xi < w; xi++) {
+        const x = rev ? w - 1 - xi : xi, i = y * w + x;
+        if (transparent(i)) continue;
+        const ri = r[i] < -64 ? -64 : r[i] > 319 ? 319 : r[i], gi = g[i] < -64 ? -64 : g[i] > 319 ? 319 : g[i], bi = b[i] < -64 ? -64 : b[i] > 319 ? 319 : b[i];
+        const k = nearest(ri | 0, gi | 0, bi | 0), c = P3[k];
+        out[i] = k;
+        const er = (ri - c[0]) * S, eg = (gi - c[1]) * S, eb = (bi - c[2]) * S;
+        for (const [dx0, dy, wt] of taps) {
+          const xx = x + (rev ? -dx0 : dx0), yy = y + dy;
+          if (xx < 0 || xx >= w || yy >= h) continue;
+          const j = yy * w + xx, f = wt / div;
+          r[j] += er * f; g[j] += eg * f; b[j] += eb * f;
+        }
+      }
+    }
+  } else {
+    const spread = 255 / Math.max(1, Math.round(Math.cbrt(N))) * S;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x; if (transparent(i)) continue;
+      const t = (pat ? (pat(x, y) - 0.5) * spread : 0) + (noise ? noise(x, y) * spread : 0);
+      out[i] = nearest((R[i] + t) | 0, (G[i] + t) | 0, (B[i] + t) | 0);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- render
+function drawRamp(pal, P) {
+  const cv = $('ramp'), order = pal.map((c, i) => i);
+  if (P.mapping === 'luma' && P.sortLum) order.sort((a, b) => lumOf(hexToRgb(pal[a])) - lumOf(hexToRgb(pal[b])));
+  cv.width = order.length; cv.height = 1;
+  const x = cv.getContext('2d');
+  order.forEach((k, i) => { x.fillStyle = pal[k]; x.fillRect(i, 0, 1, 1); });
+}
+function run() {
+  if (!srcImg) return;
+  const t0 = performance.now(), P = params();
+  const iw = srcImg.naturalWidth || srcImg.width, ih = srcImg.naturalHeight || srcImg.height;
+  const w = Math.max(1, Math.round(iw / P.px)), h = Math.max(1, Math.round(ih / P.px));
+  $('sizeInfo').textContent = `source ${iw}×${ih}px → dithered at ${w}×${h}px`;
+  if (w * h > 8e6) { status(`image too big to dither at this pixel size (${w}×${h}). raise the pixel size`, true); return; }
+  if (palette.length < 2) { status('the palette needs at least 2 colours', true); return; }
+  try {
+    const prep = prepare(P);
+    const idx = dither(prep, P, palette);
+    const cv = $('out'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data, P3 = palette.map(hexToRgb);
+    // palette cycling (animation): every colour moves N steps along the dark→light ramp
+    const shift = Math.floor(FX.cycle), N = palette.length;
+    let cyc = null;
+    if (shift) {
+      const order = palette.map((c, i) => i).sort((a, b) => lumOf(P3[a]) - lumOf(P3[b])), pos = [];
+      order.forEach((k, r) => pos[k] = r);
+      cyc = palette.map((c, k) => order[(((pos[k] + shift) % N) + N) % N]);
+    }
+    for (let i = 0; i < w * h; i++) {
+      const k0 = idx[i], k = cyc && k0 >= 0 ? cyc[k0] : k0, o = i * 4;
+      if (k < 0) { d[o + 3] = 0; continue; }
+      const c = P3[k]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    drawRamp(palette, P);
+    last = { w, h, iw, ih };
+    refreshCopyImg();   // the export-size copy stays hidden until it is re-encoded
+    applyZoom();
+    const es = exportScale();
+    $('expInfo').textContent = `export: ${w * es}×${h * es}px (save, copy and right-click)`;
+    const algoName = $('algo').selectedOptions[0].textContent;
+    status(`${w}×${h}px · ${palette.length} colours · ${algoName} · ${(performance.now() - t0).toFixed(0)} ms`);
+  } catch (e) {
+    status('error: ' + e.message, true);
+  }
+}
+
+// ---------------------------------------------------------------- view
+function applyZoom() {
+  if (!last) return;
+  const z = $('zoom').value, st = $('stage'), showOrig = $('showOrig').checked;
+  let s;
+  if (z === 'fit') {
+    const aw = st.clientWidth - 40, ah = Math.max(200, st.clientHeight - 40);
+    s = Math.min(aw / last.w, ah / last.h);
+    if (s >= 1) s = Math.floor(s);
+  } else s = +z;
+  const W = Math.max(1, Math.round(last.w * s)) + 'px', H = Math.max(1, Math.round(last.h * s)) + 'px';
+  const out = $('out'), orig = $('orig');
+  out.style.width = W; out.style.height = H;
+  out.style.display = showOrig ? 'none' : '';
+  orig.style.display = showOrig ? '' : 'none';
+  placeCopyImg();
+  if (showOrig) {
+    if (orig.width !== last.iw || orig.dataset.src != srcId) {
+      orig.width = last.iw; orig.height = last.ih; orig.dataset.src = srcId;
+      orig.getContext('2d').drawImage(srcImg, 0, 0);
+    }
+    orig.style.width = W; orig.style.height = H; orig.style.imageRendering = 'auto';
+  }
+}
+['zoom', 'showOrig'].forEach(id => $(id).addEventListener('change', applyZoom));
+window.addEventListener('resize', applyZoom);
+
+// ---------------------------------------------------------------- export
+// the current result at the chosen export size (nearest neighbour, so the dots stay crisp)
+function exportScale(quiet = true) {
+  const v = $('expScale').value, want = v === 'src' ? Math.max(1, Math.round(last.iw / last.w)) : +v;
+  // escala entera (si no, los puntos salen de tamaños distintos) y dentro del límite de canvas del navegador
+  const MAX_SIDE = 16384, MAX_AREA = 64e6;
+  let s = want;
+  while (s > 1 && (last.w * s > MAX_SIDE || last.h * s > MAX_SIDE || last.w * last.h * s * s > MAX_AREA)) s--;
+  if (s < want && !quiet) status(`export reduced to ${s}× (the browser can't make a canvas that big)`, true);
+  return s;
+}
+function exportCanvas(quiet) {
+  const s = exportScale(quiet);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(last.w * s)); c.height = Math.max(1, Math.round(last.h * s));
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.drawImage($('out'), 0, 0, c.width, c.height);
+  return c;
+}
+function savePng() {
+  if (!last) return;
+  exportCanvas().toBlob(b => ToolUI.download(b, 'dithered.png'), 'image/png');
+}
+$('savePng').addEventListener('click', savePng);
+$('savePng2').addEventListener('click', savePng);
+// copy = same picture as save png (export size)
+const copyPng = () => ToolUI.copyImage(() => last && exportCanvas());
+$('copyPng').addEventListener('click', copyPng);
+$('copyPng2').addEventListener('click', copyPng);
+ToolUI.copyShortcut(copyPng);
+
+// the invisible <img> over the canvas holds the export-size PNG, so the browser's own
+// right-click "copy image" / "save image as" / drag-out give that size too
+let copyUrl = '', copyTimer = 0, copyVer = 0;
+function refreshCopyImg() {
+  clearTimeout(copyTimer);
+  const v = ++copyVer;
+  copyTimer = setTimeout(() => {
+    if (!last || v !== copyVer) return;
+    exportCanvas(true).toBlob(b => {
+      if (!b || v !== copyVer) return;
+      if (copyUrl) URL.revokeObjectURL(copyUrl);
+      copyUrl = URL.createObjectURL(b);
+      const im = $('outCopy');
+      im.onload = () => { if (v === copyVer) placeCopyImg(true); };
+      im.src = copyUrl;
+    }, 'image/png');
+  }, 300);
+}
+function placeCopyImg(ready) {
+  const im = $('outCopy'), out = $('out');
+  if (ready) im.dataset.ver = copyVer;
+  if ($('showOrig').checked || !last || +im.dataset.ver !== copyVer) { im.style.display = 'none'; return; }
+  im.style.left = (out.offsetLeft + out.clientLeft) + 'px'; im.style.top = (out.offsetTop + out.clientTop) + 'px';
+  im.style.width = out.clientWidth + 'px'; im.style.height = out.clientHeight + 'px';
+  im.style.display = 'block';
+}
+
+// ---------------------------------------------------------------- demo
+function proceduralDemo() {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 420;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, '#0d0221'); g.addColorStop(1, '#ff3864');
+  x.fillStyle = g; x.fillRect(0, 0, 640, 420);
+  const r = x.createRadialGradient(320, 230, 10, 320, 230, 160); r.addColorStop(0, '#fff3c0'); r.addColorStop(1, '#ff2e97');
+  x.fillStyle = r; x.beginPath(); x.arc(320, 230, 150, 0, Math.PI * 2); x.fill();
+  return c;
+}
+updateVisibility();
+Animator.attach({
+  panel: $('panel'), box: $('animBox'), run, canvas: () => $('out'), name: 'dithered',
+  exclude: ['autoN'],
+  sizes: [{ label: '2× (crisp)', scale: 2 }, { label: '1× (dithered pixels)', scale: 1 }, { label: '3×', scale: 3 }, { label: '4×', scale: 4 }],
+  extras: [
+    { key: 'fx.cycle', label: 'Palette cycle', get: () => FX.cycle, set: v => { FX.cycle = v; }, get max() { return palette.length; } },
+    { key: 'fx.driftX', label: 'Pattern drift X', get: () => FX.driftX, set: v => { FX.driftX = v; }, max: 32 },
+    { key: 'fx.driftY', label: 'Pattern drift Y', get: () => FX.driftY, set: v => { FX.driftY = v; }, max: 32 },
+    { key: 'fx.grain', label: 'Grain (boil)', get: () => FX.grain, set: v => { FX.grain = v; }, max: 0.6 },
+  ],
+  onFrame: i => { FX.seed = i + 1; },
+  onReset: () => { FX.seed = 0; },
+});
+ToolUI.demoImage('../Images/tools/castle-demo.jpg', proceduralDemo, img => pack.addImage(img, 'castle-demo.jpg'));
+</script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII Mosaic - 3DGoblinDev</title>
+<meta name="description" content="ASCII Mosaic: turn any image into ASCII art or a mosaic of your own tiles. Contrast-matched character sets, custom image tiles, tile size control and gradient maps. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tools-theme/y2k.css">
+<style>
+  #setPreview { width: 100%; background: #000; border: 1px solid var(--line2); border-radius: 4px; margin-top: 6px; image-rendering: pixelated; display: block; }
+  #gradBar { height: 16px; border: 1px solid #0a0f1c; border-radius: 8px; box-shadow: 0 0 0 1px #8d9ab0, inset 0 1px 0 rgba(255,255,255,.4); margin: 8px 3px; }
+  .stop { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .stop button { padding: 1px 8px; margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="tool-head">
+  <canvas id="fx"></canvas>
+  <div class="tribal tribal-2" aria-hidden="true"><span></span></div>
+  <a class="tool-back" href="../more.html">back to the tools</a>
+  <nav class="tool-nav">
+    <a href="../index.html">home</a>
+    <a href="../portfolio.html">portfolio</a>
+    <a href="../library/">grimoire</a>
+    <a href="../more.html">more</a>
+    <a class="here">ascii mosaic</a>
+    <a href="../dither/">dither engraver</a>
+    <a href="../colors/">choosing colors</a>
+    <a href="../wordart/">t-t-texts</a>
+    <a href="../contact.html">contact</a>
+  </nav>
+  <div class="inner">
+    <h1 class="tool-title">ASCII Mosaic<sup>™</sup></h1>
+    <div class="tool-sub">all pixels will be rewritten <b>//</b> glyph &amp; tile engine v2.000</div>
+  </div>
+</header>
+
+<div class="tool-app">
+<aside class="tool-panel" id="panel">
+  <div class="tribal tribal-rule tribal-4" aria-hidden="true"><span></span></div>
+
+  <fieldset class="sect">
+    <legend><span class="n">01</span>Source</legend>
+    <div class="row"><input type="file" id="srcFile" accept="image/*" multiple></div>
+    <div class="hint">or drag &amp; drop / paste (Ctrl+V) images anywhere: they all go to the pack below the picture</div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">02</span>Tiles</legend>
+    <div class="f"><span class="k">Tile size px</span><input type="range" id="tile" min="2" max="64" value="8" data-min="1" data-max="256"></div>
+    <div class="f"><span class="k">Aspect h/w</span><input type="range" id="aspect" min="0.5" max="3" step="0.05" value="1" data-min="0.1" data-max="8"></div>
+    <div class="f"><span class="k">Output scale</span><input type="range" id="scale" min="0.25" max="6" step="0.25" value="1.5" data-min="0.1" data-max="20"></div>
+    <div class="f"><span class="k">Shape detail</span>
+      <select id="grid">
+        <option value="1">1x1 (brightness only)</option>
+        <option value="2" selected>2x2</option>
+        <option value="3">3x3</option>
+        <option value="4">4x4</option>
+      </select></div>
+    <div class="f"><span class="k">Shape weight</span><input type="range" id="shapeW" min="0" max="1" step="0.05" value="0.35"></div>
+    <div class="hint">detail above 1 also compares the contrast pattern inside each tile with each glyph. weight: 0 = brightness only, 1 = shape only</div>
+    <div class="f"><span class="k">Dithering</span><input type="range" id="dither" min="0" max="1" step="0.05" value="0"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">03</span>Tile Set</legend>
+    <div class="f"><span class="k">Type</span>
+      <select id="setType"><option value="chars">Characters</option><option value="images">Images</option></select></div>
+
+    <div id="charsBox">
+      <div class="f"><span class="k">Preset</span><select id="charPreset"></select></div>
+      <textarea id="chars" spellcheck="false" aria-label="Characters"></textarea>
+      <div class="f"><span class="k">Font</span>
+        <select id="font">
+          <option value="monospace">monospace</option>
+          <option value="'VT323', monospace">VT323</option>
+          <option value="'Orbitron', sans-serif">Orbitron</option>
+          <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
+          <option value="Consolas, monospace">Consolas</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Segoe UI Symbol', sans-serif">Segoe UI Symbol</option>
+          <option value="custom">Other…</option>
+        </select></div>
+      <div class="f" id="customFontRow" style="display:none"><span class="k">Font name</span><input type="text" id="customFont" placeholder="e.g. Fira Code"></div>
+      <div class="f"><span class="k">Bold</span><input type="checkbox" id="bold"></div>
+      <div class="f"><span class="k">Fit to tile</span><input type="checkbox" id="fit" checked></div>
+      <div class="f"><span class="k">Font size</span><input type="range" id="fontScale" min="0.3" max="2.5" step="0.05" value="1" data-min="0.05" data-max="6"></div>
+      <div class="f"><span class="k">Vertical offset</span><input type="range" id="offY" min="-0.5" max="0.5" step="0.01" value="0" data-min="-2" data-max="2"></div>
+    </div>
+
+    <div id="imagesBox" style="display:none">
+      <div class="hint">single images (each one becomes a tile):</div>
+      <div class="row"><input type="file" id="tileFiles" accept="image/*" multiple></div>
+      <div class="hint">…or a spritesheet cut into a grid:</div>
+      <div class="row"><input type="file" id="sheetFile" accept="image/*"></div>
+      <div class="f"><span class="k">Cols × rows</span><input type="number" class="num" id="sheetCols" value="4" min="1"> × <input type="number" class="num" id="sheetRows" value="4" min="1"></div>
+      <div class="f"><span class="k">Skip empty</span><input type="checkbox" id="skipEmpty" checked></div>
+      <div class="row"><button id="sliceBtn">slice sheet</button><button id="clearTiles">clear set</button></div>
+    </div>
+
+    <div class="f"><span class="k">Normalize set</span><input type="checkbox" id="normalize" checked></div>
+    <div class="hint">stretches the set's contrast to 0–1 so the darkest and brightest items cover the full range</div>
+    <canvas id="setPreview" height="24"></canvas>
+    <div class="hint" id="setInfo"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">04</span>Contrast</legend>
+    <div class="f"><span class="k">Auto levels</span><input type="checkbox" id="autoLevels" checked></div>
+    <div class="f"><span class="k">Brightness</span><input type="range" id="bright" min="-0.5" max="0.5" step="0.01" value="0" data-min="-1" data-max="1"></div>
+    <div class="f"><span class="k">Contrast</span><input type="range" id="contrast" min="0" max="3" step="0.05" value="1" data-max="10"></div>
+    <div class="f"><span class="k">Gamma</span><input type="range" id="gamma" min="0.2" max="3" step="0.05" value="1" data-min="0.05" data-max="10"></div>
+    <div class="f"><span class="k">Invert</span><input type="checkbox" id="invert"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">05</span>Color</legend>
+    <div id="charColorBox">
+      <div class="f"><span class="k">Glyph color</span>
+        <select id="charFg">
+          <option value="white">Flat</option>
+          <option value="bright">Source brightness</option>
+          <option value="color">Source color</option>
+        </select>
+        <input type="color" id="fgColor" value="#ffffff" aria-label="Glyph color"></div>
+      <div class="f"><span class="k">Background</span><input type="color" id="bgColor" value="#000000" aria-label="Background color">
+        <span style="color:var(--dim);font-style:italic">transparent</span><input type="checkbox" id="transparent"></div>
+    </div>
+    <div id="imgColorBox" style="display:none">
+      <div class="f"><span class="k">Image mode</span>
+        <select id="imgMode">
+          <option value="original">Original</option>
+          <option value="gray">Grayscale</option>
+          <option value="tint">Tint with source color</option>
+          <option value="bright">Multiply by brightness</option>
+        </select></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">06</span>Gradient Map</legend>
+    <div class="f"><span class="k">Enabled</span><input type="checkbox" id="gmOn" checked></div>
+    <div class="f"><span class="k">Preset</span><select id="gradPreset"></select></div>
+    <div class="f" id="autoRow"><span class="k">Image colours</span><input type="range" id="autoN" min="2" max="12" step="1" value="5" data-max="32"></div>
+    <div class="hint" id="autoHint">main colours of the original image, sorted dark → light, re-extracted when you load another image</div>
+    <div class="hint" id="liveHint">follows the palette open in <a href="../colors/" target="_blank">Choosing colors</a> (other tab), dark → light</div>
+    <div id="gradBar"></div>
+    <div id="stops"></div>
+    <div class="row"><button id="addStop">+ stop</button><button id="revGrad">reverse</button></div>
+    <div class="f"><span class="k">Strength</span><input type="range" id="gmMix" min="0" max="1" step="0.05" value="1"></div>
+  </fieldset>
+
+  <fieldset class="sect">
+    <legend><span class="n">07</span>Animate</legend>
+    <div id="animBox"></div>
+  </fieldset>
+
+  <fieldset class="sect closed">
+    <legend><span class="n">08</span>Readme</legend>
+    <p class="readme">Each tile of the source is matched with the glyph (or image) whose <b>contrast</b> fits best. Every set item is rendered and measured, so any font or picture works.</p>
+    <p class="readme"><b>Tile size</b>: grid cell, in source pixels. <b>Output scale</b>: size of each tile in the final image. <b>Shape detail</b>: splits each tile in N×N cells to match edges, not just brightness. <b>Gradient map</b>: recolors the final image by its luminance.</p>
+    <p class="readme"><b>Animate</b> moves any setting from a start to an end value over time and exports a looping GIF or a video. Gradient cycle only exists as an animation track.</p>
+    <p class="readme">Sliders go further if you type a number (↑/↓ to nudge, Shift for ×10). Nothing is uploaded: it all runs here, in your browser.</p>
+  </fieldset>
+</aside>
+
+<main class="tool-view">
+  <div class="tool-toolbar">
+    <label>zoom <select id="zoom" style="flex:none;width:auto"><option value="fit">fit</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option></select></label>
+    <label><input type="checkbox" id="pix"> pixelated</label>
+    <label><input type="checkbox" id="showOrig"> show original</label>
+    <span style="flex:1"></span>
+    <button id="savePng">save png</button>
+    <button id="copyPng" title="Copy the image at its output size (Ctrl+C)">copy png</button>
+    <button id="saveTxt">save txt</button>
+    <button id="copyTxt">copy text</button>
+  </div>
+  <div id="stage" class="tool-stage fit"><canvas id="out"></canvas><canvas id="orig" style="display:none"></canvas></div>
+  <div id="tray" class="tool-tray"></div>
+  <div id="status" class="tool-status"><span class="p">root@goblin:~/ascii$</span> <span class="msg">booting…</span><span class="blink">_</span></div>
+</main>
+</div>
+<div id="drop">drop image_</div>
+
+<script src="../tools-theme/tool-ui.js"></script>
+<script src="../tools-theme/animate.js"></script>
+<script src="../tools-theme/pack.js"></script>
+<script src="../tools-theme/y2k.js"></script>
+<script src="../tools-theme/palette-link.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const { numVal, status } = ToolUI;
+
+// ---------------------------------------------------------------- presets
+const CHAR_PRESETS = {
+  'Standard (10)': ' .:-=+*#%@',
+  'Detailed (70)': " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+  'All printable ASCII': (() => { let s = ''; for (let i = 32; i < 127; i++) s += String.fromCharCode(i); return s; })(),
+  'Blocks': ' ░▒▓█',
+  'Quadrant blocks': ' ▘▝▖▗▀▄▌▐▚▞▛▜▙▟█',
+  'Braille': (() => { let s = ''; for (let i = 0; i < 256; i++) s += String.fromCharCode(0x2800 + i); return s; })(),
+  'Engraving lines': ' .-_=/\\|+x#',
+  'Runes': ' ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ',
+  'Crosses & sigils': ' ·•†‡✝✞✟✠☩☨',
+  'Dots': ' .·•●',
+  'Binary': ' 01',
+  'Letters': ' ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  'Katakana': ' ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ',
+};
+const GRAD_PRESETS = {
+  'Chrome': ['#01020a', '#0a1f5c', '#2f7bff', '#9fe8ff', '#ffffff'],
+  'Hacker green': ['#000000', '#002b0a', '#18c43a', '#b6ff00', '#f0ffd8'],
+  'Liquid metal': ['#05070c', '#3a4252', '#9aa6b8', '#e9eef6', '#ffffff'],
+  'Holo foil': ['#0a0420', '#3b1d8f', '#00e5ff', '#b6ff00', '#ff7af0'],
+  'Translucent plastic': ['#04101c', '#00607a', '#2bd1d9', '#c9fbff'],
+  'Blood moon': ['#050203', '#3d0710', '#c3143c', '#ff8a5c', '#ffe9c9'],
+  'Synth dusk': ['#0d0221', '#261447', '#ff3864', '#ff9e3d', '#fff1c1'],
+  'Engraving ink': ['#1b130c', '#5a4632', '#f1e6cc'],
+  'Black & white': ['#000000', '#ffffff'],
+  'Terminal green': ['#000000', '#003b00', '#00ff41', '#d8ffd8'],
+  'Amber CRT': ['#000000', '#3b1d00', '#ffb000', '#fff3c0'],
+  'Fire': ['#000000', '#5c0000', '#ff3c00', '#ffd000', '#ffffff'],
+  'Ice': ['#00040f', '#0a2a5c', '#3fa7ff', '#e6f7ff'],
+  'Vaporwave': ['#1a0033', '#7b00a8', '#ff00c8', '#00f0ff'],
+  'Handheld': ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'],
+  'Goblin': ['#0c140c', '#3a5a3d', '#7bbf7a', '#b3ffcc', '#ffe7a0'],
+  'CMYK': ['#000000', '#ec008c', '#00aeef', '#fff200', '#ffffff'],
+  'CMYK + overprints': ['#000000', '#2e3192', '#ed1c24', '#ec008c', '#00a651', '#00aeef', '#fff200', '#ffffff'],
+};
+
+// ---------------------------------------------------------------- state
+let srcImg = null, srcId = 0;
+// animation-only effect: cycles the gradient map (0 = off, 1 = one full turn)
+const FX = { gradShift: 0 };
+let tileImages = [], tileVersion = 0;
+let stops = [];
+let setCache = { key: null, A: null, R: null };
+let matchCache = { key: null, data: null };
+let last = null;
+
+// ---------------------------------------------------------------- UI setup
+for (const k in CHAR_PRESETS) $('charPreset').add(new Option(k, k));
+$('charPreset').value = 'Detailed (70)';
+$('chars').value = CHAR_PRESETS['Detailed (70)'];
+let savedPals = [];
+function fillGradPresets() {
+  const sel = $('gradPreset'), cur = sel.value;
+  sel.innerHTML = '';
+  sel.add(new Option('From image (auto)', 'auto'));
+  const grp = label => { const g = document.createElement('optgroup'); g.label = label; sel.append(g); return g; };
+  const cc = grp('Choosing colors');
+  cc.append(new Option('Live from Choosing colors', 'live'));
+  savedPals = PaletteLink.saved();
+  savedPals.forEach((p, i) => cc.append(new Option('★ ' + p.name, 'saved:' + i)));
+  const pre = grp('Presets'); for (const k in GRAD_PRESETS) pre.append(new Option(k, k));
+  const mono = grp('Monochrome'); for (const k in PaletteLink.MONO) mono.append(new Option(k, k));
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+fillGradPresets();
+$('gradPreset').value = 'Chrome';
+setGradPreset('Chrome');
+PaletteLink.watch(c => { if ($('gradPreset').value === 'live' && c.length >= 2) { setGradPreset('live', c); schedule(); } }, fillGradPresets);
+
+function updateVisibility() {
+  const chars = $('setType').value === 'chars';
+  $('charsBox').style.display = chars ? '' : 'none';
+  $('imagesBox').style.display = chars ? 'none' : '';
+  $('charColorBox').style.display = chars ? '' : 'none';
+  $('imgColorBox').style.display = chars ? 'none' : '';
+  $('customFontRow').style.display = $('font').value === 'custom' ? '' : 'none';
+  $('saveTxt').disabled = $('copyTxt').disabled = !chars;
+  $('autoRow').style.display = $('autoHint').style.display = $('gradPreset').value === 'auto' ? '' : 'none';
+  $('liveHint').style.display = $('gradPreset').value === 'live' ? '' : 'none';
+}
+const reAuto = () => { if ($('gradPreset').value === 'auto') setGradPreset('auto'); };
+$('autoN').addEventListener('input', reAuto);
+$('autoNN').addEventListener('input', reAuto);
+
+$('charPreset').addEventListener('change', () => { $('chars').value = CHAR_PRESETS[$('charPreset').value]; });
+$('gradPreset').addEventListener('change', () => { setGradPreset($('gradPreset').value); $('gmOn').checked = true; });
+
+let timer = 0;
+function schedule() { updateVisibility(); clearTimeout(timer); timer = setTimeout(run, 60); }
+$('panel').addEventListener('input', schedule);
+$('panel').addEventListener('change', schedule);
+// web fonts change glyph shapes once they arrive
+if (document.fonts) document.fonts.ready.then(() => { setCache.key = null; matchCache.key = null; schedule(); });
+
+function applyZoom() {
+  const z = $('zoom').value, st = $('stage');
+  st.classList.toggle('fit', z === 'fit');
+  st.classList.toggle('pix', $('pix').checked);
+  const showOrig = $('showOrig').checked;
+  $('out').style.display = showOrig ? 'none' : '';
+  $('orig').style.display = showOrig ? '' : 'none';
+  for (const c of [$('out'), $('orig')]) {
+    if (z === 'fit') { c.style.width = ''; c.style.height = ''; }
+    else { c.style.width = (c.width * +z) + 'px'; c.style.height = (c.height * +z) + 'px'; }
+  }
+  if (showOrig && last && z !== 'fit') { $('orig').style.width = (last.W * +z) + 'px'; $('orig').style.height = (last.H * +z) + 'px'; }
+}
+['zoom', 'pix', 'showOrig'].forEach(id => $(id).addEventListener('change', applyZoom));
+
+// ---------------------------------------------------------------- loading images
+function useSource(img) { srcImg = img; srcId++; drawOrig(); reAuto(); schedule(); }
+function clearSource() {
+  srcImg = null; last = null; srcId++;
+  for (const id of ['out', 'orig']) { const c = $(id); c.width = c.height = 0; }
+  status('the pack is empty: add, drop or paste an image');
+}
+function drawOrig() {
+  const o = $('orig');
+  o.width = srcImg.naturalWidth || srcImg.width;
+  o.height = srcImg.naturalHeight || srcImg.height;
+  o.getContext('2d').drawImage(srcImg, 0, 0);
+}
+// several images: the pack tray under the picture (Ctrl+V / drop / file picker all add to it)
+const pack = Pack.attach({
+  tray: $('tray'), use: useSource, clear: clearSource, run,
+  exportBlob: () => new Promise(r => $('out').toBlob(r, 'image/png')),
+  extras: async stem => { const t = asText(); return t ? [{ name: stem + '.txt', blob: new Blob([t], { type: 'text/plain;charset=utf-8' }) }] : []; },
+  suffix: '_ascii', zipName: 'ascii_mosaic_pack',
+});
+$('srcFile').addEventListener('change', async e => { for (const f of e.target.files) await pack.addFile(f); e.target.value = ''; });
+ToolUI.watchImages(pack.addFile);
+
+$('tileFiles').addEventListener('change', async e => {
+  e.stopPropagation();   // ya llamamos a schedule() nosotros al terminar
+  const bad = [];
+  for (const f of e.target.files) {
+    try {
+      const img = await ToolUI.loadImage(f);
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      tileImages.push(c);
+    } catch (_) { bad.push(f.name); }
+  }
+  e.target.value = '';
+  tileVersion++; $('setType').value = 'images'; schedule();
+  if (bad.length) setTimeout(() => status(`skipped ${bad.length} file(s) that are not images: ${bad.join(', ')}`, true), 300);
+});
+let sheetImg = null;
+$('sheetFile').addEventListener('change', async e => {
+  e.stopPropagation();   // el panel re-renderiza en cada 'change' y taparía el mensaje de error
+  const f = e.target.files[0]; if (!f) return;
+  try { sheetImg = await ToolUI.loadImage(f); sliceSheet(); }
+  catch (_) { status(`could not read "${f.name}" as an image`, true); }
+  e.target.value = '';
+});
+$('sliceBtn').addEventListener('click', sliceSheet);
+function sliceSheet() {
+  if (!sheetImg) { status('pick a spritesheet first', true); return; }
+  const cols = Math.max(1, +$('sheetCols').value | 0), rows = Math.max(1, +$('sheetRows').value | 0);
+  const W = sheetImg.naturalWidth, H = sheetImg.naturalHeight, tw = W / cols, th = H / rows;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(tw)); c.height = Math.max(1, Math.round(th));
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(sheetImg, x * tw, y * th, tw, th, 0, 0, c.width, c.height);
+    if ($('skipEmpty').checked) {
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      let any = false;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 8) { any = true; break; }
+      if (!any) continue;
+    }
+    tileImages.push(c);
+  }
+  tileVersion++; $('setType').value = 'images'; schedule();
+}
+$('clearTiles').addEventListener('click', () => { tileImages = []; tileVersion++; schedule(); });
+
+// ---------------------------------------------------------------- gradient editor
+// main colours of the ORIGINAL image (median cut + a few k-means passes), sorted by luminance
+function imagePalette(n) {
+  const iw = srcImg.naturalWidth || srcImg.width, ih = srcImg.naturalHeight || srcImg.height;
+  const k = Math.min(1, 200 / Math.max(iw, ih)), w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
+  const d = downscale(srcImg, w, h), px = [];
+  for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] >= 128) px.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+  if (!px.length) return ['#000000', '#ffffff'];
+  let boxes = [px];
+  while (boxes.length < n) {
+    let bi = -1, br = 0, bc = 0;
+    boxes.forEach((b, i) => {
+      if (b.length < 2) return;
+      for (let c = 0; c < 3; c++) { let lo = 255, hi = 0; for (const p of b) { lo = Math.min(lo, p[c]); hi = Math.max(hi, p[c]); } if (hi - lo > br) { br = hi - lo; bi = i; bc = c; } }
+    });
+    if (bi < 0) break;
+    const b = boxes[bi].sort((p, q) => p[bc] - q[bc]), mid = b.length >> 1;
+    boxes.splice(bi, 1, b.slice(0, mid), b.slice(mid));
+  }
+  let cents = boxes.map(b => { const s = [0, 0, 0]; for (const p of b) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return s.map(v => v / b.length); });
+  for (let it = 0; it < 4; it++) {
+    const acc = cents.map(() => [0, 0, 0, 0]);
+    for (const p of px) {
+      let bi = 0, bd = Infinity;
+      cents.forEach((c, i) => { const dd = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } });
+      const a = acc[bi]; a[0] += p[0]; a[1] += p[1]; a[2] += p[2]; a[3]++;
+    }
+    cents = cents.map((c, i) => acc[i][3] ? acc[i].slice(0, 3).map(v => v / acc[i][3]) : c);
+  }
+  const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  return cents.sort((a, b) => lum(a) - lum(b)).map(c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''));
+}
+// a palette from Choosing colors becomes a gradient map from its darkest to its lightest colour
+const lumHex = h => { const [r, g, b] = hexToRgb(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const byLight = c => c.slice().sort((a, b) => lumHex(a) - lumHex(b));
+function setGradPreset(name, given) {
+  let cols;
+  if (name === 'auto') cols = srcImg ? imagePalette(Math.max(2, Math.round(numVal('autoN')))) : ['#000000', '#ffffff'];
+  else if (name === 'live') {
+    const c = given || PaletteLink.live();
+    if (!c || c.length < 2) { status('no palette from Choosing colors yet: open it, make one, and it shows up here', true); return; }
+    cols = byLight(c);
+  } else if (name.startsWith('saved:')) { const p = savedPals[+name.slice(6)]; if (!p) return; cols = byLight(p.c); }
+  else cols = GRAD_PRESETS[name] || PaletteLink.MONO[name];
+  if (!cols) return;
+  stops = cols.map((c, i) => ({ pos: cols.length === 1 ? 0 : i / (cols.length - 1), color: c }));
+  renderStops();
+}
+function renderStops() {
+  const box = $('stops'); box.innerHTML = '';
+  stops.forEach((s, i) => {
+    const row = document.createElement('div'); row.className = 'stop';
+    const col = document.createElement('input'); col.type = 'color'; col.value = s.color; col.setAttribute('aria-label', 'Stop color');
+    const pos = document.createElement('input'); pos.type = 'range'; pos.min = 0; pos.max = 1; pos.step = 0.01; pos.value = s.pos; pos.setAttribute('aria-label', 'Stop position');
+    const num = document.createElement('input'); num.type = 'number'; num.className = 'num'; num.min = 0; num.max = 1; num.step = 'any'; num.value = +(+s.pos).toFixed(3); num.setAttribute('aria-label', 'Stop position');
+    const del = document.createElement('button'); del.textContent = '×'; del.title = 'Remove stop';
+    col.addEventListener('input', () => { s.color = col.value; updateGradBar(); });
+    pos.addEventListener('input', () => { s.pos = +pos.value; num.value = pos.value; updateGradBar(); });
+    num.addEventListener('input', () => { const v = parseFloat(num.value); if (!isNaN(v)) { s.pos = Math.min(1, Math.max(0, v)); pos.value = s.pos; updateGradBar(); } });
+    del.addEventListener('click', () => { if (stops.length > 1) { stops.splice(i, 1); renderStops(); schedule(); } });
+    row.append(col, pos, num, del); box.append(row);
+  });
+  updateGradBar();
+}
+function sortedStops() { return [...stops].sort((a, b) => a.pos - b.pos); }
+function updateGradBar() {
+  const s = sortedStops();
+  $('gradBar').style.background = s.length === 1 ? s[0].color
+    : `linear-gradient(90deg, ${s.map(x => `${x.color} ${(x.pos * 100).toFixed(1)}%`).join(',')})`;
+}
+$('addStop').addEventListener('click', () => {
+  const s = sortedStops();
+  let best = 0, gap = -1;
+  for (let i = 0; i < s.length - 1; i++) if (s[i + 1].pos - s[i].pos > gap) { gap = s[i + 1].pos - s[i].pos; best = i; }
+  const pos = s.length > 1 ? +((s[best].pos + s[best + 1].pos) / 2).toFixed(3) : 0.5;
+  const lut = buildLut(); const k = Math.round(pos * 255) * 3;
+  stops.push({ pos, color: '#' + [lut[k], lut[k + 1], lut[k + 2]].map(v => v.toString(16).padStart(2, '0')).join('') });
+  renderStops(); schedule();
+});
+$('revGrad').addEventListener('click', () => { stops.forEach(s => s.pos = +(1 - s.pos).toFixed(4)); renderStops(); schedule(); });
+
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function buildLut() {
+  const s = sortedStops().map(x => ({ pos: x.pos, rgb: hexToRgb(x.color) }));
+  const lut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255; let c;
+    if (t <= s[0].pos) c = s[0].rgb;
+    else if (t >= s[s.length - 1].pos) c = s[s.length - 1].rgb;
+    else {
+      let j = 0; while (j < s.length - 2 && t > s[j + 1].pos) j++;
+      const a = s[j], b = s[j + 1], f = (t - a.pos) / Math.max(1e-6, b.pos - a.pos);
+      c = [0, 1, 2].map(k => a.rgb[k] + (b.rgb[k] - a.rgb[k]) * f);
+    }
+    lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2];
+  }
+  return lut;
+}
+
+// ---------------------------------------------------------------- params
+function params() {
+  const v = id => $(id).value, n = numVal, c = id => $(id).checked;
+  return {
+    tile: n('tile'), aspect: n('aspect'), scale: n('scale'), grid: +v('grid'), dither: n('dither'), shapeW: n('shapeW'),
+    setType: v('setType'), chars: v('chars'),
+    font: v('font') === 'custom' ? (v('customFont') || 'monospace') : v('font'),
+    bold: c('bold'), fit: c('fit'), fontScale: n('fontScale'), offY: n('offY'), normalize: c('normalize'),
+    autoLevels: c('autoLevels'), bright: n('bright'), contrast: n('contrast'), gamma: n('gamma'), invert: c('invert'),
+    charFg: v('charFg'), fgColor: v('fgColor'), bgColor: v('bgColor'), transparent: c('transparent'),
+    imgMode: v('imgMode'), gmOn: c('gmOn'), gmMix: n('gmMix'),
+  };
+}
+
+// ---------------------------------------------------------------- tile set
+function buildItems(w, h, P) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const items = [];
+  if (P.setType === 'chars') {
+    const chars = [...new Set(Array.from(P.chars.replace(/[\r\n\t]/g, '')))];
+    const fontStr = s => `${P.bold ? 'bold ' : ''}${s}px ${P.font}`;
+    ctx.font = fontStr(100);
+    let maxW = 0, maxA = 0, maxD = 0;
+    for (const ch of chars) {
+      const m = ctx.measureText(ch);
+      maxW = Math.max(maxW, m.width, (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0));
+      maxA = Math.max(maxA, m.actualBoundingBoxAscent || 0);
+      maxD = Math.max(maxD, m.actualBoundingBoxDescent || 0);
+    }
+    if (maxA + maxD <= 0) { maxA = 80; maxD = 20; }
+    const fs = (P.fit && maxW > 0) ? Math.min(w / maxW, h / (maxA + maxD)) * 100 * P.fontScale : h * 0.8 * P.fontScale;
+    const k = fs / 100;
+    ctx.font = fontStr(fs); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff';
+    const base = h / 2 + (maxA - maxD) * k / 2 + P.offY * h;
+    for (const ch of chars) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillText(ch, w / 2, base);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      const mask = new Float32Array(w * h);
+      for (let i = 0; i < mask.length; i++) mask[i] = d[i * 4 + 3] / 255;
+      items.push({ src: ch, mask });
+    }
+  } else {
+    for (const img of tileImages) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const rgba = new Uint8ClampedArray(ctx.getImageData(0, 0, w, h).data);
+      const mask = new Float32Array(w * h);
+      for (let i = 0; i < mask.length; i++) {
+        const j = i * 4;
+        mask[i] = (0.2126 * rgba[j] + 0.7152 * rgba[j + 1] + 0.0722 * rgba[j + 2]) / 255 * (rgba[j + 3] / 255);
+      }
+      items.push({ src: img, mask, rgba });
+    }
+  }
+  return items;
+}
+
+function computeVecs(items, w, h, g, normalize) {
+  for (const it of items) {
+    const vec = new Float32Array(g * g), cnt = new Float32Array(g * g);
+    for (let y = 0; y < h; y++) {
+      const gy = Math.min(g - 1, Math.floor(y * g / h));
+      for (let x = 0; x < w; x++) {
+        const k = gy * g + Math.min(g - 1, Math.floor(x * g / w));
+        vec[k] += it.mask[y * w + x]; cnt[k]++;
+      }
+    }
+    let m = 0;
+    for (let k = 0; k < vec.length; k++) { vec[k] /= Math.max(1, cnt[k]); m += vec[k]; }
+    it.vec = vec; it.mean = m / vec.length;
+  }
+  if (normalize && items.length > 1) {
+    let lo = Infinity, hi = -Infinity;
+    for (const it of items) { lo = Math.min(lo, it.mean); hi = Math.max(hi, it.mean); }
+    const r = hi - lo;
+    if (r > 1e-6) for (const it of items) {
+      for (let k = 0; k < it.vec.length; k++) it.vec[k] = (it.vec[k] - lo) / r;
+      it.mean = (it.mean - lo) / r;
+    }
+  }
+}
+
+function getSet(ow, oh, P) {
+  const key = JSON.stringify([ow, oh, P.grid, P.setType, P.chars, P.font, P.bold, P.fit, P.fontScale, P.offY, P.normalize, tileVersion]);
+  if (setCache.key === key) return setCache;
+  // analyse at >= 24px so tiny output tiles still get a meaningful shape signature
+  const m = Math.min(ow, oh), s = m < 24 ? 24 / m : 1;
+  const aw = Math.round(ow * s), ah = Math.round(oh * s);
+  const A = buildItems(aw, ah, P);
+  computeVecs(A, aw, ah, P.grid, P.normalize);
+  const R = s === 1 ? A : buildItems(ow, oh, P);
+  setCache = { key, A, R };
+  drawSetPreview(A, P);
+  return setCache;
+}
+
+function drawSetPreview(items, P) {
+  const cv = $('setPreview'), sorted = [...items].sort((a, b) => a.mean - b.mean);
+  const sz = 22, maxN = Math.min(sorted.length, 256);
+  const perRow = Math.max(1, Math.floor((cv.clientWidth || 300) / sz));
+  const rows = Math.max(1, Math.ceil(maxN / perRow));
+  cv.width = perRow * sz; cv.height = rows * sz;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#b6ff00'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${P.bold ? 'bold ' : ''}${sz * 0.75}px ${P.font}`;
+  for (let i = 0; i < maxN; i++) {
+    const x = (i % perRow) * sz, y = Math.floor(i / perRow) * sz, it = sorted[i];
+    if (typeof it.src === 'string') ctx.fillText(it.src, x + sz / 2, y + sz / 2 + 1);
+    else ctx.drawImage(it.src, x + 1, y + 1, sz - 2, sz - 2);
+  }
+  $('setInfo').textContent = `${items.length} items, sorted dark → bright` + (items.length > 256 ? ' (showing 256)' : '');
+}
+
+// ---------------------------------------------------------------- source sampling
+function downscale(src, w, h) {
+  let cur = src, cw = src.naturalWidth || src.width, ch = src.naturalHeight || src.height;
+  while (cw > w * 2 || ch > h * 2) {
+    const nw = Math.max(w, Math.floor(cw / 2)), nh = Math.max(h, Math.floor(ch / 2));
+    const c = document.createElement('canvas'); c.width = nw; c.height = nh;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, nw, nh);
+    cur = c; cw = nw; ch = nh;
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+}
+
+function adjustedLum(data, n, P) {
+  const L = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const j = i * 4, a = data[j + 3] / 255;
+    L[i] = (0.2126 * data[j] + 0.7152 * data[j + 1] + 0.0722 * data[j + 2]) / 255 * a;
+  }
+  let lo = 0, hi = 1;
+  if (P.autoLevels) {
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < n; i++) hist[Math.min(255, L[i] * 255 | 0)]++;
+    let acc = 0; const p1 = n * 0.01, p99 = n * 0.99;
+    for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= p1) { lo = i / 255; break; } }
+    acc = 0;
+    for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= p99) { hi = (i + 1) / 255; break; } }
+    if (hi - lo < 0.02) { lo = 0; hi = 1; }
+  }
+  const r = hi - lo, ig = 1 / P.gamma;
+  for (let i = 0; i < n; i++) {
+    let l = (L[i] - lo) / r;
+    l = (l - 0.5) * P.contrast + 0.5 + P.bright;
+    l = l < 0 ? 0 : l > 1 ? 1 : l;
+    if (P.gamma !== 1) l = Math.pow(l, ig);
+    if (P.invert) l = 1 - l;
+    L[i] = l;
+  }
+  return L;
+}
+
+// ---------------------------------------------------------------- matching
+function match(cols, rows, P, A) {
+  const g = P.grid, G = g * g, gw = cols * g;
+  const key = JSON.stringify([setCache.key, cols, rows, srcId, P.dither, P.shapeW, P.autoLevels, P.bright, P.contrast, P.gamma, P.invert]);
+  if (matchCache.key === key) return matchCache.data;
+
+  const lum = adjustedLum(downscale(srcImg, gw, rows * g), gw * rows * g, P);
+  const colorData = downscale(srcImg, cols, rows);
+  const n = cols * rows;
+  const idx = new Uint32Array(n), tileLum = new Float32Array(n);
+  const err = P.dither > 0 ? new Float32Array(n) : null;
+  const v = new Float32Array(G), vs = new Float32Array(G);
+  const means = A.map(it => it.mean), NI = A.length;
+  const shapes = A.map(it => it.vec.map(x => x - it.mean));   // contrast pattern without the mean
+  const ws = G > 1 ? P.shapeW : 0, wm = (1 - ws) * G;
+
+  for (let ty = 0; ty < rows; ty++) for (let tx = 0; tx < cols; tx++) {
+    const t = ty * cols + tx, e = err ? err[t] : 0;
+    let m = 0;
+    for (let gy = 0; gy < g; gy++) for (let gx = 0; gx < g; gx++) {
+      const l = lum[(ty * g + gy) * gw + tx * g + gx];
+      v[gy * g + gx] = l; m += l;
+    }
+    tileLum[t] = m / G;
+    const mv = m / G + e;
+    for (let k = 0; k < G; k++) vs[k] = v[k] - m / G;
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < NI; i++) {
+      const dm = mv - means[i];
+      let d = wm * dm * dm;
+      if (ws > 0) {
+        const sh = shapes[i]; let s = 0;
+        for (let k = 0; k < G; k++) { const q = vs[k] - sh[k]; s += q * q; }
+        d += ws * s;
+      }
+      if (d < bd) { bd = d; best = i; }
+    }
+    idx[t] = best;
+    if (err) {
+      const diff = (mv - means[best]) * P.dither;
+      if (tx + 1 < cols) err[t + 1] += diff * 7 / 16;
+      if (ty + 1 < rows) {
+        if (tx > 0) err[t + cols - 1] += diff * 3 / 16;
+        err[t + cols] += diff * 5 / 16;
+        if (tx + 1 < cols) err[t + cols + 1] += diff * 1 / 16;
+      }
+    }
+  }
+  const data = { idx, tileLum, colorData };
+  matchCache = { key, data };
+  return data;
+}
+
+// ---------------------------------------------------------------- render
+function render(cols, rows, ow, oh, P, R, M) {
+  const W = cols * ow, H = rows * oh;
+  const cv = $('out'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const out = ctx.createImageData(W, H), d = out.data;
+  const [br, bgc, bb] = hexToRgb(P.bgColor), [fr0, fg0, fb0] = hexToRgb(P.fgColor);
+  const chars = P.setType === 'chars';
+
+  for (let ty = 0; ty < rows; ty++) for (let tx = 0; tx < cols; tx++) {
+    const t = ty * cols + tx, it = R[M.idx[t]], L = M.tileLum[t];
+    const cr = M.colorData[t * 4], cg = M.colorData[t * 4 + 1], cb = M.colorData[t * 4 + 2];
+    let fr = fr0, fg = fg0, fb = fb0;
+    if (chars) {
+      if (P.charFg === 'bright') { fr *= L; fg *= L; fb *= L; }
+      else if (P.charFg === 'color') { fr = cr; fg = cg; fb = cb; }
+    }
+    for (let y = 0; y < oh; y++) {
+      let o = ((ty * oh + y) * W + tx * ow) * 4, p = y * ow;
+      for (let x = 0; x < ow; x++, o += 4, p++) {
+        if (chars) {
+          const a = it.mask[p];
+          if (P.transparent) { d[o] = fr; d[o + 1] = fg; d[o + 2] = fb; d[o + 3] = a * 255; }
+          else { d[o] = br + (fr - br) * a; d[o + 1] = bgc + (fg - bgc) * a; d[o + 2] = bb + (fb - bb) * a; d[o + 3] = 255; }
+        } else {
+          const q = p * 4; let r = it.rgba[q], gg = it.rgba[q + 1], b = it.rgba[q + 2];
+          if (P.imgMode === 'gray') { r = gg = b = 0.2126 * r + 0.7152 * gg + 0.0722 * b; }
+          else if (P.imgMode === 'tint') { const l = (0.2126 * r + 0.7152 * gg + 0.0722 * b) / 255; r = cr * l; gg = cg * l; b = cb * l; }
+          else if (P.imgMode === 'bright') { r *= L; gg *= L; b *= L; }
+          d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = it.rgba[q + 3];
+        }
+      }
+    }
+  }
+
+  if (P.gmOn) {
+    const lut = buildLut(), mix = P.gmMix, sh = ((Math.round(FX.gradShift * 256) % 256) + 256) % 256;
+    for (let o = 0; o < d.length; o += 4) {
+      const k = ((((0.2126 * d[o] + 0.7152 * d[o + 1] + 0.0722 * d[o + 2]) | 0) + sh) % 256) * 3;
+      d[o] += (lut[k] - d[o]) * mix;
+      d[o + 1] += (lut[k + 1] - d[o + 1]) * mix;
+      d[o + 2] += (lut[k + 2] - d[o + 2]) * mix;
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+  return { W, H };
+}
+
+// ---------------------------------------------------------------- main
+function run() {
+  if (!srcImg) return;
+  const t0 = performance.now(), P = params();
+  if (P.setType === 'chars' && !P.chars.replace(/[\r\n\t]/g, '').length) { status('the character set is empty', true); return; }
+  if (P.setType === 'images' && !tileImages.length) { status('add some images or a spritesheet to build the tile set', true); return; }
+
+  const iw = srcImg.naturalWidth || srcImg.width, ih = srcImg.naturalHeight || srcImg.height;
+  const cols = Math.max(1, Math.round(iw / P.tile)), rows = Math.max(1, Math.round(ih / (P.tile * P.aspect)));
+  const ow = Math.max(1, Math.round(P.tile * P.scale)), oh = Math.max(1, Math.round(P.tile * P.aspect * P.scale));
+  const W = cols * ow, H = rows * oh;
+  if (W > 16384 || H > 16384 || W * H > 150e6) { status(`output too big (${W}×${H}). lower the scale or raise the tile size`, true); return; }
+
+  try {
+    const S = getSet(ow, oh, P);
+    // coste aproximado de la búsqueda (tiles × glifos × celdas de forma): por encima, la pestaña se congelaría
+    const cost = cols * rows * S.A.length * P.grid * P.grid;
+    if (cost > 6e8) {   // ~6e8 ≈ 2–3 s en un portátil normal
+      status(`too much work (${cols}×${rows} tiles × ${S.A.length} glyphs × ${P.grid}×${P.grid} shape). raise the tile size, lower shape detail or use fewer glyphs`, true); return; }
+    const M = match(cols, rows, P, S.A);
+    const r = render(cols, rows, ow, oh, P, S.R, M);
+    last = { cols, rows, W: r.W, H: r.H, idx: M.idx, items: S.R, chars: P.setType === 'chars' };
+    applyZoom();
+    status(`${cols}×${rows} tiles · tile ${ow}×${oh}px · out ${r.W}×${r.H}px · set ${S.A.length} · ${(performance.now() - t0).toFixed(0)} ms`);
+  } catch (e) {
+    status('error: ' + e.message, true);
+  }
+}
+
+// ---------------------------------------------------------------- export
+function asText() {
+  if (!last || !last.chars) return '';
+  const lines = [];
+  for (let y = 0; y < last.rows; y++) {
+    let s = '';
+    for (let x = 0; x < last.cols; x++) s += last.items[last.idx[y * last.cols + x]].src;
+    lines.push(s);
+  }
+  return lines.join('\n');
+}
+$('savePng').addEventListener('click', () => { if (last) $('out').toBlob(b => ToolUI.download(b, 'ascii_mosaic.png'), 'image/png'); });
+// copy = same picture as save png (the canvas already is the output size, so right-click copy matches too)
+const copyPng = () => ToolUI.copyImage(() => last && $('out'));
+$('copyPng').addEventListener('click', copyPng);
+ToolUI.copyShortcut(copyPng);
+$('saveTxt').addEventListener('click', () => { const t = asText(); if (t) ToolUI.download(new Blob([t], { type: 'text/plain;charset=utf-8' }), 'ascii_mosaic.txt'); });
+$('copyTxt').addEventListener('click', async () => {
+  const t = asText(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); status('text copied to clipboard'); }
+  catch (e) { status('clipboard not available, use save txt', true); }
+});
+
+// ---------------------------------------------------------------- demo image
+function proceduralDemo() {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 420;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 640, 420); g.addColorStop(0, '#102040'); g.addColorStop(1, '#f0a050');
+  x.fillStyle = g; x.fillRect(0, 0, 640, 420);
+  const r = x.createRadialGradient(250, 180, 10, 250, 200, 150); r.addColorStop(0, '#fff'); r.addColorStop(1, '#203');
+  x.fillStyle = r; x.beginPath(); x.arc(260, 210, 150, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#000'; x.font = 'bold 90px sans-serif'; x.fillText('ASCII', 330, 380);
+  return c;
+}
+// sent from Choosing colors: start with that palette as the gradient map, following it live
+{ const h = PaletteLink.fromHash(); if (h && h.length >= 2) { $('gradPreset').value = 'live'; setGradPreset('live', h); } }
+updateVisibility();
+Animator.attach({
+  panel: $('panel'), box: $('animBox'), run, canvas: () => $('out'), name: 'ascii_mosaic',
+  exclude: ['autoN'],
+  sizes: [{ label: '100%', scale: 1, smooth: true }, { label: '75%', scale: 0.75, smooth: true }, { label: '50%', scale: 0.5, smooth: true }, { label: '25%', scale: 0.25, smooth: true }],
+  extras: [{ key: 'fx.grad', label: 'Gradient cycle', get: () => FX.gradShift, set: v => { FX.gradShift = v; }, max: 1 }],
+});
+ToolUI.demoImage('../Images/3DGoblinDev_logo.png', proceduralDemo, img => pack.addImage(img, '3dgoblindev-frog.png'));
+</script>
+</body>
+</html>

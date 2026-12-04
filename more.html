@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3DGoblinDev - More: tools &amp; toys</title>
+  <meta name="description" content="Little tools and toys by 3DGoblinDev for gamedev and digital / mixed media production: the Gamedev Grimoire library, Dice Lab (exact dice probabilities), Mission Board (medieval to-do list), ASCII Mosaic (image to ASCII art), Dither Engraver (image dithering), T-T-Texts (retro WordArt-style titles), frogs, and more.">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link href="tools-cards.css" rel="stylesheet" type="text/css">
+  <style>
+    .more-intro { max-width: 640px; margin: -6px auto 8px; text-align: center; color: #e8f5e8; line-height: 1.7; font-size: .95rem; text-shadow: 1px 1px 3px #000; }
+  </style>
+</head>
+<body>
+
+<!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html" class="active">🧰 More</a>
+    <a href="contact.html">✉️ Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="page-title">
+    <h1>🧰 More</h1>
+    <p>tools · toys · little experiments</p>
+  </div>
+  <p class="more-intro">Small things I've built for myself and decided to share. Poke around.</p>
+
+  <div class="section-label">🛠️ Tools</div>
+  <div class="more-grid">
+
+    <a href="library/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">📖</span>
+        <span class="more-card-title">The Grimoire</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-shelf" aria-hidden="true">
+        <div class="pv-paper">
+          <span class="pv-kicker" id="gw-kicker">a scroll from the shelf</span>
+          <span class="pv-scroll-name" id="gw-name">The Stuff Games Are Made Of</span>
+          <span class="pv-scroll-meta" id="gw-meta">📕 Book · Game Design</span>
+          <span class="pv-scroll-note" id="gw-note"></span>
+        </div>
+      </div>
+      <div class="more-card-desc">Hundreds of game design books, talks and videos I've gathered over the years. Search them by topic, read my notes, or draw a random scroll.</div>
+      <div class="more-card-cta">Enter the library →</div>
+    </a>
+
+    <a href="dados.html" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🎲</span>
+        <span class="more-card-title">Dice Lab</span>
+        <span class="more-card-tag">Tool</span>
+      </div>
+      <div class="preview pv-dice" aria-hidden="true">
+        <div class="bars">
+          <div class="bar" style="height:16%"></div><div class="bar" style="height:33%"></div><div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:66%"></div><div class="bar" style="height:83%"></div><div class="bar peak" style="height:100%"></div>
+          <div class="bar" style="height:83%"></div><div class="bar" style="height:66%"></div><div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:33%"></div><div class="bar" style="height:16%"></div>
+        </div>
+        <div class="labels"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <div class="caption">2d6: a <b>7</b> shows up <b>16.7%</b> of the time</div>
+      </div>
+      <div class="more-card-desc">Roll any mix of dice (d2 to d100), add modifiers, keep the highest or lowest (advantage, 4d6 drop lowest) and see the exact odds of every sum. Share any roll with a link.</div>
+      <div class="more-card-cta">Open Dice Lab →</div>
+    </a>
+
+    <a href="mission-board/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">📜</span>
+        <span class="more-card-title">Mission Board</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-board" id="tablon-widget" aria-hidden="true">
+        <div class="pv-paper">
+          <div class="pv-title" id="tw-title">Today's Quests</div>
+          <ul id="tw-list">
+            <li><span class="box"></span><span>Forge the blacksmith's sword</span></li>
+            <li class="done"><span class="box"></span><span>Chase off the boar</span></li>
+            <li><span class="box"></span><span>Deliver the wizard's letter</span></li>
+          </ul>
+          <div class="pv-bar"><div id="tw-bar" style="width:33%"></div></div>
+          <div class="pv-count" id="tw-count">1 of 3 quests done</div>
+        </div>
+      </div>
+      <div class="more-card-desc">A medieval to-do list: a quill-scratch and a bell for every finished quest, subquests, and optional sync with your own Notion page.</div>
+      <div class="more-card-cta">Open the board →</div>
+    </a>
+
+    <a href="ascii-mosaic/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">▓</span>
+        <span class="more-card-title">ASCII Mosaic</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-ascii" aria-hidden="true"><div class="ascii-art"><img src="Images/tools/ascii-tribal.png" alt="" width="840" height="440"></div></div>
+      <div class="more-card-desc">Turn any image into ASCII art, or into a mosaic of your own tiles. Characters are matched by contrast and shape, then recolored with a gradient map.</div>
+      <div class="more-card-cta">Jack in →</div>
+    </a>
+
+    <a href="dither/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">▒</span>
+        <span class="more-card-title">Dither Engraver</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-dither" aria-hidden="true"><img src="Images/tools/elric-dither.png" alt="" width="288" height="152"></div>
+      <div class="more-card-desc">Dither any image with a few colours: Floyd–Steinberg, Atkinson, Bayer matrices, halftone dots or burin-style engraving lines, with preset, custom or auto-extracted palettes.</div>
+      <div class="more-card-cta">Pick up the burin →</div>
+    </a>
+
+    <a href="colors/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🎨</span>
+        <span class="more-card-title">Choosing Colors is not my passion</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-colors" aria-hidden="true">
+        <div class="pv-strip"><i style="background:#ff2bd6"></i><i style="background:#2b6bff"></i><i style="background:#18e0ff"></i><i style="background:#3bff4a"></i><i style="background:#ffe62b"></i></div>
+        <span class="pv-word">choosing colors<br>is <b>NOT</b> my passion</span>
+      </div>
+      <div class="more-card-desc">A palette generator: harmony color wheel (RYB or RGB), spacebar palettes with locks and shades, golden ratio palettes, colors from an image, contrast checker and export to CSS, Tailwind, .gpl or Lospec.</div>
+      <div class="more-card-cta">Press spacebar →</div>
+    </a>
+
+    <a href="wordart/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🅰️</span>
+        <span class="more-card-title">T-T-Texts</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-wordart" aria-hidden="true"><img src="Images/tools/t-t-texts-fire.png" alt="" width="576" height="343"></div>
+      <div class="more-card-desc">Perfect for titles and logos. Fire, shadows, gradients, WordArt, what else could you ask for?</div>
+      <div class="more-card-cta">Insert fancy letters →</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">🐸 Toys</div>
+  <div class="more-grid">
+    <a href="frogs.html" class="more-card toy-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🐸</span>
+        <span class="more-card-title">Frogs</span>
+        <span class="more-card-tag">Toy</span>
+      </div>
+      <div class="preview pv-frog" aria-hidden="true"><img src="Images/frogs/frog1.webp" alt=""></div>
+      <div class="more-card-desc">Click the frog. That's it. That's the page.</div>
+      <div class="more-card-cta">Visit the frogs →</div>
+    </a>
+    <div class="more-card soon">
+      <div class="more-card-icon">🚧</div>
+      <div class="more-card-desc">More toys are brewing in the cauldron.</div>
+    </div>
+  </div>
+  <div class="section-label">🕸️ Webrings</div>
+  <p class="more-intro" style="margin:-6px 0 14px;text-align:left;">Little rings of handmade websites. Hop to the next one and see where you end up. My button and my neighbours live on the <a href="index.html#webrings">home page</a>.</p>
+  <div class="rings-widgets"><!--
+    WEBRINGS: cada ring es un <div class="ring-slot"> con su nombre (.ring-name) y su widget dentro de .ring-widget.
+    Para añadir uno nuevo, copia un bloque y pega el código del ring dentro de .ring-widget.
+    OJO: no pegues el <link rel="stylesheet" …> que traen algunos widgets si cambia estilos de toda la web
+    (alguno pone negros todos los enlaces visitados); sus estilos van en portfolio.css, limitados al widget.
+    Si cambias los rings aquí, cámbialos también en more.html (o al revés).
+  --><div class="ring-slot ring-devring">
+      <div class="ring-name">🎮 GameDev Webring</div>
+      <div class="ring-widget">
+        <!-- id=87 = mi posición en su lista: así funciona desde cualquier página (home y more) -->
+        <a href="https://www.rainbowcemetery.com/devring/prev.php?id=87"><img src="https://www.rainbowcemetery.com/devring/ringprev.png" alt="previous site"></a>&nbsp;<a href="https://www.rainbowcemetery.com/devring/list.php?id=87"><img src="https://www.rainbowcemetery.com/devring/88x31.png" width="88" height="31" alt="GameDev Webring"></a>&nbsp;<a href="https://www.rainbowcemetery.com/devring/next.php?id=87"><img src="https://www.rainbowcemetery.com/devring/ringnext.png" alt="next site"></a>
+      </div>
+    </div>
+    <div class="ring-slot ring-funtography">
+      <div class="ring-name">📷 Funtography</div>
+      <div class="ring-widget">
+        <!-- el código de Funtography solo trae el widget; sin las variables (lista de webs) da error -->
+        <div id="funtography">
+          <script src="https://it-art.neocities.org/funtography/onionring-variables.js"></script>
+          <script src="https://it-art.neocities.org/funtography/onionring-widget.js"></script>
+        </div>
+      </div>
+    </div>
+    <div class="ring-slot ring-transring">
+      <div class="ring-name">🏳️‍⚧️ Transing the Internet</div>
+      <div class="ring-widget">
+        <script src="https://transring.neocities.org/ring.js"></script>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="contact.html">✉️ Contact</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+  </div>
+</footer>
+
+<script>
+  // Vistas previas vivas: leen lo que este navegador ya tiene guardado (mismo dominio).
+  (function () {
+    var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+
+    // Mission Board: primer pergamino con misiones
+    try {
+      var scrolls = get('tablon.scrolls') || [];
+      var flat = function (items, out) {
+        (items || []).forEach(function (n) { if (n.kind === 'todo') out.push(n); flat(n.children, out); });
+        return out;
+      };
+      var pick = null, todos = [];
+      for (var i = 0; i < scrolls.length && !pick; i++) {
+        var s = scrolls[i];
+        todos = flat(s.type === 'notion' ? get('tablon.cache.' + s.id) : s.items, []);
+        if (todos.length) pick = s;
+      }
+      if (pick) {
+        var done = todos.filter(function (t) { return t.checked; }).length;
+        document.getElementById('tw-title').textContent = pick.name;
+        var ul = document.getElementById('tw-list');
+        ul.innerHTML = '';
+        todos.filter(function (t) { return !t.checked; }).concat(todos.filter(function (t) { return t.checked; }))
+          .slice(0, 3).forEach(function (t) {
+            var li = document.createElement('li');
+            if (t.checked) li.className = 'done';
+            li.innerHTML = '<span class="box"></span><span></span>';
+            li.lastChild.textContent = t.text || '…';
+            ul.appendChild(li);
+          });
+        document.getElementById('tw-bar').style.width = (done / todos.length * 100) + '%';
+        document.getElementById('tw-count').textContent = done + ' of ' + todos.length + ' quests done';
+      }
+    } catch (e) { /* se queda el ejemplo */ }
+
+    // Grimoire: un pergamino al azar (de la copia guardada, o de una pequeña lista fija)
+    var GLYPH = { Book: '📕', Talk: '🎤', 'YT Video': '📺', Article: '📰', Notes: '📝', Compilation: '📚', Podcast: '🎧', Web: '🌐', Tool: '🔧' };
+    var FALLBACK = [
+      { name: 'The Stuff Games Are Made Of', type: 'Book', topics: ['Game Design'] },
+      { name: 'Punk Playthings', type: 'Book', topics: ['Game Design', 'History'] },
+      { name: 'Sobre diseño de puzzles 🧩', type: 'Notes', topics: ['Game Design'], written: true },
+      { name: 'The Puzzle Vocabulary Toolbox (GDC)', type: 'Talk', topics: ['Game Design'] },
+      { name: 'Games: Agency As Art', type: 'Book', topics: ['Philosophy'] },
+    ];
+    function show(item, note, kicker) {
+      document.getElementById('gw-kicker').textContent = kicker;
+      document.getElementById('gw-name').textContent = item.name;
+      document.getElementById('gw-meta').textContent = (GLYPH[item.type] || '📜') + ' ' + (item.type || 'Scroll') + (item.topics && item.topics.length ? ' · ' + item.topics.slice(0, 2).join(', ') : '');
+      document.getElementById('gw-note').textContent = note ? '“' + note + '”' : '';
+    }
+    var cache = get('grimoire.cache');
+    if (cache && cache.items && cache.items.length) {
+      fetch('library/goblin-notes.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (g) {
+        var ann = (g && g.annotated) || {};
+        var withNotes = cache.items.filter(function (i) { return ann[i.id]; });
+        var pool = withNotes.length ? withNotes : cache.items;
+        var it = pool[Math.floor(Math.random() * pool.length)];
+        show(it, ann[it.id] || '', withNotes.length ? 'from the goblin\'s notes' : 'a scroll from the shelf');
+      });
+    } else {
+      var f = FALLBACK[Math.floor(Math.random() * FALLBACK.length)];
+      show(f, '', f.written ? 'written by the goblin' : 'a scroll from the shelf');
+    }
+  })();
+</script>
+
+</body>
+</html>

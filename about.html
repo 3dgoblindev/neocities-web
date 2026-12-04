@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — 3DGoblinDev</title>
+  <meta name="description" content="About Arturo Cáceres (3DGoblinDev): game designer and developer from Granada. Systems, puzzles, musicals, zines, bugs and weird little games.">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <style>
+    /* ===== ABOUT PAGE EXTRAS ===== */
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .about-layout { grid-template-columns: 1fr; }
+    }
+
+    /* --- Sidebar --- */
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .about-avatar-box {
+      background-color: rgba(15, 25, 15, 0.92);
+      border: 2px dashed #4a7a4d;
+      border-radius: 10px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .about-name {
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(80,200,90,0.3), -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .about-handle {
+      font-size: 0.8rem;
+      color: #b3ffcc;
+      letter-spacing: 1px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .about-location {
+      font-size: 0.8rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .availability-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: rgba(20, 50, 22, 0.85);
+      border: 1px solid #3a8a3d;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 0.8px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .availability-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4adf4a;
+      box-shadow: 0 0 6px #4adf4a;
+      flex-shrink: 0;
+    }
+
+    /* Quick facts sidebar box */
+    .sidebar-box {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-box-label {
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b3ffcc;
+      border-bottom: 1px dashed #2e4e30;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-link {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #ffffff;
+      background-color: rgba(30, 50, 30, 0.8);
+      border: 1px solid #3a5a3d;
+      border-radius: 6px;
+      padding: 9px 12px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.15s, background-color 0.15s;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-link:hover {
+      border-color: #7bbf7a;
+      background-color: rgba(40, 70, 42, 0.9);
+      color: #b3ffcc;
+      padding: 9px 12px;
+    }
+
+    /* --- Main column --- */
+    .about-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-block {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+
+    .about-block-title {
+      font-size: clamp(0.8rem, 2.2vw, 0.88rem);
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b3ffcc;
+      border-bottom: 1px dashed #2e4e30;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      text-shadow: 0 0 8px rgba(123,191,122,0.3), -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .about-p {
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #ffffff;
+      line-height: 1.85;
+      margin-bottom: 14px;
+      max-width: 66ch;   /* líneas más cortas: en monoespaciada cansan menos */
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .about-p:last-child { margin-bottom: 0; }
+
+    .about-p a {
+      color: #b3ffcc;
+      border-bottom: 1px dashed #4a7a4d;
+    }
+
+    /* Currently section */
+    .currently-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .currently-item {
+      background-color: rgba(20, 35, 20, 0.85);
+      border: 1px solid #3a5a3d;
+      border-left: 3px solid #4a9a4d;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+    }
+
+    .currently-label {
+      font-size: 0.68rem;
+      color: #a9c79a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .currently-val {
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.5;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* CTA row at bottom */
+    .about-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .about-block { padding: 18px 16px; }
+      .about-layout { gap: 18px; }
+      .about-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html" class="active">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+    <a href="contact.html">✉️ Contact</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="page">
+
+  <div class="page-title">
+    <h1>About</h1>
+    <p>The human behind the goblin</p>
+  </div>
+
+  <div class="about-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="about-sidebar">
+
+      <div class="about-avatar-box">
+        <img loading="lazy" src="Images/me_avatar.jpg" alt="Arturo" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #4a9a4d;">
+        <div class="about-name">ARTURO CÁCERES</div>
+        <div class="about-handle">@3DGoblinDev</div>
+        <div class="about-location">📍 Granada, Spain</div>
+        <div class="availability-dot">Open to commissions</div>
+      </div>
+
+      <div class="sidebar-box">
+        <div class="sidebar-box-label">Find me</div>
+        <div class="sidebar-links">
+          <a href="https://3dgoblindev.itch.io" target="_blank" class="sidebar-link">🎮 itch.io</a>
+          <a href="https://github.com/3dgoblindev" target="_blank" class="sidebar-link">🐙 GitHub</a>
+          <a href="https://linktr.ee/3dgoblindev" target="_blank" class="sidebar-link">🌐 All links</a>
+          <a href="contact.html" class="sidebar-link">✉️ Contact me</a>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="about-main">
+
+      <!-- BIO EXPANDED -->
+      <div class="about-block">
+        <div class="about-block-title">👾 Who I am</div>
+
+        <p class="about-p">
+          Hi! I'm 3DGoblinDev (or Arturo, depending on how close we are to playing a board game together). I studied Computer Engineering and Mathematics mainly because I wanted to leave my hometown and couldn't quite bring myself to stop doing maths. I always knew I was going to make games. The degree was a detour I (think) don't regret.
+        </p>
+
+        <p class="about-p">
+          What I love is design. The medium doesn't matter much to me. A board game, a videogame, a TTRPG: if there's a system doing something interesting, I'm in. My biggest inspirations aren't only other games. Comics, zines, theatre and musicals, animated series like <em>Adventure Time</em> or <em>Steven Universe</em>, tabletop RPGs, etc. Anything that builds a world with rules and then does something surprising with them. I'm also into philosophy. It's cool to stop and think about things.
+        </p>
+
+        <p class="about-p">
+          Outside of screens I play jugger, go to the gym, and whenever I can I go out to the countryside to look at bugs and decompress. It sounds like nothing but it's where a lot of ideas actually happen.
+        </p>
+
+        <p class="about-p">
+          By day I work as an IT systems administrator, keeping other people's computers happy. By night (and weekends, and lunch breaks) I make weird little games.
+        </p>
+
+        <p class="about-p">
+          I want to make games for a living because it's what I'm good at and it's what I want to spend my time on. That's about as honest as I can put it.
+        </p>
+      </div>
+
+      <!-- CURRENTLY -->
+      <div class="about-block">
+        <div class="about-block-title">📡 Currently</div>
+        <div class="currently-grid">
+          <div class="currently-item">
+            <div class="currently-label">Working on</div>
+            <div class="currently-val">Masc, Mask &amp; Masked 🎭</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Just finished</div>
+            <div class="currently-val">MA Game Design at ESADA 🎓</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Playing</div>
+            <div class="currently-val">Outer Wilds 🪐</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Reading</div>
+            <div class="currently-val">Nona the Ninth 💀</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Obsessed with</div>
+            <div class="currently-val">Sunday in the Park with George 🎭</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Open to</div>
+            <div class="currently-val">Small commissions and one-off projects. Mostly focused on finishing my game.</div>
+          </div>
+        </div>
+      </div>
+
+       <!-- RECOMMENDATIONS -->
+      <div class="about-block">
+        <div class="about-block-title">📚 Things worth your time</div>
+        <p class="about-p" style="margin-bottom: 20px;">
+          Stuff I'd recommend to anyone who makes games, watches musicals, or just wants cool stuff.
+        </p>
+ 
+        <div class="about-block-title" style="font-size:0.75rem; letter-spacing:2px; margin-bottom:12px; border-bottom:none; padding-bottom:0;">📖 Books</div>
+        <div class="currently-grid" style="margin-bottom:22px;">
+          <div class="currently-item">
+            <div class="currently-label">Game design</div>
+            <div class="currently-val">The Art of Game Design — Jesse Schell</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Design in general</div>
+            <div class="currently-val">The Design of Everyday Things — Don Norman</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Philosophy + games</div>
+            <div class="currently-val">Games: Agency as Art — C. Thi Nguyen</div>
+          </div>
+        </div>
+ 
+        <div class="about-block-title" style="font-size:0.75rem; letter-spacing:2px; margin-bottom:12px; border-bottom:none; padding-bottom:0;">🖼️ Comics</div>
+        <div class="currently-grid" style="margin-bottom:22px;">
+          <div class="currently-item">
+            <div class="currently-label">A classic</div>
+            <div class="currently-val">Strangers in Paradise — Terry Moore</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Also read</div>
+            <div class="currently-val">What Happens Next (webcomic) — max graves</div>
+          </div>
+        </div>
+ 
+        <div class="about-block-title" style="font-size:0.75rem; letter-spacing:2px; margin-bottom:12px; border-bottom:none; padding-bottom:0;">🃏 Board games</div>
+        <div class="currently-grid" style="margin-bottom:22px;">
+          <div class="currently-item">
+            <div class="currently-label">Deceptively simple</div>
+            <div class="currently-val">Bohnanza</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Big and gorgeous</div>
+            <div class="currently-val">Rising Sun</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Cooperative gem</div>
+            <div class="currently-val">Hanabi</div>
+          </div>
+        </div>
+ 
+        <div class="about-block-title" style="font-size:0.75rem; letter-spacing:2px; margin-bottom:12px; border-bottom:none; padding-bottom:0;">🎮 Videogames</div>
+        <div class="currently-grid" style="margin-bottom:22px;">
+          <div class="currently-item">
+            <div class="currently-label">Favourites</div>
+            <div class="currently-val">Life is Strange · Minecraft · BioShock</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Saga I love</div>
+            <div class="currently-val">Trine</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Hidden gem, please play</div>
+            <div class="currently-val">Tomorrow is My Birthday</div>
+          </div>
+        </div>
+ 
+        <div class="about-block-title" style="font-size:0.75rem; letter-spacing:2px; margin-bottom:12px; border-bottom:none; padding-bottom:0;">🎭 Musicals</div>
+        <div class="currently-grid">
+          <div class="currently-item">
+            <div class="currently-label">My favourite</div>
+            <div class="currently-val">Hamilton</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">A must-see</div>
+            <div class="currently-val">Sunday in the Park with George</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Former obsession</div>
+            <div class="currently-val">Tick, Tick... Boom!</div>
+          </div>
+          <div class="currently-item">
+            <div class="currently-label">Hidden gem</div>
+            <div class="currently-val">Next to Normal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="about-block" style="background: rgba(20,40,22,0.7); border-color: #4a7a4d;">
+        <div class="about-block-title">✉️ Let's talk</div>
+        <p class="about-p">
+          Got a small project, a commission idea, or just want to talk about games? My inbox is open.
+        </p>
+        <div class="about-cta-row">
+          <a href="contact.html" class="card-link">✉️ Get in touch</a>
+          <a href="portfolio.html" class="card-link">🗂️ See my work</a>
+          <a href="library/" class="card-link">📖 The Grimoire</a>
+        </div>
+      </div>
+
+    </div><!-- /.about-main -->
+  </div><!-- /.about-layout -->
+
+</main>
+
+<!-- ===== SHARED FOOTER ===== -->
+<footer class="site-footer">
+  <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="contact.html">✉️ Contact</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="https://github.com/3dgoblindev" target="_blank">🐙 GitHub</a>
+    <a href="more.html">🧰 More</a>
+  </div>
+  <h2>🌼 Little puddle of gifs</h2>
+  <div class="gifs">
+    <img loading="lazy" src="https://media1.tenor.com/m/2G97yIs0TGMAAAAd/lin-manuel-miranda.gif" alt="Cool gif 1">
+    <img loading="lazy" src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydGFrZWN2bmhjbGVsdHp0d3UxM3VkMXI4ZXY4bTZmZnd4eHFjY2UxZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l1J9NSnTNbdyaOZag/source.gif" alt="Cool gif 2">
+    <img loading="lazy" src="https://eddyatoms.neocities.org/sadpep.gif" alt="Cool gif 3">
+    <img loading="lazy" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWs0dWVsYXZxOHAzcnpnaWZqOTV4Mmt6cGtvMnkyZ3BhMmw5YjU0byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L0f1Mj7SPaq9pO93By/giphy.gif" alt="Cool gif 4">
+  </div>
+</footer>
+</body>
+</html>

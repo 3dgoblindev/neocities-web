@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3DGoblinDev - Arturo Cáceres · Game Designer & Developer</title>
+  <meta name="description" content="Portfolio of Arturo Cáceres (3DGoblinDev), Game Designer and Developer. Specialized in systems design, technical gameplay programming, and interactive experiences.">
+  <meta name="keywords" content="3dgoblindev, 3dgolbindev, Arturo Caceres, game developer portfolio, neocities, game design, unity, unreal engine">
+  <meta property="og:title" content="3DGoblinDev · Arturo Cáceres, Game Designer & Developer">
+  <meta property="og:description" content="Game design, gameplay programming and weird little games. Next release: Masc, Mask & Masked (Q1 2027).">
+  <meta property="og:image" content="https://3dgoblindev.neocities.org/Images/portfolio/masc_mask_masked_th.gif">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <link href="tools-cards.css" rel="stylesheet" type="text/css">
+
+<style>
+    /* ===== FONTS ===== */
+    /* Fuentes: se cargan desde portfolio.css (aquí había una ruta rota a 'Orange Juice.ttf') */
+
+    /* ===== LANDING EXTRAS ===== */
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 20px 36px;
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 2px dashed #4a7a4d;
+      border-radius: 10px;
+      margin-bottom: 32px;
+    }
+
+    .hero-logo {
+      display: block;
+      width: clamp(72px, 14vw, 104px);
+      height: auto;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 12px rgba(62,158,74,0.55));
+    }
+
+    .hero h1 {
+      font-family: 'Orange Juice', cursive; /* Nueva fuente aplicada */
+      font-weight: normal; /* Queda mejor sin bold forzado */
+      font-size: clamp(2.5rem, 8vw, 4.5rem); /* Un poco más grande para compensar la fuente */
+      color: #ffffff;
+      letter-spacing: 4px;
+      /* text-transform: uppercase; <-- ELIMINADO PARA RESPETAR TUS MINÚSCULAS */
+      text-shadow: 0 0 16px #3e9e4a, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+      margin-bottom: 10px;
+    }
+    /* La fuente Orange Juice no dibuja la tilde de la á: se superpone el acento a mano */
+    .hero h1 .acc { position: relative; display: inline-block; }
+    .hero h1 .acc::after { content: "\00B4"; position: absolute; left: 50%; top: -0.2em; transform: translateX(-20%); }
+
+    .hero-sub {
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+      color: #b3ffcc;
+      letter-spacing: 2px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.88rem, 2.5vw, 0.96rem);
+      color: #ffffff;
+      max-width: 680px;
+      margin: 0 auto 26px;
+      line-height: 1.8;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Featured work grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .work-card {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      border-color: #7bbf7a;
+      box-shadow: 0 0 14px rgba(80,180,90,0.15);
+      padding: 0; /* override global a:hover padding */
+    }
+
+    .work-card:hover { background-color: rgba(15, 25, 15, 0.90); }
+
+    .work-card-thumb {
+      width: 100%;
+      /*aspect-ratio: 4/5;*/
+      object-fit: contain; /* <-- Aquí está la magia */
+      display: block;
+      background: #0e180e;
+      border-bottom: 1px solid #2e4e30;
+    }
+
+    .work-card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .work-card-title {
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .work-card-meta {
+      font-size: 0.78rem;
+      color: #a9c79a;
+      letter-spacing: 0.3px;
+      text-shadow: none;
+    }
+
+    .work-card-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Commission types */
+    /* Hero doors: the three ways into the site */
+    .doors {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .door {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 16px 12px 14px;
+      background: rgba(20, 38, 22, 0.9);
+      border: 1px solid #3a5a3d; border-radius: 10px;
+      color: inherit; text-decoration: none;
+      transition: border-color .2s, box-shadow .2s, transform .2s, background-color .2s;
+    }
+    .door:hover {
+      padding: 16px 12px 14px; border-radius: 10px; color: inherit;
+      border-color: #7bbf7a; background-color: rgba(28, 52, 30, 0.96);
+      box-shadow: 0 0 18px rgba(80,180,90,0.25); transform: translateY(-3px);
+    }
+    .door-main { border: 2px solid #7bbf7a; background: rgba(36, 70, 40, 0.94); box-shadow: 0 0 16px rgba(80,180,90,0.3); }
+    .door-main:hover { border-width: 2px; }
+    .door-main .door-title { color: #eaffea; text-shadow: 0 0 10px #3e9e4a, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+    .door-icon { font-size: 1.9rem; line-height: 1; transition: transform .2s; }
+    .door:hover .door-icon { transform: scale(1.15) rotate(-6deg); }
+    .door-title { font-size: 1.02rem; font-weight: bold; color: #b3ffcc; letter-spacing: 1px; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+    .door-sub { font-size: .76rem; color: #d8eed8; text-shadow: 1px 1px 2px #000; }
+
+    .section-intro {
+      font-size: .92rem; color: #ffffff; max-width: 620px; line-height: 1.7; margin: -4px 0 16px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 2px 2px 5px rgba(0,0,0,0.9);
+    }
+    .section-more { margin-top: 14px; display: flex; justify-content: flex-end; }
+
+    /* Work with me: two compact cards */
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+    .duo-card {
+      background-color: rgba(15, 25, 15, 0.92);
+      border: 1px solid #3a5a3d; border-radius: 10px;
+      padding: 18px 18px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .duo-head { display: flex; align-items: center; gap: 12px; }
+    .duo-icon { font-size: 2rem; line-height: 1; }
+    .duo-title { font-size: 1.1rem; font-weight: bold; color: #b3ffcc; letter-spacing: 1px; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+    .duo-sub { font-size: .78rem; color: #9fd0a4; letter-spacing: 1px; }
+    .duo-text { font-size: .9rem; color: #ffffff; line-height: 1.65; margin: 0; text-shadow: 1px 1px 2px #000; }
+    .duo-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .duo-actions .card-link { margin: 0; }
+
+    /* Play my games: horizontal shelf of covers under the carousel */
+    .games-shelf {
+      margin-top: 22px; padding: 16px 16px 14px;
+      background: linear-gradient(180deg, rgba(28, 52, 30, 0.95), rgba(12, 22, 13, 0.95));
+      border: 2px solid #4a8a4d; border-radius: 12px;
+      box-shadow: 0 0 22px rgba(80, 180, 90, 0.18), inset 0 1px 0 rgba(180, 255, 200, 0.12);
+    }
+    .shelf-head { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .shelf-title {
+      margin: 0; font-family: 'Orange Juice', cursive; font-weight: normal; letter-spacing: 2px;
+      font-size: clamp(1.7rem, 4vw, 2.3rem); color: #eaffea;
+      text-shadow: 0 0 14px #3e9e4a, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+    }
+    .shelf-sub { font-size: .82rem; color: #b3ffcc; text-shadow: 1px 1px 2px #000; }
+    .shelf-nav { margin-left: auto; display: flex; gap: 6px; }
+    .shelf-btn {
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      background: rgba(15, 25, 15, 0.9); border: 1px solid #4a8a4d; color: #b3ffcc; font-size: 1.3rem; line-height: 1;
+      transition: background-color .2s, border-color .2s;
+    }
+    .shelf-btn:hover { background: #325d34; border-color: #7bbf7a; }
+    .shelf-track {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 6px 28px 12px 16px; scroll-padding-left: 16px; scrollbar-width: thin; scrollbar-color: #4a8a4d transparent;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent);
+    }
+    .cover {
+      flex: 0 0 150px; width: 150px; min-width: 0; scroll-snap-align: start; scroll-margin-left: 16px; display: flex; flex-direction: column; gap: 3px;
+      color: inherit; text-decoration: none; transition: transform .2s;
+    }
+    .cover:hover { padding: 0; background: none; color: inherit; transform: translateY(-4px) rotate(-1.5deg); }
+    .cover img {
+      width: 150px; height: 119px; object-fit: cover; display: block; margin: 0;
+      border: 2px solid #3a5a3d; border-radius: 6px; box-shadow: 0 4px 10px rgba(0, 0, 0, .55);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .cover:hover img { border-color: #b3ffcc; box-shadow: 0 6px 16px rgba(0, 0, 0, .6), 0 0 12px rgba(120, 220, 130, .45); }
+    .cover-name { font-size: .78rem; font-weight: bold; color: #ffffff; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 1px 1px 2px #000; }
+    .cover-date { font-size: .68rem; color: #9fd0a4; }
+    .cover-more {
+      height: 119px; justify-content: center; align-items: center; text-align: center;
+      border: 2px dashed #4a8a4d; border-radius: 6px; background: rgba(15, 25, 15, 0.6);
+    }
+    .cover-more:hover { background: rgba(30, 55, 32, 0.8); }
+    .cover-more .cover-name { white-space: normal; text-align: center; padding: 0 8px; }
+    .cover-plus { font-family: 'Orange Juice', cursive; font-size: 2rem; color: #b3ffcc; line-height: 1; text-shadow: 0 0 10px #3e9e4a, 1px 1px 0 #000; }
+    .shelf-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .shelf-links .card-link { margin: 0; }
+    @media (max-width: 620px) { .cover { flex-basis: 128px; width: 128px; } .cover img, .cover-more { width: 128px; height: 102px; } .shelf-nav { display: none; } }
+
+    /* Awards row */
+    .awards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .award-chip {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .award-chip-icon { font-size: 1.5rem; line-height: 1; }
+
+    .award-chip-title {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .award-chip-sub {
+      font-size: 0.78rem;
+      color: #ffffff;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    /* Personal den grid */
+    .den-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 tarjetas */
+      gap: 10px;
+    }
+
+    .den-card {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .den-card:hover {
+      border-color: #7bbf7a;
+      padding: 18px 16px;
+    }
+
+    .den-card-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .den-card-desc {
+      font-size: 0.82rem;
+      color: #ffffff;
+      line-height: 1.65;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    /* Skills pills row */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skills-row {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .skills-row-label {
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b3ffcc;
+      margin-bottom: 8px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .skills-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(30,55,32,0.8);
+      border: 1px solid #4a7a4d;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* Two-column layout for hire section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Under construction banner */
+    .under-construction {
+      display: inline-block;
+      background-color: rgba(80, 70, 10, 0.7);
+      border: 1px dashed #8a8020;
+      border-radius: 6px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 32px 16px 28px; }
+    }
+
+    @media (max-width: 400px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+    /* Webrings & neighbours: estilos en portfolio.css */
+    @media (max-width: 860px) { .den-grid { grid-template-columns: repeat(2, 1fr); } .duo { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) {
+      .doors { grid-template-columns: 1fr; max-width: 340px; }
+      .door, .door:hover { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 1px; align-items: center; text-align: left; padding: 12px 16px; }
+      .door-icon { grid-row: span 2; font-size: 1.7rem; }
+    }
+    @media (max-width: 520px) { .den-grid { grid-template-columns: 1fr; } }
+
+    /* ===== FEATURED PROJECT CAROUSEL ===== */
+
+    .featured-carousel-outer {
+      position: relative;
+      padding: 20px 0; /* Espacio extra para que no se corte la escala */
+      overflow-x: clip; /* las tarjetas laterales ya no generan scroll horizontal en móvil */
+    }
+
+    .featured-carousel-viewport {
+      overflow: visible; /* Cambiado a visible para dejar asomar las tarjetas adyacentes correctamente */
+      width: 100%;
+      /* las tarjetas laterales se desvanecen solo en el borde exterior, en vez de cortarse en seco */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+
+    /* flechas grandes sobre las tarjetas laterales */
+    .car-edge {
+      position: absolute; top: 50%; z-index: 20; transform: translateY(-50%);
+      width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+      background: rgba(15, 30, 16, 0.85); border: 2px solid #5ab85a; color: #d8ffe0;
+      font-size: 1.7rem; line-height: 1; padding: 0 0 3px;
+      box-shadow: 0 0 14px rgba(80, 180, 90, 0.35), 0 4px 10px rgba(0, 0, 0, 0.6);
+      transition: background-color .2s, transform .2s, box-shadow .2s;
+    }
+    .car-edge:hover { background: #2a4e2c; transform: translateY(-50%) scale(1.1); box-shadow: 0 0 20px rgba(120, 220, 130, 0.5), 0 4px 10px rgba(0, 0, 0, 0.6); }
+    .car-edge.prev { left: 3%; }
+    .car-edge.next { right: 3%; }
+
+    .proj-track {
+      display: flex;
+      align-items: center;
+      gap: 30px; /* Mayor separación entre tarjetas */
+      transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+      --card-w: 64%; /* más estrecha para que se vea más de las tarjetas de los lados */
+    }
+
+    /* Each card */
+    .proj-slide {
+      flex: 0 0 var(--card-w);
+      min-width: 0;
+      background: rgba(10, 18, 10, 0.95);
+      border: 2px solid #3a5a3d;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+
+      /* Inactive cards styling with shift variable for infinite loop */
+      --shift: 0px;
+      transform: translateX(var(--shift)) scale(0.86);
+      opacity: 0.92;
+      transition: transform 0.4s ease, opacity 0.4s ease, border-color 0.3s;
+    }
+
+    .proj-slide.active {
+      border-color: #5ab85a;
+      cursor: default;
+      transform: translateX(var(--shift)) scale(1);
+      opacity: 1;
+    }
+
+    /* ── Peek overlay: dotted border and blur ── */
+    .proj-peek {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: rgba(8, 14, 8, 0.22);
+      backdrop-filter: blur(1px); /* solo un toque, para que se reconozca el juego */
+      border: 3px dotted #7bbf7a; /* Borde de puntitos */
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 10px;
+      transition: background 0.2s, backdrop-filter 0.2s;
+    }
+
+    .proj-peek:hover {
+      background: rgba(8, 14, 8, 0.05);
+      backdrop-filter: none;
+    }
+
+    .proj-slide.active .proj-peek { display: none; }
+
+    .proj-peek-thumb {
+      width: 85px;
+      height: 85px;
+      object-fit: contain;
+      border-radius: 9px;
+      border: 2px solid #5ab85a;
+      background: #0a120a;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    }
+
+    .proj-peek-title {
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      font-size: clamp(0.75rem, 2vw, 0.9rem);
+      font-weight: 700;
+      color: #b3ffcc;
+      text-align: center;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      padding: 0 6px;
+    }
+
+    .proj-peek-cta {
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #b3ffcc;
+      background: rgba(10,25,10,0.8);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #3a5a3d;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* GIF zone */
+    .proj-gif-zone {
+      position: relative;
+      background: #060e06;
+      width: 100%;
+      aspect-ratio: 16/7;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proj-gif-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .proj-gif-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0; left: 0;
+    }
+    .proj-gif-slide.active { display: flex; align-items: center; justify-content: center; }
+    .proj-gif-slide img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* GIF nav arrows */
+    .gif-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10,20,10,0.75);
+      border: 1px solid #3a5a3d;
+      border-radius: 6px;
+      color: #b3ffcc;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+      z-index: 3;
+      opacity: 0;
+    }
+    .proj-slide.active .gif-btn { opacity: 1; }
+    .gif-btn:hover { background: rgba(30,60,32,0.9); border-color: #7bbf7a; }
+    .gif-btn.gif-prev { left: 7px; }
+    .gif-btn.gif-next { right: 7px; }
+
+    .gif-counter {
+      position: absolute;
+      bottom: 6px; right: 8px;
+      font-size: 0.68rem;
+      color: #b3ffcc;
+      background: rgba(0,0,0,0.6);
+      border-radius: 4px;
+      padding: 2px 6px;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .proj-slide.active .gif-counter { opacity: 1; }
+
+    .b-soon { background: rgba(120,60,140,0.85); border: 1px solid #c58ae0; }
+
+    /* Bottom info row */
+    .proj-info-row {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 0;
+      border-top: 1px solid #2a3e2b;
+    }
+
+    .proj-thumb-col {
+      padding: 12px 10px;
+      border-right: 1px solid #2a3e2b;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: rgba(10,18,10,0.5);
+    }
+
+    .proj-thumb-col img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #2e4e30;
+      background: #0e180e;
+    }
+
+    .proj-details-col {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .proj-title {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    }
+
+    .proj-meta {
+      font-size: 0.76rem;
+      color: #a9c79a;
+    }
+
+    .proj-desc {
+      font-size: clamp(0.82rem, 2vw, 0.88rem);
+      color: #e0e0e0;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .proj-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+    .proj-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
+
+    /* Nav dots */
+    .proj-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0 4px;
+    }
+
+    .proj-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #2e4e30;
+      border: 1px solid #3a5a3d;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .proj-dot.active { background: #4db84d; border-color: #7bbf7a; transform: scale(1.35); }
+    .proj-dot:hover:not(.active) { background: #3a7a3d; }
+
+    .proj-nav-btn {
+      background: rgba(20,40,22,0.8);
+      border: 1px solid #3a5a3d;
+      border-radius: 6px;
+      color: #b3ffcc;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .proj-nav-btn:hover { background: #2a4e2c; border-color: #7bbf7a; }
+
+    .proj-nav-label {
+      font-size: 0.7rem;
+      color: #a9c79a;
+      letter-spacing: 1px;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .proj-track { --card-w: calc(84% - 7px); }
+      .featured-carousel-viewport { margin: 0 -14px; padding: 0 14px; }
+      .featured-carousel-viewport {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+      }
+      .car-edge { width: 36px; height: 36px; font-size: 1.3rem; }
+      .car-edge.prev { left: 1%; } .car-edge.next { right: 1%; }
+      .proj-info-row { grid-template-columns: 84px 1fr; }
+      .proj-gif-zone { aspect-ratio: 4/3; }
+      .proj-thumb-col img { width: 64px; height: 64px; }
+      .proj-peek-thumb { width: 54px; height: 54px; }
+    }
+    @media (max-width: 400px) {
+      .proj-track { --card-w: calc(88% - 7px); }
+    }
+  </style>
+
+</head>
+<body>
+
+<!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+    <a href="contact.html">✉️ Contact</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="Images/3DGoblinDev_logo.png" alt="" class="hero-logo" width="96" height="109">
+    <h1 aria-label="3DGoblinDev - Arturo Cáceres">3DGoblinDev - Arturo C<span class="acc" aria-hidden="true">a</span>ceres</h1>
+    <div class="hero-sub">Game Designer &amp; Developer · Granada, Spain</div>
+    <p class="hero-desc">
+      Weird little games 🐸 | Systems &amp; puzzle design | Gameplay programming | Rapid prototyping
+    </p>
+    <div class="doors">
+      <a href="#featured" class="door door-main">
+        <span class="door-icon">🎮</span>
+        <span class="door-title">Play my games</span>
+        <span class="door-sub">puzzles, jams &amp; a console release</span>
+      </a>
+      <a href="#work" class="door">
+        <span class="door-icon">🤝</span>
+        <span class="door-title">Work with me</span>
+        <span class="door-sub">studios &amp; commissions</span>
+      </a>
+      <a href="#tools" class="door">
+        <span class="door-icon">🛠️</span>
+        <span class="door-title">Try my tools</span>
+        <span class="door-sub">free tools for gamedev &amp; mixed media</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-pill"><span class="num">50</span><span class="lbl">Projects</span></div>
+    <div class="stat-pill"><span class="num">10+</span><span class="lbl">Years</span></div>
+    <div class="stat-pill"><span class="num">15+</span><span class="lbl">Jams</span></div>
+    <div class="stat-pill"><span class="num">3</span><span class="lbl">Platforms</span></div>
+  </div>
+
+  <!-- FEATURED WORK -->
+  <div class="section-label" id="featured" style="margin-top:8px;">🎮 Featured work</div>
+
+  <div class="featured-carousel-outer">
+    <button type="button" class="car-edge prev" onclick="projNav(-1)" aria-label="Previous project">‹</button>
+    <button type="button" class="car-edge next" onclick="projNav(1)" aria-label="Next project">›</button>
+    <div class="featured-carousel-viewport">
+      <div class="proj-track" id="proj-track">
+
+        <!-- ── PROJECT 0: Masc, Mask & Masked (próximo lanzamiento) ── -->
+        <div class="proj-slide active" id="proj-0" onclick="goToProj(0)">
+          <div class="proj-gif-zone">
+            <div class="proj-gif-inner" id="gif-0">
+              <div class="proj-gif-slide active"><img src="Images/portfolio/masc_mask_masked_s1.webp" alt="Masc, Mask &amp; Masked gameplay 1"></div>
+              <div class="proj-gif-slide"><img src="Images/portfolio/masc_mask_masked_s2.webp" alt="Masc, Mask &amp; Masked gameplay 2" loading="lazy"></div>
+              <div class="proj-gif-slide"><img src="Images/portfolio/masc_mask_masked_s3.webp" alt="Masc, Mask &amp; Masked gameplay 3" loading="lazy"></div>
+            </div>
+            <button class="gif-btn gif-prev" onclick="event.stopPropagation();gifNav('gif-0',-1)" aria-label="Previous image">❮</button>
+            <button class="gif-btn gif-next" onclick="event.stopPropagation();gifNav('gif-0',1)" aria-label="Next image">❯</button>
+            <span class="gif-counter" id="gif-0-counter">1 / 3</span>
+          </div>
+          <div class="proj-info-row">
+            <div class="proj-thumb-col">
+              <img src="Images/portfolio/masc_mask_masked_th.webp" alt="Masc, Mask &amp; Masked cover">
+            </div>
+            <div class="proj-details-col">
+              <div class="proj-title">Masc, Mask &amp; Masked</div>
+              <div class="proj-meta">Narrative · Godot · Next release</div>
+              <div class="proj-desc">You are a forgotten eldritch creature infiltrating human phone apps to reclaim your mask. Born at GGJ Granada 2026 (Best Game, Best Narrative, Technical &amp; Artistic Performance), now growing into a full release.</div>
+              <div class="proj-badges">
+                <span class="badge b-soon">Coming Q1 2027</span>
+                <span class="badge b-wip">In Progress</span>
+                <span class="badge b-feat">Best Game GGJ Granada</span>
+              </div>
+              <div class="proj-links">
+                <a class="card-link" href="https://3dgoblindev.itch.io/masc-mask-masked" target="_blank" onclick="event.stopPropagation()">→ Play the jam version</a>
+                <a class="card-link" href="portfolio.html#card-mascmask" onclick="event.stopPropagation()">↗ Full entry</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROJECT 1: Mycelium Heaven ── -->
+        <div class="proj-slide" id="proj-1" onclick="goToProj(1)">
+          <div class="proj-gif-zone">
+            <div class="proj-gif-inner" id="gif-1">
+              <div class="proj-gif-slide active"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s1.webp" alt="Mycelium Heaven gameplay"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s2.webp" alt="Mycelium Heaven gif 2"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s3.webp" alt="Mycelium Heaven gif 3"></div>
+            </div>
+            <button class="gif-btn gif-prev" onclick="event.stopPropagation();gifNav('gif-1',-1)" aria-label="Previous image">❮</button>
+            <button class="gif-btn gif-next" onclick="event.stopPropagation();gifNav('gif-1',1)" aria-label="Next image">❯</button>
+            <span class="gif-counter" id="gif-1-counter">1 / 3</span>
+          </div>
+          <div class="proj-info-row">
+            <div class="proj-thumb-col">
+              <img loading="lazy" src="Images/portfolio/mycelium_heaven_th.webp" alt="Mycelium Heaven cover">
+            </div>
+            <div class="proj-details-col">
+              <div class="proj-title">Mycelium Heaven</div>
+              <div class="proj-meta">Puzzle · Unreal Engine 5 · Solo dev</div>
+              <div class="proj-desc">A cozy yet challenging puzzle game about a mushroom that devours zombies. 4 worlds, 120 hand-crafted levels, no hand-holding.</div>
+              <div class="proj-badges">
+                <span class="badge b-scope">Steam</span>
+                <span class="badge b-scope">Switch</span>
+                <span class="badge b-scope">PlayStation</span>
+                <span class="badge b-feat">Devuego 2025 Finalist</span>
+              </div>
+              <div class="proj-links">
+                <a class="card-link" href="https://store.steampowered.com/app/2656520/Mycelium_Heaven/" target="_blank" onclick="event.stopPropagation()">→ Steam</a>
+                <a class="card-link" href="portfolio.html#card-mycelium" onclick="event.stopPropagation()">↗ Full entry</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROJECT 2: Ludus Fatidicus ── -->
+        <div class="proj-slide" id="proj-2" onclick="goToProj(2)">
+          <div class="proj-gif-zone">
+            <div class="proj-gif-inner" id="gif-2">
+              <div class="proj-gif-slide active"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s1.jpg" alt="Ludus Fatidicus photo 1"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s2.webp" alt="Ludus Fatidicus photo 2"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s3.jpg" alt="Ludus Fatidicus photo 3"></div>
+            </div>
+            <button class="gif-btn gif-prev" onclick="event.stopPropagation();gifNav('gif-2',-1)" aria-label="Previous image">❮</button>
+            <button class="gif-btn gif-next" onclick="event.stopPropagation();gifNav('gif-2',1)" aria-label="Next image">❯</button>
+            <span class="gif-counter" id="gif-2-counter">1 / 3</span>
+          </div>
+          <div class="proj-info-row">
+            <div class="proj-thumb-col">
+              <img loading="lazy" src="Images/portfolio/ludus_fatidicus_th.webp" alt="Ludus Fatidicus cover">
+            </div>
+            <div class="proj-details-col">
+              <div class="proj-title">Ludus Fatidicus</div>
+              <div class="proj-meta">1vs1 Card Game · Lead Designer &amp; Producer</div>
+              <div class="proj-desc">A blind bidding card game based on the original tarot deck (all 78 cards in play!). Successfully crowdfunded on Verkami in 2026. Coming to stores in 2027.</div>
+              <div class="proj-badges">
+                <span class="badge b-genre">Tabletop</span>
+                <span class="badge b-wip">In Progress</span>
+                <span class="badge b-soon">Release 2027</span>
+                <span class="badge b-feat">Crowdfunded 2026</span>
+              </div>
+              <div class="proj-links">
+                <a class="card-link" href="https://3dgoblindev.itch.io/ludus-fatidicus-tarot-duels-pnp" target="_blank" onclick="event.stopPropagation()">→ Print &amp; Play</a>
+                <a class="card-link" href="portfolio.html#card-ludus" onclick="event.stopPropagation()">↗ Full entry</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROJECT 3: Echar de Menos ── -->
+        <div class="proj-slide" id="proj-3" onclick="goToProj(3)">
+          <div class="proj-gif-zone">
+            <div class="proj-gif-inner" id="gif-3">
+              <div class="proj-gif-slide active"><img loading="lazy" src="Images/portfolio/echar_de_menos_s1.webp" alt="Echar de Menos screenshot 1"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/echar_de_menos_s2.webp" alt="Echar de Menos screenshot 2"></div>
+              <div class="proj-gif-slide"><img loading="lazy" src="Images/portfolio/echar_de_menos_s3.webp" alt="Echar de Menos screenshot 3"></div>
+            </div>
+            <button class="gif-btn gif-prev" onclick="event.stopPropagation();gifNav('gif-3',-1)" aria-label="Previous image">❮</button>
+            <button class="gif-btn gif-next" onclick="event.stopPropagation();gifNav('gif-3',1)" aria-label="Next image">❯</button>
+            <span class="gif-counter" id="gif-3-counter">1 / 3</span>
+          </div>
+          <div class="proj-info-row">
+            <div class="proj-thumb-col">
+              <img loading="lazy" src="Images/portfolio/echar_de_menos_th.png" alt="Echar de Menos cover">
+            </div>
+            <div class="proj-details-col">
+              <div class="proj-title">Echar de Menos</div>
+              <div class="proj-meta">Narrative · Jam game · Godot</div>
+              <div class="proj-desc">A playable song exploring death and legacy. Built in 48h at GGJ Granada. Best Creativity at Granada Game Jam.</div>
+              <div class="proj-badges">
+                <span class="badge b-done">Jam</span>
+                <span class="badge b-feat">Best Creativity Award</span>
+              </div>
+              <div class="proj-links">
+                <a class="card-link" href="https://3dgoblindev.itch.io/echar-de-menos" target="_blank" onclick="event.stopPropagation()">→ Play on itch.io</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /proj-track -->
+    </div><!-- /featured-carousel-viewport -->
+  </div><!-- /featured-carousel-outer -->
+
+  <!-- Nav dots below -->
+  <div class="proj-nav">
+    <button class="proj-nav-btn" onclick="projNav(-1)" aria-label="Previous project">❮</button>
+    <button class="proj-dot active" id="proj-dot-0" onclick="goToProj(0)" title="Masc, Mask &amp; Masked" aria-label="Masc, Mask &amp; Masked"></button>
+    <button class="proj-dot" id="proj-dot-1" onclick="goToProj(1)" title="Mycelium Heaven" aria-label="Mycelium Heaven"></button>
+    <button class="proj-dot" id="proj-dot-2" onclick="goToProj(2)" title="Ludus Fatidicus" aria-label="Ludus Fatidicus"></button>
+    <button class="proj-dot" id="proj-dot-3" onclick="goToProj(3)" title="Echar de Menos" aria-label="Echar de Menos"></button>
+    <span class="proj-nav-label" id="proj-nav-label">1 / 4</span>
+    <button class="proj-nav-btn" onclick="projNav(1)" aria-label="Next project">❯</button>
+  </div>
+
+  <!-- PLAY MY GAMES: strip of the latest covers -->
+  <div class="games-shelf" id="games">
+    <div class="shelf-head">
+      <h2 class="shelf-title">🕹️ Play my games</h2>
+      <span class="shelf-sub">the latest jams &amp; experiments, most of them free</span>
+      <div class="shelf-nav">
+        <button type="button" class="shelf-btn" data-dir="-1" aria-label="Scroll left">‹</button>
+        <button type="button" class="shelf-btn" data-dir="1" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+    <div class="shelf-track" id="shelf-track">
+      <a class="cover" href="https://3dgoblindev.itch.io/finishing-the-hat" target="_blank" rel="noopener" title="Finishing the Hat"><img loading="lazy" src="Images/portfolio/hat_th.png" alt="Finishing the Hat" width="315" height="250"><span class="cover-name">Finishing the Hat</span><span class="cover-date">Oct 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/frogdancer" target="_blank" rel="noopener" title="Frogdancer saves the Tadpoles"><img loading="lazy" src="Images/portfolio/frogcremental_th.gif" alt="Frogdancer saves the Tadpoles" width="315" height="250"><span class="cover-name">Frogdancer saves the Tadpoles</span><span class="cover-date">Sep 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/drag-race-confidence-pool" target="_blank" rel="noopener" title="Drag Race Confidence Pool"><img loading="lazy" src="Images/portfolio/drag_th.gif" alt="Drag Race Confidence Pool" width="315" height="250"><span class="cover-name">Drag Race Confidence Pool</span><span class="cover-date">Sep 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/lying-little-devils" target="_blank" rel="noopener" title="Lying Little Devils"><img loading="lazy" src="Images/portfolio/lying_little_devils_th.gif" alt="Lying Little Devils" width="315" height="250"><span class="cover-name">Lying Little Devils</span><span class="cover-date">Aug 2026</span></a>
+      <a class="cover" href="https://ladamaduendepng.itch.io/polterdates" target="_blank" rel="noopener" title="PolterDates"><img loading="lazy" src="Images/portfolio/polterdates_th.gif" alt="PolterDates" width="315" height="250"><span class="cover-name">PolterDates</span><span class="cover-date">Jul 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/hamilball" target="_blank" rel="noopener" title="Hamilball"><img loading="lazy" src="Images/portfolio/hamilball_th.gif" alt="Hamilball" width="315" height="250"><span class="cover-name">Hamilball</span><span class="cover-date">Apr 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/so-glamrock-freddy-what-is-a-game" target="_blank" rel="noopener" title="So, glamrock freddy, what is a game?"><img loading="lazy" src="Images/portfolio/what_is_a_game_th.png" alt="So, glamrock freddy, what is a game?" width="315" height="250"><span class="cover-name">So, glamrock freddy, what is a game?</span><span class="cover-date">Mar 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/mycelium-heaven-pnp-duel" target="_blank" rel="noopener" title="Mycelium Heaven PnP Duels"><img loading="lazy" src="Images/portfolio/mycelium_heaven_duel_pnp_th.gif" alt="Mycelium Heaven PnP Duels" width="315" height="250"><span class="cover-name">Mycelium Heaven PnP Duels</span><span class="cover-date">Mar 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/you-are-dogs-playing-poker" target="_blank" rel="noopener" title="You are Dogs Playing Poker"><img loading="lazy" src="Images/portfolio/dogs_playing_poker_th.webp" alt="You are Dogs Playing Poker" width="315" height="250"><span class="cover-name">You are Dogs Playing Poker</span><span class="cover-date">Jan 2026</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/ecce-mors" target="_blank" rel="noopener" title="ECCE MORS"><img loading="lazy" src="Images/portfolio/ecce_mors_th.gif" alt="ECCE MORS" width="315" height="250"><span class="cover-name">ECCE MORS</span><span class="cover-date">Dec 2025</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/agradecimientos-en-el-gym" target="_blank" rel="noopener" title="Grateful at the gym"><img loading="lazy" src="Images/portfolio/grateful_at_the_gym_th.webp" alt="Grateful at the gym" width="315" height="250"><span class="cover-name">Grateful at the gym</span><span class="cover-date">Dec 2025</span></a>
+      <a class="cover" href="https://rise-gamedev.itch.io/spell-caster" target="_blank" rel="noopener" title="Spell Caster"><img loading="lazy" src="Images/portfolio/spellcaster_th.webp" alt="Spell Caster" width="315" height="250"><span class="cover-name">Spell Caster</span><span class="cover-date">Nov 2025</span></a>
+      <a class="cover" href="https://3dgoblindev.itch.io/walls-this-summer" target="_blank" rel="noopener" title="Walls This Summer"><img loading="lazy" src="Images/portfolio/walls_this_summer_th.webp" alt="Walls This Summer" width="315" height="250"><span class="cover-name">Walls This Summer</span><span class="cover-date">Aug 2025</span></a>
+      <a class="cover cover-more" href="portfolio.html"><span class="cover-plus">+33</span><span class="cover-name">more in the portfolio</span><span class="cover-date">since 2014</span></a>
+    </div>
+    <div class="shelf-links">
+      <a href="portfolio.html" class="card-link">🗂️ Full portfolio</a>
+      <a href="https://3dgoblindev.itch.io" target="_blank" class="card-link">🎮 Everything on itch.io</a>
+    </div>
+  </div>
+
+  <!-- WORK WITH ME -->
+  <div class="section-label" id="work" style="margin-top:48px;">🤝 Work with me</div>
+  <div class="duo">
+
+    <div class="duo-card" id="hire">
+      <div class="duo-head">
+        <span class="duo-icon">🏢</span>
+        <div><div class="duo-title">For studios</div><div class="duo-sub">Game designer · gameplay programmer</div></div>
+      </div>
+      <p class="duo-text">Systems, puzzles and gameplay code. Shipped on PC, Switch and PlayStation. Not actively looking, but always happy to hear about good roles.</p>
+      <div class="skills-pills">
+        <span class="skill-pill">Unreal Engine 5</span><span class="skill-pill">Unity</span><span class="skill-pill">Godot</span>
+        <span class="skill-pill">C++</span><span class="skill-pill">C#</span><span class="skill-pill">GDScript</span>
+        <span class="skill-pill">Systems design</span><span class="skill-pill">Level design</span><span class="skill-pill">Prototyping</span>
+      </div>
+      <div class="duo-actions">
+        <a href="pdfs/GAME DESIGNER CV.pdf" target="_blank" class="card-link">📄 CV · Designer</a>
+        <a href="pdfs/GAMEPLAY PROGRAMMER & GAME DESIGNER.pdf" target="_blank" class="card-link">💻 CV · Programmer</a>
+        <a href="https://github.com/3dgoblindev" target="_blank" class="card-link">🐙 GitHub</a>
+      </div>
+    </div>
+
+    <div class="duo-card" id="commissions">
+      <div class="duo-head">
+        <span class="duo-icon">✏️</span>
+        <div><div class="duo-title">Commission a game</div><div class="duo-sub">from idea to finished thing</div></div>
+      </div>
+      <p class="duo-text">Small games and one-off projects as a solo contractor. Tell me the idea and I'll give you an honest quote.</p>
+      <div class="skills-pills">
+        <span class="skill-pill">🎮 Prototypes &amp; mini-games</span><span class="skill-pill">🃏 Tabletop &amp; print-and-play</span>
+        <span class="skill-pill">🎓 Educational games</span><span class="skill-pill">🛠️ Design consultation</span>
+      </div>
+      <div class="duo-actions">
+        <a href="contact.html" class="card-link">✉️ Start a conversation</a>
+        <a href="https://calendar.app.google/zZorhLkLyjZzkLSZA" class="card-link">📞 Book a call</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="awards-row">
+    <div class="award-chip"><span class="award-chip-icon">🍄</span><div><div class="award-chip-title">Devuego Awards 2025</div><div class="award-chip-sub">Finalist · Best Puzzle Game</div></div></div>
+    <div class="award-chip"><span class="award-chip-icon">🥳</span><div><div class="award-chip-title">Crowdfunded</div><div class="award-chip-sub">Verkami 2026 · Ludus Fatidicus</div></div></div>
+    <div class="award-chip"><span class="award-chip-icon">🥇</span><div><div class="award-chip-title">Creativity awards</div><div class="award-chip-sub">15+ game jams</div></div></div>
+    <div class="award-chip"><span class="award-chip-icon">🗣️</span><div><div class="award-chip-title">Guest speaker</div><div class="award-chip-sub">NewGaming, Bengala…</div></div></div>
+  </div>
+
+  <!-- TOOLS & TOYS -->
+  <div class="section-label" id="tools" style="margin-top:48px;">🛠️ Tools &amp; toys</div>
+  <p class="section-intro">Little things I built for myself and decided to share. Free, in your browser, no sign-up.</p>
+  <div class="more-grid">
+
+    <a href="library/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">📖</span>
+        <span class="more-card-title">The Grimoire</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-shelf" aria-hidden="true">
+        <div class="pv-paper">
+          <span class="pv-kicker">a scroll from the shelf</span>
+          <span class="pv-scroll-name">The Stuff Games Are Made Of</span>
+          <span class="pv-scroll-meta">📕 Book · Game Design</span>
+          <span class="pv-scroll-note"></span>
+        </div>
+      </div>
+      <div class="more-card-desc">Hundreds of game design books, talks and notes, searchable by topic.</div>
+      <div class="more-card-cta">Enter the library →</div>
+    </a>
+
+    <a href="dados.html" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🎲</span>
+        <span class="more-card-title">Dice Lab</span>
+        <span class="more-card-tag">Tool</span>
+      </div>
+      <div class="preview pv-dice" aria-hidden="true">
+        <div class="bars">
+          <div class="bar" style="height:16%"></div><div class="bar" style="height:33%"></div><div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:66%"></div><div class="bar" style="height:83%"></div><div class="bar peak" style="height:100%"></div>
+          <div class="bar" style="height:83%"></div><div class="bar" style="height:66%"></div><div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:33%"></div><div class="bar" style="height:16%"></div>
+        </div>
+        <div class="labels"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <div class="caption">2d6: a <b>7</b> shows up <b>16.7%</b> of the time</div>
+      </div>
+      <div class="more-card-desc">Exact odds for any mix of dice, modifiers and advantage. Handy for balancing tabletop games.</div>
+      <div class="more-card-cta">Open Dice Lab →</div>
+    </a>
+
+    <a href="mission-board/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">📜</span>
+        <span class="more-card-title">Mission Board</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-board" aria-hidden="true">
+        <div class="pv-paper">
+          <div class="pv-title">Today's Quests</div>
+          <ul>
+            <li><span class="box"></span><span>Forge the blacksmith's sword</span></li>
+            <li class="done"><span class="box"></span><span>Chase off the boar</span></li>
+            <li><span class="box"></span><span>Deliver the wizard's letter</span></li>
+          </ul>
+          <div class="pv-bar"><div style="width:33%"></div></div>
+          <div class="pv-count">1 of 3 quests done</div>
+        </div>
+      </div>
+      <div class="more-card-desc">A medieval to-do list, with a quill scratch for every quest.</div>
+      <div class="more-card-cta">Open the board →</div>
+    </a>
+
+    <a href="ascii-mosaic/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">▓</span>
+        <span class="more-card-title">ASCII Mosaic</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-ascii" aria-hidden="true"><div class="ascii-art"><img src="Images/tools/ascii-tribal.png" alt="" width="840" height="440"></div></div>
+      <div class="more-card-desc">Turn images into ASCII art or tile mosaics. Animate it, export GIF or video.</div>
+      <div class="more-card-cta">Jack in →</div>
+    </a>
+
+    <a href="dither/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">▒</span>
+        <span class="more-card-title">Dither Engraver</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-dither" aria-hidden="true"><img src="Images/tools/elric-dither.png" alt="" width="288" height="152"></div>
+      <div class="more-card-desc">Dither images like old prints and screens. Animate it, export GIF or video.</div>
+      <div class="more-card-cta">Pick up the burin →</div>
+    </a>
+
+    <a href="colors/" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🎨</span>
+        <span class="more-card-title">Choosing Colors is not my passion</span>
+        <span class="more-card-tag new">New</span>
+      </div>
+      <div class="preview pv-colors" aria-hidden="true">
+        <div class="pv-strip"><i style="background:#ff2bd6"></i><i style="background:#2b6bff"></i><i style="background:#18e0ff"></i><i style="background:#3bff4a"></i><i style="background:#ffe62b"></i></div>
+        <span class="pv-word">choosing colors<br>is <b>NOT</b> my passion</span>
+      </div>
+      <div class="more-card-desc">Palettes with a harmony wheel, the spacebar or the golden ratio. Pull colors from images, check contrast, export anywhere.</div>
+      <div class="more-card-cta">Press spacebar →</div>
+    </a>
+
+    <a href="frogs.html" class="more-card">
+      <div class="more-card-head">
+        <span class="more-card-icon">🐸</span>
+        <span class="more-card-title">Frogs</span>
+        <span class="more-card-tag">Toy</span>
+      </div>
+      <div class="preview pv-frog" aria-hidden="true"><img src="Images/frogs/frog1.webp" alt=""></div>
+      <div class="more-card-desc">Click the frog. That's it. That's the page.</div>
+      <div class="more-card-cta">Visit the frogs →</div>
+    </a>
+
+  </div>
+  <div class="section-more"><a href="more.html" class="card-link">🧰 See everything in More →</a></div>
+
+  <!-- THE DEN -->
+  <div class="section-label" id="den" style="margin-top:48px;">🐸 The Den</div>
+  <p class="section-intro">My little corner of the internet. Current obsession: <i>Sunday in the Park with George</i> (free with subtitles on YouTube). What's your favourite musical?</p>
+  <div class="den-grid">
+    <a href="about.html" class="den-card"><div class="den-card-title">👾 About me</div><div class="den-card-desc">The human behind the goblin.</div></a>
+    <a href="https://3dgoblindev.itch.io" target="_blank" class="den-card"><div class="den-card-title">🎮 itch.io</div><div class="den-card-desc">All my games, most of them free.</div></a>
+    <a href="portfolio.html" class="den-card"><div class="den-card-title">🗂️ Portfolio</div><div class="den-card-desc">Every project, filterable.</div></a>
+    <a href="https://linktr.ee/3dgoblindev" target="_blank" class="den-card"><div class="den-card-title">🌐 All my links</div><div class="den-card-desc">Bluesky, Twitter, GitHub…</div></a>
+  </div>
+
+  <!-- ===== WEBRINGS & NEIGHBOURS ===== -->
+  <div class="section-label" id="webrings" style="margin-top:44px;">🕸️ Webrings &amp; Neighbours</div>
+  <p class="section-intro">Little rings of handmade websites. Hop to the next one and see where you end up.</p>
+  <div class="rings-widgets"><!--
+    WEBRINGS: cada ring es un <div class="ring-slot"> con su nombre (.ring-name) y su widget dentro de .ring-widget.
+    Para añadir uno nuevo, copia un bloque y pega el código del ring dentro de .ring-widget.
+    OJO: no pegues el <link rel="stylesheet" …> que traen algunos widgets si cambia estilos de toda la web
+    (alguno pone negros todos los enlaces visitados); sus estilos van en portfolio.css, limitados al widget.
+    Si cambias los rings aquí, cámbialos también en more.html (o al revés).
+  --><div class="ring-slot ring-devring">
+      <div class="ring-name">🎮 GameDev Webring</div>
+      <div class="ring-widget">
+        <!-- id=87 = mi posición en su lista: así funciona desde cualquier página (home y more) -->
+        <a href="https://www.rainbowcemetery.com/devring/prev.php?id=87"><img src="https://www.rainbowcemetery.com/devring/ringprev.png" alt="previous site"></a>&nbsp;<a href="https://www.rainbowcemetery.com/devring/list.php?id=87"><img src="https://www.rainbowcemetery.com/devring/88x31.png" width="88" height="31" alt="GameDev Webring"></a>&nbsp;<a href="https://www.rainbowcemetery.com/devring/next.php?id=87"><img src="https://www.rainbowcemetery.com/devring/ringnext.png" alt="next site"></a>
+      </div>
+    </div>
+    <div class="ring-slot ring-funtography">
+      <div class="ring-name">📷 Funtography</div>
+      <div class="ring-widget">
+        <!-- el código de Funtography solo trae el widget; sin las variables (lista de webs) da error -->
+        <div id="funtography">
+          <script src="https://it-art.neocities.org/funtography/onionring-variables.js"></script>
+          <script src="https://it-art.neocities.org/funtography/onionring-widget.js"></script>
+        </div>
+      </div>
+    </div>
+    <div class="ring-slot ring-transring">
+      <div class="ring-name">🏳️‍⚧️ Transing the Internet</div>
+      <div class="ring-widget">
+        <script src="https://transring.neocities.org/ring.js"></script>
+      </div>
+    </div>
+  </div>
+  <div class="rings-row">
+    <div class="ring-box">
+      <div class="ring-box-title">🔗 Link to me</div>
+      <p class="ring-box-text">Grab my button (classic 88×31) and stick it on your site. I'll happily add yours back.</p>
+      <div class="link-me">
+        <img src="Images/buttons/3dgoblindev-88x31@2x.png" width="176" height="62" alt="3DGoblinDev button: I make games" class="btn88-big">
+        <textarea id="linkme-code" readonly rows="3" aria-label="HTML code for my button"><a href="https://3dgoblindev.neocities.org/"><img src="https://3dgoblindev.neocities.org/Images/buttons/3dgoblindev-88x31.png" width="88" height="31" alt="3DGoblinDev"></a></textarea>
+        <button type="button" class="ring-copy" id="linkme-copy">Copy code</button>
+      </div>
+    </div>
+    <div class="ring-box">
+      <div class="ring-box-title">🐸 Neighbours</div>
+      <p class="ring-box-text">Sites I like. <a href="contact.html">Want to swap buttons?</a></p>
+      <div class="button-wall"><!--
+        BOTONES 88x31 DE OTRAS WEBS: uno por enlace, así:
+        <a href="https://su-web.neocities.org/" target="_blank" rel="noopener"><img src="https://su-web.neocities.org/su-boton.png" width="88" height="31" alt="Su web"></a>
+      --></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== SHARED FOOTER ===== -->
+<footer class="site-footer">
+  <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="contact.html">✉️ Contact</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="https://github.com/3dgoblindev" target="_blank">🐙 GitHub</a>
+    <a href="more.html">🧰 More</a>
+  </div>
+  <h2>🌼 Little puddle of gifs</h2>
+  <div class="gifs">
+    <img loading="lazy" src="https://media1.tenor.com/m/2G97yIs0TGMAAAAd/lin-manuel-miranda.gif" alt="Cool gif 1">
+    <img loading="lazy" src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydGFrZWN2bmhjbGVsdHp0d3UxM3VkMXI4ZXY4bTZmZnd4eHFjY2UxZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l1J9NSnTNbdyaOZag/source.gif" alt="Cool gif 2">
+    <img loading="lazy" src="https://eddyatoms.neocities.org/sadpep.gif" alt="Cool gif 3">
+    <img loading="lazy" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWs0dWVsYXZxOHAzcnpnaWZqOTV4Mmt6cGtvMnkyZ3BhMmw5YjU0byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L0f1Mj7SPaq9pO93By/giphy.gif" alt="Cool gif 3">
+  </div>
+</footer>
+
+<script>
+// ── Peek-carousel: Infinite loop with CSS transform ──────────────────
+  const PROJ_COUNT = 4;
+  let currentProj = 0;
+  let virtualIndex = 0; // Usamos un índice infinito para saber en qué dirección vamos
+
+  function updateTrack() {
+    const track = document.getElementById('proj-track');
+    if (!track) return;
+
+    const viewport = track.parentElement;
+    const vw = viewport.offsetWidth;
+    const cardW = track.children[0].offsetWidth;
+    const gap = 30; // IMPORTANTE: Debe coincidir con el gap de tu CSS
+
+    // Calcula el desplazamiento exacto para centrar el viewport
+    const offset = (vw - cardW) / 2;
+    const translateX = -(virtualIndex * (cardW + gap)) + offset;
+
+    track.style.transform = `translateX(${translateX}px)`;
+
+    // Bucle infinito: calculamos si alguna tarjeta debe moverse al lado contrario
+    const slides = document.querySelectorAll('.proj-slide');
+    slides.forEach((slide, i) => {
+      // k indica cuántas vueltas de distancia hay entre la tarjeta y la posición actual
+      let k = Math.round((virtualIndex - i) / PROJ_COUNT);
+      let shiftPx = k * PROJ_COUNT * (cardW + gap);
+      slide.style.setProperty('--shift', `${shiftPx}px`);
+    });
+  }
+
+  function updateState() {
+    document.getElementById('proj-' + currentProj).classList.remove('active');
+    document.getElementById('proj-dot-' + currentProj).classList.remove('active');
+
+    // Calculamos el proyecto real basado en el índice infinito
+    currentProj = ((virtualIndex % PROJ_COUNT) + PROJ_COUNT) % PROJ_COUNT;
+
+    document.getElementById('proj-' + currentProj).classList.add('active');
+    document.getElementById('proj-dot-' + currentProj).classList.add('active');
+    document.getElementById('proj-nav-label').textContent = (currentProj + 1) + ' / ' + PROJ_COUNT;
+
+    updateTrack();
+  }
+
+  function goToProj(idx) {
+    if (idx === currentProj) return;
+
+    // Calculamos el camino más corto para que no dé una vuelta completa en pantalla
+    let diff = idx - currentProj;
+    if (diff > PROJ_COUNT / 2) diff -= PROJ_COUNT;
+    if (diff < -PROJ_COUNT / 2) diff += PROJ_COUNT;
+
+    virtualIndex += diff;
+    updateState();
+  }
+
+  function projNav(dir) {
+    virtualIndex += dir;
+    updateState();
+  }
+// ── Inicialización inmediata ──
+  // No esperamos a que carguen los GIFs para calcular las posiciones
+  document.addEventListener('DOMContentLoaded', updateTrack);
+  window.addEventListener('resize', updateTrack);
+  window.addEventListener('load', updateTrack); // Doble check por si las imágenes cambian el tamaño al cargar
+
+  // Forzamos el cálculo inicial nada más leer el script
+  updateTrack();
+  // Un pequeño retraso de seguridad por si el CSS tarda unos milisegundos en aplicar el flexbox
+  setTimeout(updateTrack, 50);
+
+  // ── Per-project image/gif carousel ─────────────────────────────────────
+  function gifNav(id, dir) {
+    const zone = document.getElementById(id);
+    if (!zone) return;
+    const slides = zone.querySelectorAll('.proj-gif-slide');
+    if (slides.length < 2) return;
+    let cur = 0;
+    slides.forEach((s, i) => { if (s.classList.contains('active')) { cur = i; s.classList.remove('active'); } });
+    let next = (cur + dir + slides.length) % slides.length;
+    slides[next].classList.add('active');
+    const counter = document.getElementById(id + '-counter');
+    if (counter) counter.textContent = (next + 1) + ' / ' + slides.length;
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', function(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft')  projNav(-1);
+    if (e.key === 'ArrowRight') projNav(1);
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  const viewport = document.querySelector('.featured-carousel-viewport');
+  if (viewport) {
+    viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) projNav(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+</script>
+<script>
+  // Webrings: botón "Copy code" del bloque "Link to me"
+  (function () {
+    var b = document.getElementById('linkme-copy'), t = document.getElementById('linkme-code');
+    if (!b || !t) return;
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy code'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () { t.select(); });
+      else { t.select(); document.execCommand('copy'); done(); }
+    });
+    t.addEventListener('focus', function () { t.select(); });
+  })();
+</script>
+<script>
+  // Play my games shelf: arrow buttons scroll one "page" of covers
+  (function () {
+    var track = document.getElementById('shelf-track'); if (!track) return;
+    document.querySelectorAll('.shelf-btn').forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.8, behavior: 'smooth' }); });
+    });
+  })();
+</script>
+</body>
+</html>

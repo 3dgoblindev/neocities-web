@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Grimoire - 3DGoblinDev</title>
+  <meta name="description" content="The Grimoire: 3DGoblinDev's public game design notebook. Curated books, talks and videos on game design, narrative, art, code and releasing indie games.">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <style>
+    /* ===== GRIMOIRE PAGE EXTRAS ===== */
+
+    /* Hero intro box */
+    .grimoire-hero {
+      background-color: rgba(15, 25, 15, 0.92);
+      border: 2px dashed #4a7a4d;
+      border-radius: 10px;
+      padding: 30px 28px;
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .grimoire-hero { grid-template-columns: 1fr; }
+      .grimoire-cta-col { display: flex; flex-direction: row; gap: 10px; flex-wrap: wrap; }
+    }
+
+    .grimoire-hero-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .grimoire-hero h2 {
+      font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(80,200,90,0.4), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-bottom: 12px;
+    }
+
+    .grimoire-hero p {
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #ffffff;
+      line-height: 1.8;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-bottom: 8px;
+    }
+
+    .grimoire-hero p:last-child { margin-bottom: 0; }
+
+    .grimoire-hero a { color: #b3ffcc; border-bottom: 1px dashed #4a7a4d; }
+
+    .grimoire-cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .grimoire-cta-col .card-link {
+      white-space: nowrap;
+    }
+
+    /* Stats under hero */
+    .grimoire-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .g-stat {
+      background-color: rgba(15, 25, 15, 0.85);
+      border: 1px solid #3e5e41;
+      border-radius: 8px;
+      padding: 12px 18px;
+      text-align: center;
+      flex: 1;
+      min-width: 80px;
+    }
+
+    .g-stat-num {
+      display: block;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 0 8px #3e9e4a, -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .g-stat-lbl {
+      font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* Category cards grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .category-card {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .category-card:hover {
+      border-color: #7bbf7a;
+      box-shadow: 0 0 16px rgba(80,180,90,0.15);
+      padding: 0;
+      background-color: rgba(20, 35, 20, 0.95);
+    }
+
+    .category-card-head {
+      padding: 20px 20px 14px;
+      border-bottom: 1px dashed #2e4e30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .category-name {
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 8px rgba(123,191,122,0.3), -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .category-card-body {
+      padding: 14px 20px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .category-desc {
+      font-size: clamp(0.82rem, 2.2vw, 0.88rem);
+      color: #ffffff;
+      line-height: 1.75;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      flex: 1;
+    }
+
+    .category-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .category-tag {
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(25,50,27,0.8);
+      border: 1px solid #3a6a3d;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .category-cta {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 1px;
+      margin-top: 8px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* Full DB card — the big CTA */
+    .fulldb-card {
+      background: linear-gradient(135deg, rgba(20,50,22,0.85), rgba(15,35,18,0.95));
+      border: 2px solid #4a9a4d;
+      border-radius: 10px;
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .fulldb-card:hover {
+      border-color: #7bbf7a;
+      box-shadow: 0 0 22px rgba(80,180,90,0.2);
+      padding: 28px 28px;
+      background: linear-gradient(135deg, rgba(25,60,27,0.9), rgba(18,42,20,0.98));
+    }
+
+    .fulldb-icon {
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .fulldb-text { flex: 1; }
+
+    .fulldb-title {
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(80,200,90,0.4), -1px -1px 0 #000, 1px -1px 0 #000;
+      margin-bottom: 8px;
+    }
+
+    .fulldb-desc {
+      font-size: clamp(0.85rem, 2.5vw, 0.92rem);
+      color: #ffffff;
+      line-height: 1.75;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin-bottom: 0;
+    }
+
+    .fulldb-arrow {
+      font-size: 1.6rem;
+      color: #b3ffcc;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 500px) {
+      .fulldb-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .fulldb-arrow { display: none; }
+      .category-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Disclaimer / construction notice */
+    .grimoire-notice {
+      background-color: rgba(70, 65, 15, 0.4);
+      border: 1px dashed #7a7020;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #ffffff;
+      line-height: 1.7;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      margin-bottom: 28px;
+    }
+
+    .grimoire-notice strong { color: #d4c840; }
+
+    /* Contribute box */
+    .contribute-box {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contribute-text { flex: 1; min-width: 200px; }
+
+    .contribute-title {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    .contribute-desc {
+      font-size: 0.82rem;
+      color: #ffffff;
+      line-height: 1.7;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+      .talks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .talk-item {
+    background-color: rgba(15, 25, 15, 0.90);
+    border: 1px solid #3a5a3d;
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+  .talk-title {
+    font-size: clamp(0.86rem, 2.3vw, 0.94rem);
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+  }
+  .talk-venue {
+    font-size: clamp(0.78rem, 2vw, 0.84rem);
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    flex: 1;
+    min-width: 120px;
+  }
+  .talk-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .talk-links a {
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #b3ffcc;
+    border-bottom: 1px dashed #4a7a4d;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .talk-links a:hover { color: #ffffff; border-color: #7bbf7a; }
+  </style>
+</head>
+<body>
+
+<!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+    <a href="contact.html">✉️ Contact</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="page">
+
+  <div class="page-title">
+    <h1>📖 The Grimoire</h1>
+    <p>A spellbook of gamedev wisdom — curated over some years</p>
+  </div>
+
+  <!-- HERO INTRO -->
+  <div class="grimoire-hero">
+    <div>
+      <div class="grimoire-hero-icon">📖✨</div>
+      <h2>The Grimoire</h2>
+      <p>
+        This is my personal knowledge base. Everything I've used to learn game design, narrative, programming, art, audio, and the business of making games. Built over dome years of reading, watching talks, surviving jams, and shipping projects.
+      </p>
+      <p>
+        Some resources are annotated. Some are just links. Some sections are in Spanish. It's a living document and it's <strong>always under construction.</strong>
+      </p>
+    </div>
+    <div class="grimoire-cta-col">
+      <a href="library/" class="card-link">🔎 Search the Grimoire</a>
+      <a href="https://goblinhimbo.notion.site/The-Gamedev-Grimoire-631dc948811748ab8c67a00cde231766" target="_blank" class="card-link">📖 Open it in Notion ↗</a>
+      <a href="mailto:3dgoblindev@gmail.com" class="card-link">📬 Suggest a resource</a>
+    </div>
+  </div>
+
+
+  <!-- NOTICE -->
+  <div class="grimoire-notice">
+    <strong>🚧 Heads up:</strong> The Grimoire lives on Notion and is always being updated. Some sections may be incomplete, some notes are in Spanish, and the structure occasionally makes sense only to me. Welcome anyway.
+  </div>
+
+  <!-- FULL DB BIG LINK -->
+  <div class="section-label">📚 The full database</div>
+
+  <a href="library/" class="fulldb-card">
+    <div class="fulldb-icon">🗃️</div>
+    <div class="fulldb-text">
+      <div class="fulldb-title">Full Resource Database: Books, Talks, Videos, Webs</div>
+      <div class="fulldb-desc">The complete library: every resource I've ever found useful, tagged and (sometimes) annotated. This is the main artifact. Everything else on this page is just a preview of what's inside.</div>
+    </div>
+    <div class="fulldb-arrow">→</div>
+  </a>
+
+  <!-- CATEGORY CARDS -->
+  <div class="section-label" style="margin-top: 36px;">🗺️ What's inside</div>
+
+  <div class="category-grid">
+
+    <a href="library/#topic=Game%20Design" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">🎮</div>
+        <div class="category-name">Game Design</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">The core of it all. Systems design, mechanics, level design, balancing, rapid prototyping, plus a curated "cool stuff" section for things that don't fit neat categories.</div>
+        <div class="category-tags">
+          <span class="category-tag">Systems Design</span>
+          <span class="category-tag">Mechanics</span>
+          <span class="category-tag">Level Design</span>
+          <span class="category-tag">Balancing</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+    <a href="library/#topic=Narrative" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">📖</div>
+        <div class="category-name">Narrative</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">Narrative design, storytelling in games, writing systems. Talks, books and essays on how to make games tell stories that actually land.</div>
+        <div class="category-tags">
+          <span class="category-tag">Narrative Design</span>
+          <span class="category-tag">Writing</span>
+          <span class="category-tag">Worldbuilding</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+    <a href="library/#topic=2D%20Art%7C3D%20Art%7CTech%20Art%7CAnimation%7CTexturing" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">🎨</div>
+        <div class="category-name">Art</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">2D, 3D and animation. Mostly for generalists who need to make things look and sound decent without being a full-time artist.</div>
+        <div class="category-tags">
+          <span class="category-tag">2D Art</span>
+          <span class="category-tag">3D Art</span>
+          <span class="category-tag">Tech art</span>
+          <span class="category-tag">Animation</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+    <a href="library/#topic=Code%7CC%2B%2B%7CProcedural%20Generation%7CDebuging" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">💻</div>
+        <div class="category-name">Code & Engines</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">Engine-specific tutorials, architecture patterns, and programming resources. Covers Godot, Unity, Unreal, and general gameplay programming concepts.</div>
+        <div class="category-tags">
+          <span class="category-tag">Godot</span>
+          <span class="category-tag">Unity</span>
+          <span class="category-tag">Unreal Engine</span>
+          <span class="category-tag">Architecture</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+    <a href="https://goblinhimbo.notion.site/Toca-vender-venderse-23b6e5d34aeb43ccbd599c682b6be99d?source=copy_link" target="_blank" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">🏪</div>
+        <div class="category-name">Business & Releasing</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">The unglamorous but necessary stuff: stores, legal, marketing, funding, grants, and how to actually get your game in front of people. Mostly for indie devs in Spain/EU.</div>
+        <div class="category-tags">
+          <span class="category-tag">Marketing</span>
+          <span class="category-tag">Steam</span>
+          <span class="category-tag">Grants & Jams</span>
+          <span class="category-tag">Legal</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+    <a href="https://goblinhimbo.notion.site/Cositas-que-he-hecho-1213deba953b8077a893dfe1dad953be?source=copy_link" target="_blank" class="category-card">
+      <div class="category-card-head">
+        <div class="category-icon">🤠</div>
+        <div class="category-name">Things I've made</div>
+      </div>
+      <div class="category-card-body">
+        <div class="category-desc">Links to the presentations for the talks I've had the pleasure to give.</div>
+        <div class="category-tags">
+          <span class="category-tag">Game Design</span>
+          <span class="category-tag">Puzzle Design</span>
+          <span class="category-tag">Postmortems</span>
+        </div>
+        <div class="category-cta">Browse this section →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- CONTRIBUTE -->
+  <div class="contribute-box">
+    <div class="contribute-text">
+      <div class="contribute-title">📬 Know something good?</div>
+      <div class="contribute-desc">If you have a resource you think belongs in the Grimoire — a talk, a book, a blog, a tool — send it my way. The whole point of this thing is that it keeps growing.</div>
+    </div>
+    <a href="mailto:3dgoblindev@gmail.com" class="card-link">Send a resource</a>
+  </div>
+  
+  
+<div class="section-label" id="talks" style="margin-top: 36px;">🗣️ Talks & Workshops</div>
+<div class="talks-list">
+ 
+  <div class="talk-item">
+    <span class="talk-title">Consejitos para hacer tu primer juego</span>
+    <span class="talk-venue">Gamedev ETSIIT UGR</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1mQElH3dHS3kS-UxwmjnQVslGpj5DdxrCXOvjaIUN41U/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Hacer jueguitos. La ruta autodidacta</span>
+    <span class="talk-venue">Imaginamálaga</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1P6PiRUivYwSP9kBmliSiHQXzezrHvmMGWkyo1ILkxiE/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Hacer jueguitos. La ruta autodidacta</span>
+    <span class="talk-venue">Charla en un colegio (5º–6º)</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1Rox3M2MbzfR_tmMnRnTUvNwHWgoC2zDNGaD8PJHVuho/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Mycelium Heaven: ¿Cómo y por qué?</span>
+    <span class="talk-venue">Newgaming Córdoba 2024</span>
+    <span class="talk-links">
+      <a href="https://docs.google.com/presentation/d/1IEdei1XaRAvwAhrkPHAsn3E_me8k40W9rL34Efi-wPE/edit?usp=sharing" target="_blank">Slides ↗</a>
+      <a href="https://www.youtube.com/watch?v=bnpDVBx1u4Q" target="_blank">Video ↗</a>
+    </span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Mycelium Heaven: un storytime y algo de diseño de puzzles</span>
+    <span class="talk-venue">Granada Interactiva</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1FHOS-rdwo2Ivvp3k8jJegb3gyEuTej3Hbn5nBHbiGrQ/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">De Jam a Consolas</span>
+    <span class="talk-venue">Cámara de Comercio</span>
+    <span class="talk-links"><a href="https://www.canva.com/design/DAGkim2eUZE/BHr3UTd-tImD6W7Jz4l3Ug/edit?utm_content=DAGkim2eUZE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Diseño de puzzles: del garabato al ¡Ajá!</span>
+    <span class="talk-venue">Bengala!</span>
+    <span class="talk-links">
+      <a href="https://docs.google.com/presentation/d/1jAUtivgUnyNiUBA8ss3GX4CqxG1weqe_USmwZuNXGys/edit?usp=sharing" target="_blank">Slides ↗</a>
+      <a href="https://www.youtube.com/watch?v=VjCuXUgtP4Q" target="_blank">Video ↗</a>
+    </span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Creación de videos asistido por IA</span>
+    <span class="talk-venue">Congreso de IA Granada</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1zffLqs5ObBXH2pCW6fxoB6tJmiShhCfp/edit?usp=sharing&ouid=114728501205554487494&rtpof=true&sd=true" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Diseño de puzzles: del garabato al ¡Ajá!</span>
+    <span class="talk-venue">Newgaming, nov 2025</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1jAUtivgUnyNiUBA8ss3GX4CqxG1weqe_USmwZuNXGys/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Mi TFG</span>
+    <span class="talk-venue">2026</span>
+    <span class="talk-links"><a href="https://3dgoblindev.itch.io/el-tfg" target="_blank">itch.io ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Hacer Jueguitos Breves</span>
+    <span class="talk-venue">Gamedev ETSIIT UGR, 27 mayo 2026</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1TKgpyEc3Xy-NQ62qNsVJFrlr-6gFBLlV8jUD0IacsmI/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+  <div class="talk-item">
+    <span class="talk-title">Hacer Jueguitos Breves</span>
+    <span class="talk-venue">Jaén Jam, 23 julio 2026</span>
+    <span class="talk-links"><a href="https://docs.google.com/presentation/d/1TKgpyEc3Xy-NQ62qNsVJFrlr-6gFBLlV8jUD0IacsmI/edit?usp=sharing" target="_blank">Slides ↗</a></span>
+  </div>
+ 
+</div>
+
+</main>
+
+<!-- ===== SHARED FOOTER ===== -->
+<footer class="site-footer">
+  <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="contact.html">✉️ Contact</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="https://github.com/3dgoblindev" target="_blank">🐙 GitHub</a>
+    <a href="more.html">🧰 More</a>
+  </div>
+  <h2>🌼 Little puddle of gifs</h2>
+  <div class="gifs">
+    <img loading="lazy" src="https://media1.tenor.com/m/2G97yIs0TGMAAAAd/lin-manuel-miranda.gif" alt="Cool gif 1">
+    <img loading="lazy" src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydGFrZWN2bmhjbGVsdHp0d3UxM3VkMXI4ZXY4bTZmZnd4eHFjY2UxZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l1J9NSnTNbdyaOZag/source.gif" alt="Cool gif 2">
+    <img loading="lazy" src="https://eddyatoms.neocities.org/sadpep.gif" alt="Cool gif 3">
+    <img loading="lazy" src ="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWs0dWVsYXZxOHAzcnpnaWZqOTV4Mmt6cGtvMnkyZ3BhMmw5YjU0byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L0f1Mj7SPaq9pO93By/giphy.gif" alt="Cool gif 3">
+  </div>
+</footer>
+
+</body>
+</html>

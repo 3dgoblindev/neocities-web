@@ -1,0 +1,31 @@
+T-T-Texts texture pool
+======================
+
+These old-web backgrounds come from the Background Archive of hekate2's website-tools:
+  https://hekate2.github.io/website-tools/archive/backgrounds.html
+  https://hekate2.github.io/website-tools/index.html
+
+That archive preserves the classic web 1.0 backgrounds of grsites.com after it shut down in 2021.
+Folders = the archive's categories, file names as in the archive. Thank you, hekate2!
+
+red          Red                        208 files
+orange       Orange                     137 files
+yellow       Yellow                     78 files
+green        Green                      187 files
+blue         Blue                       542 files
+purple       Purple                     202 files
+beige        Beige & brown              426 files
+pink         Pink                       155 files
+multicolor   Multicolour                276 files
+stone        Stone & rock               545 files
+pplnat       People, animals & nature   596 files
+misc         Misc                       370 files
+metal        Metal                      67 files
+papercloth   Paper & cloth              143 files
+skyandstars  Sky & stars                228 files
+wood         Wood                       146 files
+food         Food                       55 files
+seasonal     Seasonal                   68 files
+musicwrite   Music & writing            96 files
+
+total: 4525 files

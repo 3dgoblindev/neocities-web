@@ -1,0 +1,159 @@
+/* =====================================================================
+   WIN98 :: theme for T-T-Texts (wordart/)
+   teal desktop · grey bevelled windows · navy title bars · a taskbar
+   (same class names as crypt.css / y2k.css, so the tool markup is shared)
+   ===================================================================== */
+:root {
+  --face: #c0c0c0; --hi: #ffffff; --lt: #dfdfdf; --sh: #808080; --dk: #0a0a0a;
+  --desk: #008080; --navy: #000080; --sel: #000080;
+  --ui: Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+  --raised: inset -1px -1px var(--dk), inset 1px 1px var(--hi), inset -2px -2px var(--sh), inset 2px 2px var(--lt);
+  --sunken: inset -1px -1px var(--hi), inset 1px 1px var(--sh), inset -2px -2px var(--lt), inset 2px 2px var(--dk);
+  --pressed: inset 1px 1px var(--dk), inset -1px -1px var(--hi), inset 2px 2px var(--sh), inset -2px -2px var(--lt);
+  --titlebar: linear-gradient(90deg, #000080, #1084d0);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: flex; flex-direction: column; min-height: 100vh; padding: 10px 10px 40px; color: #000;
+  font: 13px/1.3 var(--ui);
+  background: var(--desk) repeating-conic-gradient(rgba(0, 0, 0, .06) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+}
+::selection { background: var(--sel); color: #fff; }
+a { color: #0000ee; }
+
+/* ---------------------------------------------------------- the window (header = title bar + menu bar + banner) */
+.tool-head { position: relative; background: var(--face); box-shadow: var(--raised); padding: 3px 3px 0; }
+.win-title { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 3px 0 5px; background: var(--titlebar); color: #fff; font-weight: bold; letter-spacing: .3px; user-select: none; }
+.win-title .ico { width: 16px; height: 16px; display: grid; place-items: center; font: italic 900 13px/1 Georgia, serif; color: #000080; background: linear-gradient(#fff36b, #ff9d00); border: 1px solid #000; }
+.win-title .ttl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-btns { display: flex; gap: 2px; }
+.win-btns i { width: 16px; height: 14px; display: grid; place-items: center; background: var(--face); box-shadow: var(--raised); color: #000; font: bold 10px/1 var(--ui); font-style: normal; }
+.win-btns i:last-child { margin-left: 2px; }
+.tool-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; padding: 2px 2px 3px; border-bottom: 1px solid var(--sh); box-shadow: 0 1px 0 var(--hi); }
+.tool-nav a { color: #000; text-decoration: none; padding: 2px 8px; }
+.tool-nav a:hover { background: var(--sel); color: #fff; }
+.tool-nav a.here { box-shadow: var(--pressed); font-weight: bold; }
+.tool-back { color: #000; text-decoration: none; padding: 2px 8px; font-weight: bold; margin-right: 6px; }
+.tool-back::before { content: '\2190  '; }
+.tool-back:hover { background: var(--sel); color: #fff; }
+.tool-head .inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 8px 12px 10px; }
+.tool-title { margin: 0; line-height: 0; }
+.tool-title canvas { display: block; height: 96px; width: auto; max-width: 100%; cursor: pointer; }
+.tool-title .txt { font: italic 900 46px/1.1 'Arial Black', Impact, sans-serif; color: #000080; }
+.tool-sub { flex: 1; min-width: 220px; font-size: 12px; color: #222; }
+.tool-sub b { font-weight: bold; color: #000080; }
+
+/* ---------------------------------------------------------- layout */
+.tool-app { flex: 1; display: flex; min-height: 0; background: var(--face); box-shadow: var(--raised); padding: 4px 4px 4px; gap: 4px; }
+.tool-panel { width: 384px; min-width: 384px; overflow-y: auto; overflow-x: hidden; padding: 6px 8px 20px; max-height: calc(100vh - 230px); scrollbar-color: var(--sh) var(--lt); }
+.tool-view { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+fieldset.sect { position: relative; min-width: 0; margin: 4px 0 12px; padding: 6px 9px 9px; border: 1px solid var(--sh); box-shadow: 1px 1px 0 var(--hi), inset 1px 1px 0 var(--hi); }
+fieldset.sect > legend { padding: 0 4px; cursor: pointer; user-select: none; font-weight: bold; }
+fieldset.sect > legend .n { color: #000080; margin-right: 5px; }
+fieldset.sect > legend::after { content: ' \25BE'; font-size: 10px; color: #444; }
+fieldset.sect.closed > legend::after { content: ' \25B8'; }
+fieldset.sect.closed > :not(legend) { display: none; }
+
+.f { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.f > .k { width: 104px; flex: none; color: #000; }
+.hint { color: #444; font-size: 11.5px; line-height: 1.25; margin: 3px 0 6px; }
+.hint b { font-weight: bold; color: #000; }
+.row { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
+
+/* ---------------------------------------------------------- inputs */
+input, select, textarea, button { font: inherit; color: #000; }
+input[type=text], input[type=number], select, textarea {
+  background: #fff; border: none; border-radius: 0; padding: 3px 4px; outline: none; min-width: 0; box-shadow: var(--sunken);
+}
+input[type=text], select { flex: 1; }
+.f > select { width: 0; }
+select { padding: 2px 2px; height: 22px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+input.num { width: 60px; flex: none; text-align: right; -moz-appearance: textfield; height: 21px; }
+input.num::-webkit-inner-spin-button, input.num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+textarea { width: 100%; resize: vertical; font-size: 15px; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 22px; background: transparent; cursor: pointer; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #fff; box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi), inset 2px 2px var(--dk); }
+input[type=range]::-moz-range-track { height: 4px; background: #fff; box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi), inset 2px 2px var(--dk); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 21px; margin-top: -9px; border: none; border-radius: 0; background: var(--face); box-shadow: var(--raised); }
+input[type=range]::-moz-range-thumb { width: 11px; height: 21px; border: none; border-radius: 0; background: var(--face); box-shadow: var(--raised); }
+
+input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; margin: 0; background: #fff; box-shadow: var(--sunken); cursor: pointer; flex: none; position: relative; }
+input[type=checkbox]:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 3px; height: 7px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+
+input[type=color] { -webkit-appearance: none; appearance: none; width: 34px; height: 22px; padding: 3px; border: none; background: var(--face); box-shadow: var(--raised); cursor: pointer; flex: none; }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: 1px solid #000; }
+input[type=color]::-moz-color-swatch { border: 1px solid #000; }
+
+input[type=file] { font-size: 12px; max-width: 100%; }
+button, input[type=file]::file-selector-button {
+  background: var(--face); border: none; border-radius: 0; box-shadow: var(--raised);
+  padding: 4px 12px; min-height: 23px; cursor: pointer; margin: 1px;
+}
+input[type=file]::file-selector-button { margin-right: 8px; }
+button:active, input[type=file]::file-selector-button:active { box-shadow: var(--pressed); padding: 5px 11px 3px 13px; }
+button:disabled { color: var(--sh); text-shadow: 1px 1px 0 var(--hi); cursor: default; }
+button.on { box-shadow: var(--pressed); background: repeating-conic-gradient(#c0c0c0 0 25%, #e8e8e8 0 50%) 0 0 / 2px 2px; }
+
+/* ---------------------------------------------------------- toolbar + stage */
+.tool-toolbar { display: flex; gap: 4px 12px; align-items: center; padding: 3px 4px 5px; flex-wrap: wrap; border-bottom: 1px solid var(--sh); box-shadow: 0 1px 0 var(--hi); margin-bottom: 4px; }
+.tool-toolbar label { display: flex; align-items: center; gap: 5px; }
+.tool-stage {
+  flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 22px; min-height: 300px;
+  background: var(--sh); box-shadow: var(--sunken);
+}
+.tool-stage canvas {
+  display: block; margin: auto; outline: 1px solid #000;
+  background: repeating-conic-gradient(#ffffff 0 25%, #d8d8d8 0 50%) 0 0 / 16px 16px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .45);
+}
+.tool-stage.fit canvas { max-width: 100%; max-height: calc(100vh - 290px); }
+.tool-status { display: flex; gap: 3px; margin-top: 4px; font-size: 12px; white-space: nowrap; }
+.tool-status > span { padding: 2px 6px; box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi); overflow: hidden; text-overflow: ellipsis; }
+.tool-status .msg { flex: 1; }
+.tool-status.err .msg { color: #c00000; font-weight: bold; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.readme { font-size: 12px; line-height: 1.4; margin: 4px 0; }
+.readme b { font-weight: bold; }
+
+#drop {
+  position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; pointer-events: none;
+  background: rgba(0, 128, 128, .85); font: italic 900 46px 'Arial Black', Impact, sans-serif; color: #fff36b;
+  text-shadow: 3px 3px 0 #000080, 6px 6px 0 #000;
+}
+
+/* ---------------------------------------------------------- taskbar */
+.taskbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 30px; display: flex; align-items: center; gap: 4px; padding: 2px 3px; background: var(--face); box-shadow: inset 0 1px var(--lt), inset 0 2px var(--hi); }
+.taskbar .start { font-weight: bold; display: flex; align-items: center; gap: 4px; padding: 2px 8px; height: 24px; }
+.taskbar .start i { width: 16px; height: 14px; display: inline-block; background: conic-gradient(#ff3b1f 0 25%, #32c832 0 50%, #ffcc00 0 75%, #1f6bff 0); transform: skewY(-8deg); font-style: normal; }
+.taskbar .task { height: 24px; min-width: 150px; text-align: left; box-shadow: var(--pressed); font-weight: bold; background: repeating-conic-gradient(#c0c0c0 0 25%, #e8e8e8 0 50%) 0 0 / 2px 2px; }
+.taskbar .tray { margin-left: auto; padding: 3px 10px; box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi); font-size: 12px; }
+.start-menu { position: fixed; left: 3px; bottom: 30px; z-index: 41; display: none; background: var(--face); box-shadow: var(--raised); padding: 3px 3px 3px 28px; min-width: 200px; }
+.start-menu.open { display: block; }
+.start-menu::before { content: 'T-T-Texts'; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 22px; background: linear-gradient(#1084d0, #000080); color: #c0c0c0; font: bold 14px var(--ui); writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 0; }
+.start-menu a { display: block; padding: 5px 14px 5px 8px; color: #000; text-decoration: none; }
+.start-menu a:hover { background: var(--sel); color: #fff; }
+.start-menu hr { border: none; border-top: 1px solid var(--sh); border-bottom: 1px solid var(--hi); margin: 3px 0; }
+
+@media (max-width: 880px) {
+  body { padding: 4px 4px 40px; }
+  .tool-app { flex-direction: column; flex: none; }
+  .tool-panel { width: auto; min-width: 0; max-height: none; overflow: visible; }
+  .tool-stage.fit canvas { max-height: 70vh; }
+  .tool-title canvas { height: 64px; }
+}
+
+/* ---------------------------------------------------------- animate (animate.js) */
+.anim-track { padding: 3px 6px; margin: 6px 0; box-shadow: inset 1px 1px var(--sh), inset -1px -1px var(--hi); }
+.anim-track .f { margin: 3px 0; }
+.anim-track button { margin: 0; padding: 1px 7px; min-height: 20px; }
+.anim-ends .num { width: 54px; }
+.anim-arrow { padding: 0 2px; }
+.anim-prog { height: 14px; background: #fff; box-shadow: var(--sunken); margin: 8px 2px 4px; padding: 2px; overflow: hidden; }
+.anim-prog > div { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--navy) 0 8px, transparent 8px 10px); }

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Gamedev Grimoire · Library</title>
+  <meta name="description" content="Search the Gamedev Grimoire: hundreds of game design books, talks, videos and tools gathered by 3DGoblinDev.">
+  <link rel="icon" type="image/png" href="../Images/3DGoblinDev_logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="library.css?v=12">
+</head>
+<body>
+  <div class="layout">
+
+    <nav class="sitebar" aria-label="3DGoblinDev">
+      <a href="../index.html" class="back-home">« back to 3DGoblinDev</a>
+      <span class="sitelinks">
+        <a href="../index.html">Home</a> ·
+        <a href="../portfolio.html">Portfolio</a> ·
+        <a href="../about.html">About</a> ·
+        <b>Grimoire</b> ·
+        <a href="../grimoire.html#talks">Talks</a> ·
+        <a href="https://3dgoblindev.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+        <a href="../more.html">More</a> ·
+        <a href="../contact.html">Contact</a>
+      </span>
+    </nav>
+
+    <header class="masthead">
+      <h1 class="sign"><span class="sword">⚔</span> The Gamedev Grimoire <span class="sword">⚔</span></h1>
+      <div class="subtitle">~ <span id="total-count">many</span> scrolls of eternal wisdom, gathered by a goblin ~</div>
+    </header>
+
+    <section class="intro">
+      <h3 class="intro-title">What's this about?</h3>
+      <div class="intro-cols">
+        <p class="intro-main">This is my personal <b>knowledge base</b>: everything I've used to learn game design, narrative, programming, art, audio and the business of making games. Books, talks, videos, articles and tools, gathered over years of reading, surviving jams and shipping projects.</p>
+        <details class="aside" id="howto">
+          <summary>how this works</summary>
+          Search it, browse the shelves, or draw a random scroll; click any title to unroll it. The little notes like <i>“the goblin has read this”</i> are about <i>my</i> progress; mark your own with ☆ and ✓ (they stay in your browser). Some notes are in Spanish, and it's <b>always under construction</b>.
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Izquierda: estantes ===== -->
+    <aside class="side left">
+      <div class="box desk-box">
+        <h3 class="box-title">Goblin's Desk</h3>
+        <ul id="shelf-by" class="shelf"></ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Shelves</h3>
+        <ul id="shelf-topics" class="shelf"></ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Kinds</h3>
+        <ul id="shelf-types" class="shelf"></ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Flavour</h3>
+        <ul id="shelf-register" class="shelf"></ul>
+      </div>
+    </aside>
+
+    <!-- ===== Centro: buscador y resultados ===== -->
+    <main class="desk">
+      <form id="seek" class="seek" role="search" autocomplete="off">
+        <input id="q" type="search" placeholder="Seek a scroll… (title, topic, engine)" aria-label="Search the grimoire">
+        <button type="submit" class="seal">Seek</button>
+      </form>
+      <div class="mobile-tools">
+        <select id="m-topic" aria-label="Shelf"></select>
+        <select id="m-type" aria-label="Kind"></select>
+        <select id="m-register" aria-label="Flavour"></select>
+        <select id="m-by" aria-label="The goblin's own"></select>
+        <button id="m-random" class="seal" type="button">✦ random</button>
+      </div>
+      <div class="filters">
+        <span id="active-filters"></span>
+        <label class="sort">order:
+          <select id="sort">
+            <option value="az">A → Z</option>
+            <option value="new">newest first</option>
+            <option value="goblin">the goblin's reads first</option>
+            <option value="notes">the goblin's notes first</option>
+          </select>
+        </label>
+      </div>
+      <div id="status" class="status">Unrolling the scrolls…</div>
+      <div id="drawn" class="drawn" hidden></div>
+      <section id="spotlight" class="spotlight" hidden></section>
+      <ol id="results" class="results"></ol>
+      <button id="more" class="more link" hidden>unroll more scrolls…</button>
+    </main>
+
+    <!-- ===== Derecha: azar, picks, tu estante ===== -->
+    <aside class="side right">
+      <div class="box">
+        <h3 class="box-title">Draw a Scroll</h3>
+        <label class="mini-label">from the shelf
+          <select id="draw-topic"><option value="">any topic</option></select>
+        </label>
+        <label class="mini-label">of the kind
+          <select id="draw-type"><option value="">anything</option></select>
+        </label>
+        <button id="draw" class="seal wide">✦ Draw ✦</button>
+      </div>
+      <div class="box">
+        <h3 class="box-title" id="picks-title">Goblin's Picks</h3>
+        <ul id="picks" class="picks"></ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Your Shelf</h3>
+        <div id="mine" class="mine"></div>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Freshly Added</h3>
+        <ul id="fresh" class="picks"></ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Suggest a Scroll</h3>
+        <p class="small-text">Know a talk, book, blog or tool that belongs here? Send it my way, the whole point is that it keeps growing.</p>
+        <p class="center"><a href="mailto:3dgoblindev@gmail.com?subject=Grimoire%20suggestion">✉ send a resource</a></p>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Elsewhere</h3>
+        <ul class="opts">
+          <li><a href="../grimoire.html#talks">my talks &amp; workshops</a></li>
+          <li><a href="https://goblinhimbo.notion.site/The-Gamedev-Grimoire-631dc948811748ab8c67a00cde231766" target="_blank" rel="noopener">the Grimoire in Notion ↗</a></li>
+          <li><a href="../more.html">tools &amp; toys</a></li>
+          <li><a id="home-link" href="../index.html">back to 3DGoblinDev</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div id="reader" class="reader" hidden>
+    <div class="reader-backdrop"></div>
+    <article class="unrolled" role="dialog" aria-modal="true" aria-label="Scroll">
+      <div class="rod top"></div>
+      <div class="sheet" id="reader-sheet">
+        <button class="reader-close" id="reader-close" title="Roll it back up (Esc)">✕</button>
+        <div id="reader-body"></div>
+      </div>
+      <div class="dither d1" aria-hidden="true"></div><div class="dither d2" aria-hidden="true"></div><div class="dither d3" aria-hidden="true"></div>
+      <div class="rod bottom"></div>
+    </article>
+  </div>
+
+  <script src="config.js?v=12"></script>
+  <script src="library.js?v=12"></script>
+</body>
+</html>

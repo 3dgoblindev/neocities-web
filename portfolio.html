@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3DGoblinDev - Portfolio</title>
+  <meta name="description" content="Portfolio of Arturo Cáceres (3DGoblinDev): 50 projects including Mycelium Heaven, Ludus Fatidicus, Masc, Mask &amp; Masked, jam games, print &amp; play and zines.">
+  <meta property="og:title" content="3DGoblinDev · Portfolio">
+  <meta property="og:description" content="Videogames, board games, print &amp; play and zines by Arturo Cáceres (3DGoblinDev).">
+  <meta property="og:image" content="https://3dgoblindev.neocities.org/Images/portfolio/masc_mask_masked_th.gif">
+  <link rel="icon" type="image/png" href="Images/3DGoblinDev_logo.png">
+  <link href="portfolio.css" rel="stylesheet" type="text/css">
+  <style>
+    /* ===== ABOUT / MINI CV ===== */
+    .about-section {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 24px;
+      margin-bottom: 44px;
+      align-items: start;
+    }
+    @media (max-width: 700px) {
+      .about-section { grid-template-columns: 1fr; }
+    }
+    .about-bio {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 22px 26px;
+    }
+    .about-bio p {
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      color: #ffffff;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .about-bio p:last-of-type { margin-bottom: 0; }
+    .about-skills {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #3a5a3d;
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .skill-row { display: flex; flex-direction: column; gap: 5px; }
+    .skill-row-label {
+      font-size: clamp(0.72rem, 2vw, 0.8rem);
+      font-weight: bold;
+      color: #b3ffcc;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-pill {
+      font-size: clamp(0.7rem, 2vw, 0.78rem);
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.7px;
+      background: rgba(30,55,32,0.8);
+      border: 1px solid #4a7a4d;
+      color: #ffffff;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+    .cv-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #2e4e30;
+    }
+    .cv-btn {
+      font-size: clamp(0.78rem, 2vw, 0.85rem);
+      font-weight: bold;
+      color: #ffffff;
+      background-color: rgba(37, 58, 39, 0.8);
+      border: 1px solid #3a6a3d;
+      border-radius: 4px;
+      padding: 8px 14px;
+      letter-spacing: 1px;
+      transition: all 0.15s;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+    }
+    .cv-btn:hover {
+      background-color: #325d34;
+      border-color: #7bbf7a;
+      box-shadow: 0 0 6px rgba(80,180,90,0.5);
+      color: #b3ffcc;
+      padding: 8px 14px;
+    }
+    .cv-btn.secondary {
+      background-color: rgba(25, 40, 60, 0.8);
+      border-color: #3a6a8a;
+    }
+    .cv-btn.secondary:hover { background-color: rgba(30,60,90,0.9); border-color: #7aafd0; }
+
+    /* ===== AWARDS ===== */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .award-card {
+      background-color: rgba(15, 25, 15, 0.90);
+      border: 1px solid #5a8a3d;
+      border-radius: 8px;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .award-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #4a9a4d, #b3ffcc, #4a9a4d);
+      opacity: 0.6;
+    }
+    .award-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+    .award-title {
+      font-size: clamp(0.85rem, 2.5vw, 0.92rem);
+      font-weight: bold; color: #b3ffcc;
+      letter-spacing: 1px; margin-bottom: 4px;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+    .award-game {
+      font-size: clamp(0.78rem, 2vw, 0.85rem);
+      color: #ffffff; font-style: italic;
+      margin-bottom: 5px; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+    .award-desc {
+      font-size: clamp(0.75rem, 2vw, 0.82rem);
+      color: rgba(255,255,255,0.85);
+      line-height: 1.55; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* ===== ENGINE BADGE ===== */
+    .b-engine { background: rgba(55,30,70,0.8); border: 1px solid #7a4a9a; }
+
+    /* ===== CARD HEADER: thumb left + info right ===== */
+    .card-header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 14px 44px 14px 16px; /* padding-right deja hueco para la flecha */
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+      position: relative;
+      text-align: left;
+    }
+    .card-header:hover { background-color: rgba(60,100,62,0.2); }
+
+    /* Left: just the thumb */
+    .card-media-col {
+      flex: 0 0 auto;
+      width: 160px;
+    }
+    @media (max-width: 600px) {
+      /* Lista: miniatura pequeña a la izquierda para que el scroll no sea eterno */
+      .card-header {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 12px 38px 12px 12px;
+        gap: 12px;
+      }
+      .card-media-col { width: 92px; }
+      /* Destacados: miniatura grande arriba */
+      .game-card.featured .card-header { flex-direction: column; }
+      .game-card.featured .card-media-col { width: 100%; max-width: 360px; }
+    }
+
+    /* Thumbnail in header */
+    .card-thumb-header {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      border: 1px solid #4a7a4d;
+      box-shadow: 0 0 8px rgba(0,0,0,0.7);
+      display: block;
+    }
+    .card-thumb-header[src=""], .card-thumb-header:not([src]) { display: none; }
+
+    /* Right: title + meta */
+    .card-info-col {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-top: 4px;
+      min-width: 0; /* evita overflow */
+    }
+
+    /* Sobreescribimos card-name del css externo para el layout horizontal */
+    .card-name {
+      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.35;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+      margin: 0;
+      word-break: break-word;
+    }
+    .card-name.featured-name {
+      font-size: clamp(1.05rem, 3vw, 1.25rem);
+      text-shadow: 0 0 8px rgba(80,200,90,0.6), -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+    .card-meta { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* Fechas inline en tarjeta */
+    .card-dates-inline {
+      font-size: clamp(0.78rem, 2vw, 0.85rem);
+      font-weight: bold;
+      color: #fff;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+    }
+
+    /* Descripción inline en tarjeta featured */
+    .card-desc-inline {
+      font-size: clamp(0.82rem, 2.2vw, 0.9rem);
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .toggle-icon {
+      color: #ffffff;
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000;
+      position: absolute;
+      top: 16px; right: 14px;
+    }
+    .game-card.open .toggle-icon { transform: rotate(180deg); }
+
+    /* Featured cards: wider thumb */
+    @media (min-width: 601px) {
+      .game-card.featured .card-media-col { width: 220px; }
+    }
+    .b-soon { background: rgba(120,60,140,0.85); border: 1px solid #c58ae0; }
+
+    /* ===== CAROUSEL inside card-body ===== */
+    .body-carousel {
+      position: relative;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #3a5a3d;
+      background: #0a1a0a;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .body-carousel-inner { position: relative; width: 100%; }
+    .body-carousel-slide { display: none; width: 100%; }
+    .body-carousel-slide.active { display: block; }
+    .body-carousel-slide img {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: contain;
+      display: block;
+      background: #0a1a0a;
+    }
+    .body-carousel-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(10,26,10,0.88);
+      color: #b3ffcc;
+      border: 1px solid #4a7a4d;
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background 0.15s;
+      z-index: 2;
+      min-width: 40px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .body-carousel-btn:hover { background: #325d34; border-color: #7bbf7a; }
+    .body-carousel-prev { left: 6px; }
+    .body-carousel-next { right: 6px; }
+    .body-carousel-counter {
+      position: absolute;
+      bottom: 6px; right: 10px;
+      font-size: clamp(0.68rem, 1.8vw, 0.75rem);
+      font-weight: bold;
+      color: #b3ffcc;
+      background: rgba(0,0,0,0.6);
+      padding: 2px 7px;
+      border-radius: 10px;
+      text-shadow: none;
+      letter-spacing: 1px;
+    }
+
+    /* ===== itch.io embed ===== */
+    .itch-embed-wrap {
+      width: 100%;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #3a5a3d;
+    }
+    .itch-embed-wrap iframe { display: block; width: 100%; border: none; }
+
+    /* ===== FILTER BARS ===== */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; align-items: center; }
+
+    /* ===== MOBILE TWEAKS EXTRA ===== */
+    @media (max-width: 600px) {
+      .about-bio { padding: 16px 18px; }
+      .about-skills { padding: 14px 16px; }
+      .awards-grid { grid-template-columns: 1fr; }
+      .body-carousel-slide img { max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ===== SHARED HEADER ===== -->
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <img src="Images/3DGoblinDev_logo.png" alt="3DGoblinDev" class="brand-logo">
+    3DGoblinDev
+  </a>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="portfolio.html" class="active">🗂️ Portfolio</a>
+    <a href="about.html">👾 About</a>
+    <a href="library/">📖 Grimoire</a>
+    <a href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+    <a href="more.html">🧰 More</a>
+    <a href="contact.html">✉️ Contact</a>
+  </nav>
+</header>
+
+  <div class="page">
+
+    <div class="page-title">
+      <h1>📁 Portfolio</h1>
+      <p>game design · boardgames · videogames · print&play · zines · since 2014</p>
+    </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-pill"><span class="num">50</span><span class="lbl">Projects</span></div>
+    <div class="stat-pill"><span class="num">10+</span><span class="lbl">Years</span></div>
+    <div class="stat-pill"><span class="num">10+</span><span class="lbl">Jams</span></div>
+    <div class="stat-pill"><span class="num">3</span><span class="lbl">Platforms</span></div>
+  </div>
+
+
+    <!-- ===== ABOUT ME ===== -->
+    <div class="section-label">👾 About Me</div>
+    <div class="about-section">
+      <div class="about-bio">
+              <p>
+                Hi! I'm <strong>Arturo Cáceres</strong>. I design games, and I'm a bit of a systems nerd: I love mechanics and odd interactions, and I don't mind whether the game ends up on a screen, a table or a sheet of paper.
+              </p>
+              <p>
+                I really like making games.
+              </p>
+              
+              <ul class="achievements-list">
+                <li>Fully designed and crowdfunded a 1vs1 tarot card game (<strong>Ludus Fatidicus</strong>).</li>
+                <li>Shipped a commercial title (<strong>Mycelium Heaven</strong>) to Steam, Nintendo Switch, and PlayStation.</li>
+                <li>Over 10 years making games, solo and at jams: <strong>40+ of them</strong> are on itch.io.</li>
+              </ul>
+      
+              <p>
+                I'd love to do this for a living, so if you're making something interesting, let's talk.
+              </p>
+              
+              <div class="cv-links">
+                <a class="cv-btn" href="pdfs/GAME%20DESIGNER%20CV.pdf" target="_blank">📄 CV — Game Designer</a>
+                <a class="cv-btn secondary" href="pdfs/GAMEPLAY%20PROGRAMMER%20&%20GAME%20DESIGNER.pdf" target="_blank">💻 CV — Gameplay Programmer</a>
+                <a class="cv-btn" href="https://github.com/3dgoblindev" target="_blank">🐙 GitHub</a>
+                <a class="cv-btn" href="https://3dgoblindev.itch.io" target="_blank">🎮 itch.io</a>
+              </div>
+        </div>
+<div class="about-skills">
+        <div class="skill-row">
+          <span class="skill-row-label">🧩 Design</span>
+          <div class="skill-pills">
+            <span class="skill-pill">Systems Design</span>
+            <span class="skill-pill">Tabletop Design</span>
+            <span class="skill-pill">Rapid Prototyping</span>
+            <span class="skill-pill">Level Design</span>
+            <span class="skill-pill">Economy Balancing</span>
+            <span class="skill-pill">Gamification</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-row-label">🎨 Art & Layout</span>
+          <div class="skill-pills">
+            <span class="skill-pill">Graphic Design</span>
+            <span class="skill-pill">Photoshop</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-row-label">🎮 Engines</span>
+          <div class="skill-pills">
+            <span class="skill-pill">Unreal Engine 5</span>
+            <span class="skill-pill">Unity</span>
+            <span class="skill-pill">Godot</span>
+            <span class="skill-pill">Construct</span>
+            <span class="skill-pill">Narrat</span>
+            <span class="skill-pill">Bitsy</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-row-label">💻 Languages</span>
+          <div class="skill-pills">
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">C#</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">Python</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-row-label">🛠️ Tools</span>
+          <div class="skill-pills">
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">Jira</span>
+            <span class="skill-pill">Notion</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-row-label">📚 Education</span>
+          <div class="skill-pills">
+            <span class="skill-pill">BSc Computer Engineering</span>
+            <span class="skill-pill">BSc Mathematics</span>
+            <span class="skill-pill">MA Game Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FEATURED ===== -->
+    <div class="section-label">⭐ Featured Projects</div>
+    <div class="featured-grid">
+
+      <!-- MASC MASK & MASKED (próximo lanzamiento Q1 2027) -->
+      <div class="game-card featured" id="card-mascmask" data-group="featured" data-tags="full-release jam" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-mascmask')">
+          <div class="card-media-col">
+            <img loading="lazy" class="card-thumb-header" src="Images/portfolio/masc_mask_masked_th.webp" alt="Masc, Mask &amp; Masked" onerror="this.style.display='none'">
+          </div>
+          <div class="card-info-col">
+            <div class="card-name featured-name">Masc, Mask &amp; Masked! 🥇</div>
+            <div class="card-meta">
+              <span class="badge b-genre">Narrative</span>
+              <span class="badge b-scope">Full Release</span>
+              <span class="badge b-soon">Coming Q1 2027</span>
+              <span class="badge b-wip">In Progress</span>
+              <span class="badge b-engine">Godot</span>
+              <span class="badge b-feat">★ Featured</span>
+            </div>
+            <div class="card-desc-inline">
+              A forgotten god infiltrates human phone apps to reclaim their mask. <strong>Triple winner at GGJ Granada 2026</strong>, now being expanded into a full release. <strong>Coming Q1 2027.</strong>
+            </div>
+            <span class="card-dates-inline">📅 Jan 2026 → Q1 2027</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="body-carousel" id="bc-mascmask">
+              <div class="body-carousel-inner">
+                <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/masc_mask_masked_s1.webp" alt="Masc, Mask &amp; Masked gif 1" onerror="hideBodyCarousel('bc-mascmask')"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/masc_mask_masked_s2.webp" alt="Masc, Mask &amp; Masked gif 2"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/masc_mask_masked_s3.webp" alt="Masc, Mask &amp; Masked gif 3"></div>
+              </div>
+              <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-mascmask',-1)">❮</button>
+              <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-mascmask',1)">❯</button>
+              <span class="body-carousel-counter" id="bc-mascmask-counter">1 / 3</span>
+            </div>
+            <div class="info-label">About</div>
+            <div class="info-text"><ul>
+              <li>🎭 You are a forgotten god trying to reclaim your mask, infiltrating human phone apps to do it.</li>
+              <li>📱 Each "app" leads to a different minigame, and none of them are what you'd expect.</li>
+              <li>🏆 Triple winner at GGJ Granada 2026 out of ~30 teams: Best Game, Best Narrative, Technical &amp; Artistic Performance.</li>
+              <li>🚀 The jam version is being expanded into a full release, coming <strong>Q1 2027</strong>.</li>
+            </ul></div>
+            <div class="tech-box">
+              <div class="info-label highlight" style="margin-top:0;">My Role</div>
+              <div class="info-text"><ul>
+                <li>💻 <strong>Lead Programmer:</strong> Core systems, minigame architecture, team coordination.</li>
+                <li>👥 Worked with 6 others including visual artists and writers.</li>
+              </ul></div>
+              <div class="info-label highlight">Tech</div>
+              <div class="info-text">Godot · Mixed media · Jam version made in 48h (Jan 30 → Feb 1, 2026)</div>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-dates">📅 Jan 2026 → Q1 2027</span>
+              <a class="card-link" href="https://3dgoblindev.itch.io/masc-mask-masked" target="_blank">→ Play the jam version on itch.io</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LUDUS FATIDICUS -->
+      <div class="game-card featured" id="card-ludus" data-group="featured" data-tags="full-release pnp" data-engines="eng-tabletop" data-itch-id="12519234">
+        <div class="card-header" onclick="toggleCard('card-ludus')">
+          <div class="card-media-col">
+            <img loading="lazy" class="card-thumb-header" src="Images/portfolio/ludus_fatidicus_th.webp" alt="Ludus Fatidicus" onerror="this.style.display='none'">
+          </div>
+          <div class="card-info-col">
+            <div class="card-name featured-name">Ludus Fatidicus</div>
+            <div class="card-meta">
+              <span class="badge b-genre">Card Game</span>
+              <span class="badge b-scope">Full Release</span>
+              <span class="badge b-soon">Release 2027</span>
+              <span class="badge b-wip">In Progress</span>
+              <span class="badge b-feat">★ Featured</span>
+            </div>
+            <div class="card-desc-inline">
+              A <strong>1vs1 blind bidding card game</strong> based on the original tarot deck. You bid, you predict, you throw Arcana powers at each other, and all 78 cards get used. Crowdfunded on Verkami in 2026, <strong>in stores in 2027</strong>.
+            </div>
+            <span class="card-dates-inline">📅 Nov 2024 → 2027</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="body-carousel" id="bc-ludus">
+              <div class="body-carousel-inner">
+                <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s1.jpg" alt="Ludus Fatidicus screenshot 1"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s2.webp" alt="Ludus Fatidicus screenshot 2"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/ludus_fatidicus_s3.jpg" alt="Ludus Fatidicus screenshot 3"></div>
+              </div>
+              <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-ludus',-1)">❮</button>
+              <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-ludus',1)">❯</button>
+              <span class="body-carousel-counter" id="bc-ludus-counter">1 / 3</span>
+            </div>
+            <div class="info-label">About</div>
+            <div class="info-text">
+            Before you, another master of the occult arts. Above you, the stars, whose arcane energies will favour one and only one of you. Play your cards well, know your opponent, tempt fate, and be the first to earn the favour of the universe.</div>
+            <div class="info-text">
+            <b>Ludus Fatidicus is a 1vs1 blind bidding card game based on the original tarot deck.</b>
+            
+              <ul>
+                <li>🤜🏻🤛🏻 Head-to-head duels for two players</li>
+                <li>🌟 Bid and predict to claim victory</li>
+                <li>🔮 Harness the powers of the Arcana</li>
+                <li>🃏 Play with all 78 cards of the original Tarot</li>
+              </ul>
+            </div>
+            <div class="tech-box">
+              <div class="info-label highlight" style="margin-top:0;">My Role</div>
+              <div class="info-text">Game design, playtesting and production. Illustrations by Raúlo Cáceres. My biggest physical game so far.</div>
+              <div class="info-label highlight">Production</div>
+              <div class="info-text"><ul><li>🥳 Successfully funded on <a href="https://www.verkami.com/projects/40602-ludus-fatidicus-duelos-de-tarot" target="_blank">Verkami</a> (2026).</li>
+                <li>📦 Retail release planned for 2027.</li></ul></div>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-dates">📅 Nov 2024 → 2027</span>
+              <a class="card-link" href="https://3dgoblindev.itch.io/ludus-fatidicus-tarot-duels-pnp" target="_blank">→ Print &amp; Play on itch.io</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MYCELIUM HEAVEN -->
+      <div class="game-card featured" id="card-mycelium" data-group="featured" data-tags="full-release" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-mycelium')">
+          <div class="card-media-col">
+            <img loading="lazy" class="card-thumb-header" src="Images/portfolio/mycelium_heaven_th.webp" alt="Mycelium Heaven" onerror="this.style.display='none'">
+          </div>
+          <div class="card-info-col">
+            <div class="card-name featured-name">Mycelium Heaven</div>
+            <div class="card-meta">
+              <span class="badge b-genre">Puzzle</span>
+              <span class="badge b-scope">Full Release</span>
+              <span class="badge b-done">Done ✓</span>
+              <span class="badge b-engine">Unreal Engine</span>
+              <span class="badge b-feat">★ Featured</span>
+            </div>
+            <div class="card-desc-inline">
+              A <strong>cozy puzzle game</strong>. Mushroom vs zombies, 120 levels, 4 seasonal worlds. On Steam, Switch & PlayStation. <strong>Finalist, Devuego 2025.</strong>
+            </div>
+            <span class="card-dates-inline">📅 Jul 2023 → Feb 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body">
+          <div class="card-body-inner">
+            <div class="body-carousel" id="bc-mycelium">
+              <div class="body-carousel-inner">
+                <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s1.webp" alt="Mycelium Heaven gif 1"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s2.webp" alt="Mycelium Heaven screenshot"></div>
+                <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_s3.webp" alt="Mycelium Heaven gif 2"></div>
+              </div>
+              <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-mycelium',-1)">❮</button>
+              <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-mycelium',1)">❯</button>
+              <span class="body-carousel-counter" id="bc-mycelium-counter">1 / 3</span>
+            </div>
+            <div class="info-label">About</div>
+            <div class="info-text">
+            It's a cozy yet challenging puzzle game about a mushroom that devours zombies. You spread, bloom and eat your way through the forest, and you'll need to think to do it.
+
+              <ul>
+                <li>🍄 3 energy slots: propagate, bloom or consume. Eat all zombies without running out.</li>
+                <li>🍁 4 worlds inspired by the seasons, each with new mechanics.</li>
+                <li>💀 No hand-holding: you figure it out.</li>
+              </ul>
+            </div>
+            <div class="tech-box">
+              <div class="info-label highlight" style="margin-top:0;">My Role</div>
+              <div class="info-text"><ul>
+                <li>🧩 <strong>Game Design:</strong> Designed all 120 puzzle levels and world progression.</li>
+                <li>💻 <strong>Code:</strong> Core gameplay systems, puzzle logic, UI and platform ports.</li>
+                <li>🎨 <strong>Art:</strong> All in-game assets, animations, VFX and UI visuals.</li>
+              </ul></div>
+              <div class="info-label highlight">Tech</div>
+              <div class="info-text"><ul>
+                <li>⚙️ Unreal Engine 5 · ~1.5 years of development.</li>
+              </ul></div>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-dates">📅 Jul 2023 → Feb 2025</span>
+              <a class="card-link" href="https://store.steampowered.com/app/2656520/Mycelium_Heaven/" target="_blank">→ Steam</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /featured-grid -->
+
+    <!-- ===== DRAW A GAME: mazo de juegos recomendados (lógica en portfolio-deck.js) ===== -->
+    <div class="section-label" style="margin-top:44px;">🃏 Draw a Game</div>
+    <div class="tech-intro">Can't decide what to play? Pick a deck, shuffle, and draw a card.</div>
+    <div class="deck-table" id="deckTable">
+      <p class="deck-blurb" id="deckBlurb" aria-live="polite"></p>
+      <div class="deck-tabs" id="deckTabs" role="group" aria-label="Choose a deck"></div>
+      <div class="deck-side">
+        <button type="button" class="deck-pile" id="deckPile" aria-label="Draw a random recommended game">
+          <span class="deck-back"></span><span class="deck-back"></span><span class="deck-back"></span>
+        </button>
+        <div class="deck-count" id="deckCount"></div>
+        <button type="button" class="deck-shuffle" id="deckShuffle">↻ Shuffle</button>
+      </div>
+      <div class="deck-slot" id="deckSlot" aria-live="polite">
+        <div class="deck-placeholder">Click the deck<br>to draw a game</div>
+      </div>
+    </div>
+
+<!-- ===== TECH TEST HIGHLIGHT ===== -->
+<div class="section-label" style="margin-top:44px;">🧪 Tech Test</div>
+<div class="tech-intro">
+  Want to see how I code? Here's a prototype I built over 2 weeks (about 15 hours of work) as a technical test.
+</div>
+
+<div class="game-card" id="card-fish" data-group="tech" data-tags="small-game" data-engines="eng-unity">
+  <div class="card-header" onclick="toggleCard('card-fish')">
+    <div class="card-media-col">
+      <img loading="lazy" class="card-thumb-header" src="Images/portfolio/fish_th.webp" alt="Another Mobile Fishing Tech Test" onerror="this.style.display='none'">
+    </div>
+    <div class="card-info-col">
+      <div class="card-name">Another Mobile Fishing Tech Test</div>
+      <div class="card-meta">
+        <span class="badge b-genre">Mobile Prototype</span>
+        <span class="badge b-scope">Tech Test</span>
+        <span class="badge b-done">Done ✓</span>
+        <span class="badge b-engine">Unity</span>
+      </div>
+      <div class="card-desc-inline">
+        A Go Fish!-inspired mobile prototype: <strong>10 decoupled systems</strong>, event-driven architecture, object pooling, data-driven fish via ScriptableObjects. Built solo in 15 tracked hours.
+      </div>
+      <span class="card-dates-inline">📅 May → Jun 2025 · ~15h</span>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="card-body-inner">
+      <div class="body-carousel" id="bc-fish">
+        <div class="body-carousel-inner">
+          <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/fish_s1.webp" alt="Fishing Tech Test screenshot 1"></div>
+          <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/fish_s2.webp" alt="Fishing Tech Test screenshot 2"></div>
+          <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/fish_s3.webp" alt="Fishing Tech Test screenshot 3"></div>
+        </div>
+        <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-fish',-1)">❮</button>
+        <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-fish',1)">❯</button>
+        <span class="body-carousel-counter" id="bc-fish-counter">1 / 3</span>
+      </div>
+
+      <div class="info-label">About</div>
+      <div class="info-text">
+        A fully playable mobile fishing loop based on <em>Go Fish! by Kwalee</em>: charge and release to cast, steer the hook, collect fish on ascent, upgrade between dives. Built in 15 tracked hours as a technical test, with full production documentation.
+      </div>
+
+      <div class="tech-box">
+        <div class="info-label highlight" style="margin-top:0;">Architecture</div>
+        <div class="info-text"><ul>
+          <li>⚡ <strong>Decoupled event-driven architecture:</strong> 10 systems communicate via static C# events — no direct references, each independently testable.</li>
+          <li>🐟 <strong>Object pooling:</strong> <code>Dictionary&lt;FishData, Queue&lt;FishController&gt;&gt;</code> — species-keyed pools, depth-filtered per cast, recycled on surface return.</li>
+          <li>📋 <strong>Data-driven design:</strong> Fish species defined entirely in ScriptableObjects. New species = new asset, zero code changes.</li>
+          <li>✨ <strong>Polished feel:</strong> Staggered catch sequence, escalating pitch, coin fly effects, freeze-frame on cast, hook tilt/sway on velocity.</li>
+          <li>🔧 <strong>Lightweight custom tween</strong> (<code>MiniTweenFeel</code>) with 5 ease curves. No external dependencies.</li>
+        </ul></div>
+        <div class="info-label highlight">Tech</div>
+        <div class="info-text">Unity 2022 LTS · URP 2D · C# · ~15h tracked across 9 sessions</div>
+      </div>
+      
+      <div class="card-footer-row"><span class="card-dates">📅 May → Jun 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/another-mobile-fishing-tech-test" target="_blank">→ itch.io</a> <a class="card-link" href="https://github.com/3dgoblindev/Prueba-Tecnica-GoFish" target="_blank">→ GitHub</a></div>
+
+    </div>
+  </div>
+</div>
+<!-- ===== /TECH TEST HIGHLIGHT ===== -->
+
+    <!-- ===== AWARDS ===== -->
+    <div class="section-label" style="margin-top:44px;">🏆 Recognition & Awards</div>
+    <div class="awards-grid">
+      <div class="award-card">
+        <span class="award-icon">🥇</span>
+        <div class="award-title">Multiple Creativity Awards</div>
+        <div class="award-game">10+ Completed Game Jams</div>
+        <div class="award-desc">I do a lot of jams, and sometimes they go really well. Most recently, <em>Echar de menos</em> won Best Creativity &amp; Innovation.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">🍄</span>
+        <div class="award-title">Finalist: Best Puzzle Game</div>
+        <div class="award-game">Mycelium Heaven | Devuego Awards 2025</div>
+        <div class="award-desc">Shortlisted among the best Spanish indie puzzle games of the year, next to games made by whole studios.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">🥳</span>
+        <div class="award-title">Successfully Crowdfunded</div>
+        <div class="award-game">Ludus Fatidicus | Verkami 2026</div>
+        <div class="award-desc">Hit its funding goal on Verkami before going into production.</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">🗣️</span>
+        <div class="award-title">Guest Speaker: Game Design</div>
+        <div class="award-game">Multiple Events (NewGaming, Bengala, etc.)</div>
+        <div class="award-desc">Every now and then I get invited to talk about game design and prototyping at events and local conventions.</div>
+      </div>
+    </div>
+
+    <!-- ===== ALL PROJECTS ===== -->
+    <div class="section-label" style="margin-top:44px;">🗂️ All Projects</div>
+
+    <div class="filter-bar">
+      <span class="filter-label">type:</span>
+      <button class="filter-btn active" onclick="filterGames('all',this,'type')">all</button>
+      <button class="filter-btn" onclick="filterGames('full-release',this,'type')">full release</button>
+      <button class="filter-btn" onclick="filterGames('jam',this,'type')">jam games</button>
+      <button class="filter-btn" onclick="filterGames('small-game',this,'type')">small games</button>
+      <button class="filter-btn" onclick="filterGames('pnp',this,'type')">print &amp; play</button>
+      <button class="filter-btn" onclick="filterGames('zine',this,'type')">zines</button>
+    </div>
+    <div class="filter-bar" style="margin-bottom:20px;">
+      <span class="filter-label">engine:</span>
+      <button class="filter-btn active" onclick="filterGames('all',this,'engine')">all</button>
+      <button class="filter-btn" onclick="filterGames('eng-unreal',this,'engine')">Unreal</button>
+      <button class="filter-btn" onclick="filterGames('eng-unity',this,'engine')">Unity</button>
+      <button class="filter-btn" onclick="filterGames('eng-godot',this,'engine')">Godot</button>
+      <button class="filter-btn" onclick="filterGames('eng-construct',this,'engine')">Construct</button>
+      <button class="filter-btn" onclick="filterGames('eng-bitsy',this,'engine')">Bitsy</button>
+      <button class="filter-btn" onclick="filterGames('eng-narrat',this,'engine')">Narrat</button>
+      <button class="filter-btn" onclick="filterGames('eng-tabletop',this,'engine')">Tabletop / PnP</button>
+    </div>
+    
+
+
+    <div id="gamesList">
+
+      <!-- ▸ 2026 -->
+      <div class="year-divider" data-group="2026">▸ 2026</div>
+
+      <div class="game-card" id="card-finishinghat" data-group="2026" data-tags="small-game" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-finishinghat')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/hat_th.png" alt="Finishing the Hat" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Finishing the Hat</div>
+            <div class="card-meta"><span class="badge b-genre">Game Poem</span><span class="badge b-genre">Narrative</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Oct 2026 · 5–10 min</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-finishinghat">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/hat_s1.png" alt="Finishing the Hat screenshot 1" onerror="hideBodyCarousel('bc-finishinghat')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/hat_s2.png" alt="Finishing the Hat screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/hat_s3.png" alt="Finishing the Hat screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-finishinghat',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-finishinghat',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-finishinghat-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text">
+            A game poem about the creative process: what it means and what it costs. Kind of like <em>Tick, Tick... Boom!</em>, but instead of cool Broadway people like Larson or Lin, you get a game-design-obsessed transmasc butch.
+            <ul>
+              <li>🎩 5–10 minutes of finishing a hat.</li>
+              <li>🎭 Inspired by <a href="https://www.youtube.com/watch?v=kFQGkm2VFy4" target="_blank"><em>Sunday in the Park with George</em></a>.</li>
+              <li>📰 Made for the <strong>Game Poems Magazine</strong>.</li>
+            </ul>
+          </div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">Credits</div><div class="info-text"><ul>
+            <li>🎮 <strong>Game:</strong> 3DGoblinDev (design, code and hand-drawn art).</li>
+            <li>🎵 <strong>Music:</strong> <a href="https://itch.io/profile/alperma56" target="_blank">Alperma56</a></li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Godot</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Oct 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/finishing-the-hat" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+
+      <div class="game-card" id="card-frogdancer" data-group="2026" data-tags="jam" data-engines="eng-unity" data-itch-id="">
+  <div class="card-header" onclick="toggleCard('card-frogdancer')">
+    <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/frogcremental_th.gif" alt="Frogdancer saves the Tadpoles" onerror="this.style.display='none'"></div>
+    <div class="card-info-col">
+      <div class="card-name">Frogdancer saves the Tadpoles</div>
+      <div class="card-meta"><span class="badge b-genre">Roguelike</span><span class="badge b-genre">Incremental</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+      <span class="card-dates-inline">📅 Sep 12, 2026</span>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="card-body"><div class="card-body-inner">
+    <div class="body-carousel" id="bc-frogdancer"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/frogcremental_s2.gif" alt="" onerror="hideBodyCarousel('bc-frogdancer')"></div></div></div>
+    <div class="info-label">About</div><div class="info-text"><ul>
+      <li>🎵 Froggy rhythm(?) roguelike: press SPACE to croak and attract tadpoles. Croak on beat to increase your attraction range.</li>
+      <li>🐸 Click to move your lilypad around the pond.</li>
+      <li>⏳ Play 7 rounds before the cataclysm comes. Save as many tadpoles as you can.</li>
+      <li>👑 Made in 8h for the AtiBit Jam in Granada. Ranked first place.</li>
+    </ul></div>
+    <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Unity · 8h jam</div></div>
+    <div class="card-footer-row"><span class="card-dates">📅 Sep 12, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/frogdancer" target="_blank">→ itch.io</a></div>
+  </div></div>
+</div>
+ 
+<div class="game-card" id="card-dragrace-pool" data-group="2026" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+  <div class="card-header" onclick="toggleCard('card-dragrace-pool')">
+    <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/drag_th.gif" alt="Drag Race Confidence Pool" onerror="this.style.display='none'"></div>
+    <div class="card-info-col">
+      <div class="card-name">Drag Race Confidence Pool</div>
+      <div class="card-meta"><span class="badge b-genre">Tool</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+      <span class="card-dates-inline">📅 Sep 6 → 8, 2026</span>
+    </div>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="card-body"><div class="card-body-inner">
+    <div class="body-carousel" id="bc-dragrace-pool"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/drag_th.gif" alt="" onerror="hideBodyCarousel('bc-dragrace-pool')"></div></div></div>
+    <div class="info-label">About</div><div class="info-text"><ul>
+      <li>🏁 Confidence pool sheet for Drag Race: bet on which queens get eliminated each week to rack up points.</li>
+      <li>👑 Once you're feeling confident, place a winner bet for the jackpot — the earlier you lock it in, the more it's worth (and the more it costs if you're wrong).</li>
+      <li>✨ Keep track of the whole group's points across the season. Available in Spanish and English.</li>
+    </ul></div>
+    <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and layout.</div></div>
+    <div class="card-footer-row"><span class="card-dates">📅 Sep 6 → 8, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/drag-race-confidence-pool" target="_blank">→ itch.io</a></div>
+  </div></div>
+</div>
+      
+      <div class="game-card" id="card-zinejuegos" data-group="2026" data-tags="zine pnp jam" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-zinejuegos')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/zine_juegos_th.jpg" alt="Zine de Juegos 2026" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">🖨️ Zine de Juegos 2026</div>
+            <div class="card-meta"><span class="badge b-genre">Zine</span><span class="badge b-genre">Anthology</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 2026 · 13 games by 13 authors</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-zinejuegos">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/zine_juegos_th.jpg" alt="Zine de Juegos cover" onerror="hideBodyCarousel('bc-zinejuegos')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/zine_juegos_s2.jpg" alt="Printed zine open on the El Rajoy Secreto spread"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/zine_juegos_s3.jpg" alt="Zine for sale at a stand with Spanish decks and dice"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-zinejuegos',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-zinejuegos',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-zinejuegos-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text">
+            A self-published zine packed with games by different authors, born from a jam: every game had to fit on <strong>two A5 pages</strong> and use only the same few materials.
+            <ul>
+              <li>🃏 All you need: a Spanish deck, six d6, a coin, and pen &amp; paper. With that you can play <strong>every</strong> game in the zine.</li>
+              <li>🖨️ Printed and sold at events (4€, or 5€ with deck and dice). The PDF is name-your-own-price so anyone can print their own copies.</li>
+              <li>😈 Includes my own game, <em>Diablillos Mentirosos</em> (Lying Little Devils).</li>
+            </ul>
+          </div>
+          <details style="margin-top:10px;">
+            <summary class="info-label" style="cursor:pointer;">Games in the zine (13)</summary>
+            <div class="info-text"><ul>
+                <li><a href="https://ivanen.itch.io/par-impar-figura" target="_blank">Par Impar Figura</a> · <a href="https://ivanen.itch.io/" target="_blank">iVVVVVVanen</a></li>
+                <li><a href="https://wender9.itch.io/quatro" target="_blank">QUATRO</a> · <a href="https://wender9.itch.io/" target="_blank">Wender &amp; Nxize</a></li>
+                <li><a href="https://echoriver.itch.io/its-lonely-here" target="_blank">Es un lugar solitario</a> · <a href="https://echoriver.itch.io/" target="_blank">echo river</a></li>
+                <li><a href="https://ladamaduendepng.itch.io/tims-toms-potion-roulette" target="_blank">Potion Roulette</a> · <a href="https://ladamaduendepng.itch.io/" target="_blank">La Dama Duende</a></li>
+                <li><a href="https://3dgoblindev.itch.io/lying-little-devils" target="_blank">Diablillos Mentirosos</a> · <a href="https://3dgoblindev.itch.io/" target="_blank">3DGoblinDev (me!)</a></li>
+                <li><a href="https://maestrapaladin.itch.io/hundir-la-flota" target="_blank">Hundir la flota</a> · <a href="https://maestrapaladin.itch.io/" target="_blank">MaestraPaladin</a></li>
+                <li><a href="https://isi-cano.itch.io/cmo-dibujar-a-tu-dragn" target="_blank">Cómo dibujar a tu dragón</a> · <a href="https://isi-cano.itch.io/" target="_blank">Isi Cano</a></li>
+                <li><a href="https://pairut.itch.io/la-plancha-loca" target="_blank">La plancha loca</a> · <a href="https://pairut.itch.io/" target="_blank">Juan Pairut</a></li>
+                <li><a href="https://proyectobeto.itch.io/barajavenganza" target="_blank">Baraja de Venganza</a> · <a href="https://proyectobeto.itch.io/" target="_blank">Beto</a></li>
+                <li><a href="https://sanktuary.itch.io/rajoy-secreto" target="_blank">El Rajoy Secreto</a> · <a href="https://sanktuary.itch.io/" target="_blank">Sanktuary</a></li>
+                <li><a href="https://dielgos.itch.io/reparto-casiequitativo" target="_blank">Reparto (casi)equitativo</a> · <a href="https://dielgos.itch.io/" target="_blank">dielgos</a></li>
+                <li>Dados a Contrarreloj · <a href="https://mhernandezolmo.itch.io/" target="_blank">MHernandez</a></li>
+                <li><a href="https://overbrained.itch.io/color-hunt-print-and-play" target="_blank">Cazadores de Colores</a> · <a href="https://overbrained.itch.io/" target="_blank">Juniyo</a></li>
+            </ul></div>
+          </details>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>📐 <strong>Layout:</strong> full zine layout and editing.</li>
+            <li>🎲 <strong>Game Design:</strong> contributed <em>Diablillos Mentirosos</em>.</li>
+            <li>🎨 Cover by Piblo; sword &amp; cup drawings by Isi Cano.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 2026</span><a class="card-link" href="https://itch.io/jam/zine-de-juegos" target="_blank">→ Jam page &amp; all games</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-lyinglittledevils" data-group="2026" data-tags="jam pnp bluffing" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-lyinglittledevils')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/lying_little_devils_th.gif" alt="Lying Little Devils" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Lying Little Devils</div>
+            <div class="card-meta">
+              <span class="badge b-genre">Card Game</span>
+              <span class="badge b-scope">Jam Game</span>
+              <span class="badge b-scope">Print &amp; Play</span>
+              <span class="badge b-done">Done ✓</span>
+            </div>
+            <span class="card-dates-inline">📅 Jul 19 → Aug 4, 2026</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-lyinglittledevils"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/lying_little_devils_th.gif" alt="" onerror="hideBodyCarousel('bc-lyinglittledevils')"></div></div></div>
+          <div class="info-label">About</div>
+          <div class="info-text">3-6 little devils bid, bluff, and betray their way to become the Evil God's right hand. A print &amp; play game for a Spanish deck of cards and a bunch of scheming friends. Published in the <a href="#card-zinejuegos">Zine de Juegos 2026</a>.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Game design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 19 → Aug 4, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/lying-little-devils" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+      
+  <div class="game-card" id="card-polterdates" data-group="2026" data-tags="jam" data-engines="eng-godot" data-itch-id="">
+    <div class="card-header" onclick="toggleCard('card-polterdates')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/polterdates_th.gif" alt="PolterDates" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">PolterDates</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-genre">Experimental</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Jul 24 → 26, 2026</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-polterdates">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/polterdates_s1.webp" alt="" onerror="hideBodyCarousel('bc-polterdates')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/polterdates_s2.gif" alt=""></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/polterdates_s3.webp" alt=""></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-polterdates',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-polterdates',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-polterdates-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>👻 You play as Dolores Delalma, a matchmaker-medium who must pair up wandering ghosts over three days before the candles burn out.</li>
+            <li>🔮 Draw the pentagram, dial souls up on the Ouija board, and question them to find their perfect match.</li>
+            <li>💔 Get the matches wrong and the afterlife fills up with heartbroken ghosts. No pressure.</li>
+            <li>🃏 Made in ~48h for JaénJam II (2026), on the theme "Are we the good guys?"</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🔧 <strong>Technical Art:</strong> particles, lighting and sound implementation.</li>
+            <li>💻 Additional coding support and game design. Light production.</li>
+            <li>👥 Team of 6, alongside illustration, narrative, music and programming collaborators.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Godot · 48h jam</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 24 → 26, 2026</span><a class="card-link" href="https://ladamaduendepng.itch.io/polterdates" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-hamilball" data-group="2026" data-tags="small-game" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-hamilball')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/hamilball_th.gif" alt="Hamilball" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Hamilball vs William Afton</div>
+            <div class="card-meta"><span class="badge b-genre">Bullet Hell</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Apr 2026 (4 days)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-hamilball">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/hamilball_s1.gif" alt="" onerror="hideBodyCarousel('bc-hamilball')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/hamilball_s2.webp" alt=""></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-hamilball',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-hamilball',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-hamilball-counter">1 / 2</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🔴 Isometric bullet hell boss fight: Hamilton vs FNAF's purple guy. Shoot, dash, swap weapons, try not to die.</li>
+            
+            <li>🏐 Made solo in 4 days, as the final project for a Master's class on object pooling, game feel and Unity Actions.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎮 <strong>Game Design:</strong> Combat design.</li>
+            <li>💻 <strong>Code:</strong> All gameplay systems and bullet patterns.</li>
+            <li>🎨 <strong>Art:</strong> Visuals and UI.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Unity · 4 days</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Apr 10 → 14, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/hamilball" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-glamrock" data-group="2026" data-tags="small-game" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-glamrock')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/what_is_a_game_th.png" alt="Glamrock" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">So, glamrock freddy, what is a game?</div>
+            <div class="card-meta"><span class="badge b-genre">Experimental</span><span class="badge b-genre">Platformer</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Jan → Mar 2026</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-glamrock">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/what_is_a_game_s1.webp" alt="" onerror="hideBodyCarousel('bc-glamrock')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/what_is_a_game_s2.webp" alt=""></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-glamrock',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-glamrock',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-glamrock-counter">1 / 2</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🎭 Experimental platformer that plays with the question "what makes something a game?"</li>
+            <li>📝 Narrative based on Jesse Schell's definition of a game.</li>
+            <li>🌀 All disguised as a FNAF shitpost.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎮 <strong>Game Design:</strong> Conceptual design and level structure.</li>
+            <li>💻 <strong>Code:</strong> All gameplay systems and transitions.</li>
+            <li>🎨 <strong>Art:</strong> Visuals and UI. Low poly 3D model.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Unity · ~2.5 months</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 12 → Mar 29, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/so-glamrock-freddy-what-is-a-game" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-mycelium-duels" data-group="2026" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-mycelium-duels')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/mycelium_heaven_duel_pnp_th.gif" alt="Mycelium Duels" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Mycelium Heaven PnP Duels</div>
+            <div class="card-meta"><span class="badge b-genre">Board Game</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Feb → Mar 2026</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-mycelium-duels">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/mycelium_heaven_duel_pnp_s1.png" alt="" onerror="hideBodyCarousel('bc-mycelium-duels')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_duel_pnp_s2.png" alt=""></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_heaven_duel_pnp_s3.png" alt=""></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-mycelium-duels',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-mycelium-duels',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-mycelium-duels-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🍄 1vs1 strategy game set in the Mycelium Heaven universe. It takes the puzzle mechanics from the video game and puts them on the table.</li>
+            <li>🧟 Each player controls a mushroom trying to consume all zombies before the other does.</li>
+            <li>🖨️ Print, draw and play. Designed to be easy to produce at home.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🧩 <strong>Game Design:</strong> Rules, balance and card design.</li>
+            <li>🎨 <strong>Layout &amp; Illustration:</strong> All print-ready assets.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Feb 23 → Mar 1, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/mycelium-heaven-pnp-duel" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-dogspoker" data-group="2026" data-tags="jam pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-dogspoker')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/dogs_playing_poker_th.webp" alt="Dogs Poker" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">You are Dogs Playing Poker</div>
+            <div class="card-meta"><span class="badge b-genre">Card Game</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span></div>
+            <span class="card-dates-inline">📅 Jan 8 → 15, 2026</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-dogspoker"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/dogs_playing_poker_th.webp" alt="" onerror="hideBodyCarousel('bc-dogspoker')"></div></div></div>
+          <div class="info-label">About</div>
+          <div class="info-text">You are dogs. You are playing poker. That's the pitch. A Texas Hold'em mod for the 48-word RPG Jam: every round you draw a card that adds a new rule.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Game design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 8 → 15, 2026</span><a class="card-link" href="https://3dgoblindev.itch.io/you-are-dogs-playing-poker" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <!-- ▸ 2025 -->
+      <div class="year-divider" data-group="2025">▸ 2025</div>
+
+      <div class="game-card" id="card-eccemors" data-group="2025" data-tags="jam zine" data-engines="" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-eccemors')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/ecce_mors_th.gif" alt="ECCE MORS" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">ECCE MORS</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-genre">Zine</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span></div>
+            <span class="card-dates-inline">📅 Dec 26 → 27, 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-ecce_mors"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/ecce_mors_s1.png" alt="" onerror="hideBodyCarousel('bc-ecce_mors')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/ecce_mors_s2.png" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/ecce_mors_s3.png" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-ecce_mors',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-ecce_mors',1)">❯</button><span class="body-carousel-counter" id="bc-ecce_mors-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text"><ul>
+            <li>💀 <em>Ecce mors</em>: behold death. A short zine about the Four Horsemen and the end of the world, illustrated with public-domain engravings. Text by Korah (La Dama Duende).</li>
+            <li>🧩 Comes with a chess-like puzzle.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎨 <strong>Graphic Design:</strong> Full layout and visual direction.</li>
+            <li>🧩 <strong>Puzzle Design:</strong> Designed and integrated the end puzzle.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Dec 26 → 27, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/ecce-mors" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+        
+    <div class="game-card" id="card-grteful" data-group="2025" data-tags="jam" data-engines="eng-godot" data-itch-id="">
+      <div class="card-header" onclick="toggleCard('card-grteful')">
+        <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/grateful_at_the_gym_th.webp" alt="Grateful at the gym" onerror="this.style.display='none'"></div>
+        <div class="card-info-col">
+          <div class="card-name">Grateful at the gym</div>
+          <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-genre">Experimental</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span></div>
+          <span class="card-dates-inline">📅 Dec 23 → 25, 2025</span>
+        </div>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <div class="body-carousel" id="bc-grateful"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/grateful_at_the_gym_screenshot.jpg" alt="" onerror="hideBodyCarousel('bc-grateful')"></div></div></div>
+        <div class="info-label">About</div><div class="info-text"><ul>
+          <li>Hold a key to do a curl. Every curl is something I'm grateful for this year.</li>
+          <li>Full of reps and kindness.</li>
+        </ul></div>
+        <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, writing and illustrations.</div></div>
+        <div class="card-footer-row"><span class="card-dates">📅 Dec 23 → 25, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/agradecimientos-en-el-gym" target="_blank">→ itch.io</a></div>
+      </div></div>
+    </div>
+
+      <div class="game-card" id="card-tfg" data-group="2025" data-tags="small-game" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-tfg')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="https://img.itch.zone/aW1nLzI0MTQzNjI4LnBuZw==/original/QFK4V8.png" alt="Mi TFG: Bardtastic" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Mi TFG (Bardtastic)</div>
+            <div class="card-meta"><span class="badge b-genre">Deck Building</span><span class="badge b-genre">Roguelike</span><span class="badge b-scope">Thesis</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unreal Engine</span></div>
+            <span class="card-dates-inline">📅 Dec 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="info-label">About</div><div class="info-text">My final degree project for the Computer Engineering &amp; Maths double degree: <em>Bardtastic</em>, a deck-building roguelike card game. My tutor said I could do whatever I wanted with it, so it's up on itch (in Spanish). Now the plan is to make Bardtastic for real.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Everything: design, programming and writing the thesis.</div><div class="info-label highlight">Tech</div><div class="info-text">Unreal Engine</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Dec 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/el-tfg" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-spellcaster" data-group="2025" data-tags="jam" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-spellcaster')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/spellcaster_th.webp" alt="Spell Caster" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Spell Caster</div>
+            <div class="card-meta"><span class="badge b-genre">Puzzle</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Nov 15, 2025 (1 day)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-spellcaster"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/spellcaster_s1.webp" alt="" onerror="hideBodyCarousel('bc-spellcaster')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/spellcaster_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/spellcaster_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-spellcaster',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-spellcaster',1)">❯</button><span class="body-carousel-counter" id="bc-spellcaster-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text">Made for Devs vs Novatos 2.0, where each dev got 24 hours with the project and wasn't allowed to talk to the others. Cast spells with your voice and solve puzzles.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Code, a first draft of the main puzzle, and some 3D art for the creatures.</div><div class="info-label highlight">Tech</div><div class="info-text">Unity · Voice recognition</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Nov 15, 2025</span><a class="card-link" href="https://rise-gamedev.itch.io/spell-caster" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-wallssummer" data-group="2025" data-tags="zine" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-wallssummer')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/walls_this_summer_th.webp" alt="Walls This Summer" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Walls This Summer</div>
+            <div class="card-meta"><span class="badge b-genre">Puzzle</span><span class="badge b-genre">Zine</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Jul → Aug 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-walls"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/walls_this_summer_s1.webp" alt="" onerror="hideBodyCarousel('bc-walls')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/walls_this_summer_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/walls_this_summer_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-walls',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-walls',1)">❯</button><span class="body-carousel-counter" id="bc-walls-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text">A zine about cool walls. Comes with a puzzle.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Puzzle and graphic design.</div><div class="info-label highlight">Tech</div><div class="info-text">Godot</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 1 → Aug 25, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/walls-this-summer" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+<div class="game-card" id="card-stella" data-group="2025" data-tags="jam" data-engines="eng-narrat" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-stella')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/stella_th.png" alt="Stella Amoris" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Stella Amoris</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Narrat</span></div>
+            <span class="card-dates-inline">📅 Jul 4 → 6, 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-stella">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/stella_s1.webp" alt="" onerror="hideBodyCarousel('bc-stella')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/stella_s2.webp" alt=""></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/stella_s3.webp" alt=""></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-stella',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-stella',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-stella-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>✨ Lázaro and Aurora accidentally trap a demon in their orchard, and then keep finding each other across time: the Middle Ages, the Modern Era, the 20th century, today, and somewhere out in space.</li>
+            <li>📖 Five chapters and ~6,000 words of one very stubborn love story.</li>
+            <li>🎨 Each era has its own look: collages made from real art of that period.</li>
+            <li>🌌 Made in 48h with Korah (La Dama Duende), who wrote and illustrated it, for <em>SummerJam Granada 2025</em>. The theme was "Hazlo brillar" (Make it shine), so the stars are watching the whole time.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>💻 <strong>Programming:</strong> the branching story and all the logic, in Narrat.</li>
+            <li>🎨 <strong>Backgrounds:</strong> mixed-media collages built from real artwork from each period.</li>
+            <li>🖌️ <strong>UI &amp; CSS:</strong> styled the interface and text to fit the mood.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Narrat Engine · CSS · Collage Art · 48h Jam</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 4 → 6, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/stella-amoris" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-dreamdiary" data-group="2025" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-dreamdiary')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/dreamdiary_th.png" alt="Dream Diary" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Dream Diary Bookmark</div>
+            <div class="card-meta"><span class="badge b-genre">PnP Tool</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Jul 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-dreamdiary"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/dreamdiary_th.png" alt="" onerror="hideBodyCarousel('bc-dreamdiary')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A print &amp; play bookmark that doubles as an RPG dream journal.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Concept, design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 21 → 29, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/dream-diary-bookmark" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-readingfreddy" data-group="2025" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-readingfreddy')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/reading_with_freddy_th.webp" alt="Reading with Freddy" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Reading with Freddy</div>
+            <div class="card-meta"><span class="badge b-genre">PnP</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Jul 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-readingfreddy"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/reading_with_freddy_th.webp" alt="" onerror="hideBodyCarousel('bc-readingfreddy')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A FNAF: Security Breach bookmark that's also a tiny RPG.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 21 → 29, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/reading-with-freddy" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-blackout" data-group="2025" data-tags="zine" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-blackout')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/blackout_th.webp" alt="Blackout" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Blackout Blackout</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-genre">Zine</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Jun 13, 2025 (1 day)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-blackout"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/blackout_s1.webp" alt="" onerror="hideBodyCarousel('bc-blackout')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/blackout_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/blackout_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-blackout',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-blackout',1)">❯</button><span class="body-carousel-counter" id="bc-blackout-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text">A comic zine about what went through my head the day the power went out all over Spain (April 2025). Comes with a puzzle at the end.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Writing, puzzle and art.</div><div class="info-label highlight">Tech</div><div class="info-text">Godot</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jun 13, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/blackout-blackout" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-gola" data-group="2025" data-tags="small-game" data-engines="eng-bitsy" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-gola')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/gola_th.png" alt="Gola" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Gola te hice una cosa</div>
+            <div class="card-meta"><span class="badge b-genre">Bitsy</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Bitsy</span></div>
+            <span class="card-dates-inline">📅 May → Jun 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-gola"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/gola_s1.png" alt="" onerror="hideBodyCarousel('bc-gola')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A tiny Bitsy game made as a gift.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, writing and pixel art.</div><div class="info-label highlight">Tech</div><div class="info-text">Bitsy</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 May 26 → Jun 4, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/gola-te-hice-una-cosa" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-rats" data-group="2025" data-tags="zine" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-rats')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/rats_th.webp" alt="Rats zine" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Rats and BDSM Autism inspired this zine</div>
+            <div class="card-meta"><span class="badge b-genre">Zine</span><span class="badge b-done">Done ✓</span></div>
+            <span class="card-dates-inline">📅 Apr 15, 2025 (1 day)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-rats"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/rats_th.webp" alt="" onerror="hideBodyCarousel('bc-rats')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A one-day mini zine about art changing my brain chemistry, plus a mini game.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Writing, design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Apr 15, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/rats-and-bdsm-autism-inspired-this-zine" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-echardemenos" data-group="2025" data-tags="jam" data-engines="eng-godot" data-itch-id="12683964">
+        <div class="card-header" onclick="toggleCard('card-echardemenos')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/echar_de_menos_th.png" alt="Echar de menos" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Echar de menos <span style="color:#b3ffcc;font-size:0.75em;">🥇</span></div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-genre">Experimental</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Jan 24 → 26, 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-echardemenos"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/echar_de_menos_s1.webp" alt="" onerror="hideBodyCarousel('bc-echardemenos')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/echar_de_menos_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/echar_de_menos_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-echardemenos',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-echardemenos',1)">❯</button><span class="body-carousel-counter" id="bc-echardemenos-counter">1 / 3</span></div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🎵 A playable song: the music is the interface, your choices shape the story of a recently deceased witch.</li>
+            <li>🌿 Short and poetic, and your choices change how the witch's story ends.</li>
+            <li>🏆 Triple winner at GGJ Granada 2025 out of ~30 teams: Best Narrative, Best Music, Best Creativity &amp; Innovation.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>💻 <strong>Lead Programmer:</strong> Core systems, music-driven interaction, team coordination.</li>
+            <li>👥 Team of 5 with musicians, writers and visual artists.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Godot · 48h jam</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 24 → 26, 2025 (2 days)</span><a class="card-link" href="https://3dgoblindev.itch.io/echar-de-menos" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-sisyphus" data-group="2025" data-tags="small-game" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-sisyphus')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/sisyphus_th.gif" alt="Sisyphus" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Sisyphus is Happy</div>
+            <div class="card-meta"><span class="badge b-genre">Experimental</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 Jan 11 → 12, 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-sisyphus"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/sisyphus_th.gif" alt="" onerror="hideBodyCarousel('bc-sisyphus')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">One must imagine Sisyphus happy. Here you don't have to: press Space and he smiles. Made in a single day. Featured in Indiepocalypse Issue #64.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, development and art.</div><div class="info-label highlight">Tech</div><div class="info-text">Godot</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 11 → 12, 2025 (1 day)</span><a class="card-link" href="https://3dgoblindev.itch.io/imagine-me-happy" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-letsmake" data-group="2025" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-letsmake')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/monster_th.gif" alt="Let's Make a Monster" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Let's Make a Monster</div>
+            <div class="card-meta"><span class="badge b-genre">PnP Tool</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Jan 30, 2025 (1 day)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-letsmake"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/monster_th.gif" alt="" onerror="hideBodyCarousel('bc-letsmake')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">Roll a d6 and build a monster with your friends. Abominations welcome.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Game and graphic design.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 30, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/lets-make-a-monster" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-correvuelan" data-group="2025" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-correvuelan')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/correvuelan_th.png" alt="Corre que vuelan" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Corre que vuelan</div>
+            <div class="card-meta"><span class="badge b-genre">Card Game</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Jan 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-correvuelan"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/correvuelan_th.png" alt="" onerror="hideBodyCarousel('bc-correvuelan')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A quick PnP card game about scrambling to get MálagaJam tickets before they run out.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Game design and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 22, 2025 (1 day)</span><a class="card-link" href="https://3dgoblindev.itch.io/corre-que-vuelan" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-mycelium-mini" data-group="2025" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-mycelium-mini')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/mycelium_mini_th.webp" alt="Mycelium Mini" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Mycelium Heaven Mini Puzzle Book</div>
+            <div class="card-meta"><span class="badge b-genre">Puzzle</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Jan → Feb 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-mini"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/mycelium_mini_s1.webp" alt="" onerror="hideBodyCarousel('bc-mini')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_mini_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/mycelium_mini_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-mini',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-mini',1)">❯</button><span class="body-carousel-counter" id="bc-mini-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text">A printable mini puzzle book in the Mycelium Heaven universe.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Puzzle and graphic design.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 1 → Feb 28, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/mycelium-heaven-mini-puzzle-book" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-paramama" data-group="2025" data-tags="small-game" data-engines="eng-bitsy" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-paramama')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/paramama_th.png" alt="Para Mamá" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Para Mamá</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Bitsy</span></div>
+            <span class="card-dates-inline">📅 Dec 2024 → Jan 2025</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-paramama"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/paramama_th.png" alt="" onerror="hideBodyCarousel('bc-paramama')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A small narrative game made as a gift for my mom.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Bitsy</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Dec 28, 2024 → Jan 2, 2025</span><a class="card-link" href="https://3dgoblindev.itch.io/reyes-mami" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <!-- ▸ 2024 -->
+      <div class="year-divider" data-group="2024">▸ 2024</div>
+
+      <div class="game-card" id="card-partyden" data-group="2024" data-tags="small-game" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-partyden')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/partyden_th.png" alt="Party at the Den" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Party at the Den</div>
+            <div class="card-meta"><span class="badge b-genre">TTRPG</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Oct 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-partyden"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/partyden_th.png" alt="" onerror="hideBodyCarousel('bc-partyden')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A tiny 2 player TTRPG about throwing a Halloween party in a cozy den.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Game design and writing.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Oct 1 → 30, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/party-at-the-den" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-toham" data-group="2024" data-tags="small-game" data-engines="eng-bitsy" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-toham')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/toham_th.gif" alt="To Ham" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">To Ham</div>
+            <div class="card-meta"><span class="badge b-genre">Bitsy</span><span class="badge b-genre">Experimental</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Bitsy</span></div>
+            <span class="card-dates-inline">📅 Jul 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-toham"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/toham_s1.png" alt="" onerror="hideBodyCarousel('bc-toham')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A small Bitsy game I made because I was sad when my frog died. Featured in Indiepocalypse Issue #64.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, writing and pixel art.</div><div class="info-label highlight">Tech</div><div class="info-text">Bitsy</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 28 → Jul 29, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/to-ham" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+
+
+      <div class="game-card" id="card-bugparty" data-group="2024" data-tags="small-game" data-engines="eng-bitsy" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-bugparty')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/bugparty_th.gif" alt="Bug Party" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Bug Party</div>
+            <div class="card-meta"><span class="badge b-genre">Bitsy</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Bitsy</span></div>
+            <span class="card-dates-inline">📅 Jun 1, 2024 (1 day)</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-bugparty"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/bugparty_s1.webp" alt="" onerror="hideBodyCarousel('bc-bugparty')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A one-day Bitsy game. The bugs are having a party and you're invited.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, writing and pixel art.</div><div class="info-label highlight">Tech</div><div class="info-text">Bitsy · 1 day</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jun 1, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/bug-party" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+      
+            <div class="game-card" id="card-bugssemester" data-group="2024" data-tags="small-game" data-engines="eng-bitsy" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-bugssemester')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/bugs_semester_th.webp" alt="Bugs This Semester" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Bugs This Semester</div>
+            <div class="card-meta"><span class="badge b-genre">Bitsy</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Bitsy</span></div>
+            <span class="card-dates-inline">📅 May 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-bugssemester"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/bugs_semester_s1.webp" alt="" onerror="hideBodyCarousel('bc-bugssemester')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A collection of bugs that have been with me this semester — drawn in class or found in the street. Pick up a rock to reveal a little buddy.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, writing and pixel art.</div><div class="info-label highlight">Tech</div><div class="info-text">Bitsy</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 May 15, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/bugs-this-semester" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-dumbgoblin" data-group="2024" data-tags="small-game" data-engines="eng-godot" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-dumbgoblin')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/goblin_th.png" alt="Dumb Goblin DS" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Dumb Goblin DS</div>
+            <div class="card-meta"><span class="badge b-genre">Dating Sim</span><span class="badge b-genre">Experimental</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Godot</span></div>
+            <span class="card-dates-inline">📅 May 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-goblin"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/goblin_s1.webp" alt="" onerror="hideBodyCarousel('bc-goblin')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/goblin_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/goblin_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-goblin',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-goblin',1)">❯</button><span class="body-carousel-counter" id="bc-goblin-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text"><ul>
+            <li>💚 Experimental dating sim starring a cast of goblins doing their absolute best at romance.</li>
+            <li>🪨 Core mechanic: paint a rock to gift to your chosen lover. The painting mini-game IS the confession.</li>
+            <li>🎨 Very silly, but sweeter than it has any right to be.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>💻 <strong>Code:</strong> All gameplay systems, painting mechanic, dialogue flow.</li>
+            <li>🧩 <strong>Narrative Design:</strong> Characters, branching dialogue and endings.</li><li>🎨 Art by MolluarDawson.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Godot · ~48h (plus some touch-ups after)</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 May 10 → 20, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/dumb-goblin-ds" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-onetentacles" data-group="2024" data-tags="pnp" data-engines="eng-tabletop" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-onetentacles')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/tentacles_th.png" alt="One with Tentacles" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">The One with Tentacles</div>
+            <div class="card-meta"><span class="badge b-genre">Board Game</span><span class="badge b-scope">Print &amp; Play</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Tabletop</span></div>
+            <span class="card-dates-inline">📅 Mar 22 → 23, 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-onetentacles"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/tentacles_th.png" alt="" onerror="hideBodyCarousel('bc-onetentacles')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A 2 player strategy PnP board game made in 2 days.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design, art and layout.</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Mar 22 → 23, 2024</span><a class="card-link" href="https://3dgoblindev.itch.io/the-one-with-tentacles" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-hoppity" data-group="2024" data-tags="jam" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-hoppity')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/hoppity_th.png" alt="Hoppity Jesters" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Hoppity Jesters</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-genre">Multiplayer</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Jan 26 → 28, 2024</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-hoppity"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/hoppity_s1.webp" alt="" onerror="hideBodyCarousel('bc-hoppity')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/hoppity_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/hoppity_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-hoppity',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-hoppity',1)">❯</button><span class="body-carousel-counter" id="bc-hoppity-counter">1 / 3</span></div>
+          <div class="info-label">About</div><div class="info-text"><ul>
+            <li>🐸 Local co-op for two on one controller: two frog jesters play instruments to make the king toad laugh.</li>
+            <li>🎮 Sharing one controller means coordination (or chaos), depending on your partner.</li>
+            <li>👑 The king's patience is finite. Fail to entertain and it's off with your heads.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎨 <strong>3D &amp; Tech Art:</strong> Character models, rigs, environments and visual polish.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Unity · 48h jam</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jan 26 → 28, 2024</span><a class="card-link" href="https://papri.itch.io/froggyjesters" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <!-- ▸ 2023 -->
+      <div class="year-divider" data-group="2023">▸ 2023</div>
+
+      <div class="game-card" id="card-happyseal" data-group="2023" data-tags="full-release" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-happyseal')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/happy_seal_th.webp" alt="Happy Seal" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Happy Seal</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Full Release</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unreal Engine</span></div>
+            <span class="card-dates-inline">📅 Feb 2021 → Mar 2023</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-happyseal">
+          <div class="body-carousel-inner">
+          <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/happy_seal_s3.webp" alt="" onerror="hideBodyCarousel('bc-happyseal')"></div>
+          <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/happy_seal_s2-gif.webp" alt=""></div>
+          <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/happy_seal_s1.webp" alt=""></div>
+          <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/happy_seal_s2-png.webp" alt=""></div>
+
+          </div>
+          <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-happyseal',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-happyseal',1)">❯</button><span class="body-carousel-counter" id="bc-happyseal-counter">1 / 4</span></div>
+          <div class="info-label">About</div>
+          <div class="info-text">
+            <ul>
+              <li>🦭 Score-attack arcade: slingshot a plump seal through icy tundras, tropical islands and pirate coves.</li>
+              <li>🐟 Eat fish, dodge obstacles, chain combos.</li>
+              <li>🌎 Several worlds, each with its own twist.</li>
+              <li>🔁 Medals, power-ups and hats to unlock, plus a final puzzle level.</li>
+            </ul>
+          </div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div>
+          <div class="info-text"><ul>
+            <li>🎮 <strong>Game Design:</strong> Full systems design, level layout and progression.</li>
+            <li>💻 <strong>Code:</strong> Core gameplay loop, physics slingshot mechanic, UI.</li>
+            <li>🎨 <strong>Art:</strong> Most 2D and 3D assets, animation, VFX (plus some CC models from Sketchfab).</li>
+          </ul></div>
+          <div class="info-label highlight">Tech</div><div class="info-text"><ul>
+            <li>⚙️ Unreal Engine 4 · ~2 years of solo development.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Feb 9, 2021 → Mar 31, 2023</span><a class="card-link" href="https://3dgoblindev.itch.io/happy-seal" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-sowin" data-group="2023" data-tags="jam" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-sowin')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/sown_goblin_th.png" alt="Sowin Goblin" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Sowin' Goblin</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-genre">Multiplayer</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Feb 3 → 5, 2023</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-sowin"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/sowin_s1.webp" alt="" onerror="hideBodyCarousel('bc-goblin')"></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/sowin_s2.webp" alt=""></div><div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/sowin_s3.webp" alt=""></div></div><button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-sowin',-1)">❮</button><button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-sowin',1)">❯</button><span class="body-carousel-counter" id="bc-goblin-sowin">1 / 3</span>
+          </div>
+        
+          <div class="info-label">About</div><div class="info-text"><ul>
+            <li>🌱 Local multiplayer: goblins compete to sow the most chaos across a shared farm-turned-battlefield.</li>
+            <li>💥 Plant and grow your crops to gain points. Stomp on the enemy plants to claim their crops.</li>
+            <li>🧑‍🤝‍🧑 Best experienced with 3–4 people on the same couch.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎨 <strong>3D &amp; Tech Art:</strong> Character models, environments and visual integration.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Unity · 48h jam</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Feb 3 → 5, 2023</span><a class="card-link" href="https://papri.itch.io/sowin-goblin" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+
+      <!-- ▸ Earlier -->
+      <div class="year-divider" data-group="earlier">▸ earlier work</div>
+
+      <div class="game-card" id="card-newspapers" data-group="earlier" data-tags="jam" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-newspapers')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/newspapers_th.png" alt="NewsPapers, Please" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">NewsPapers, Please</div>
+            <div class="card-meta"><span class="badge b-genre">Narrative</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Jul 28 → 31, 2022</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-newspapers"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/newspapers_s1.webp" alt="" onerror="hideBodyCarousel('bc-newspapers')"></div></div></div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>📰 Papers Please-inspired jam game: decide which news stories to publish, knowing some are fake.</li>
+            <li>🔀 Multiple endings shaped by your editorial choices over the course of a working day.</li>
+            <li>🎖️ Special mention for Best Female Representation by Femdevs at MálagaJam Weekend 14.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text"><ul>
+            <li>🎨 <strong>Graphic Design &amp; Tech Art:</strong> UI, layout and visual identity of the game.</li>
+          </ul></div><div class="info-label highlight">Tech</div><div class="info-text">Unity · MálagaJam Weekend 14 (~3 days)</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 28 → 31, 2022</span><a class="card-link" href="https://postigon.itch.io/news-papers-please" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+
+      <div class="game-card" id="card-kunimiri" data-group="earlier" data-tags="full-release" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-kunimiri')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/kunimiri_th.webp" alt="Kunimiri" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Kunimiri</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-genre">Multiplayer</span><span class="badge b-scope">Full Release</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unreal Engine</span></div>
+            <span class="card-dates-inline">📅 Sep 2019 → Nov 2020</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-kunimiri">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/kunimiri_s1.webp" alt="Kunimiri screenshot 1" onerror="hideBodyCarousel('bc-kunimiri')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/kunimiri_s2.webp" alt="Kunimiri screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/kunimiri_s3.webp" alt="Kunimiri screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-kunimiri',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-kunimiri',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-kunimiri-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🪨 Local multiplayer: goblins take turns launching giant boulders at each other.</li>
+            <li>🏰 Build your base to protect your king while lobbing projectiles at the enemy.</li>
+            <li>🎯 Sabotage enemy boulders by sticking chickens and nails to them.</li>
+            <li>👑 First to destroy the enemy king wins.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div>
+          <div class="info-text"><ul>
+            <li>🎮 <strong>Game Design:</strong> Full mechanics and level design.</li>
+            <li>💻 <strong>Code:</strong> Core gameplay systems, physics interactions, UI.</li>
+            <li>🎨 <strong>Art:</strong> All 3D models, environments and animations.</li>
+          </ul></div>
+          <div class="info-label highlight">Tech</div><div class="info-text"><ul>
+            <li>⚙️ Unreal Engine 4 · ~14 months of solo development.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Sep 30, 2019 → Nov 10, 2020</span><a class="card-link" href="https://gamejolt.com/games/kunimiri/504237" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-pizzabot" data-group="earlier" data-tags="full-release" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-pizzabot')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/pizzabot_th.png" alt="Pizzabot" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Pizzabot</div>
+            <div class="card-meta"><span class="badge b-genre">Platformer</span><span class="badge b-genre">Puzzle</span><span class="badge b-scope">Full Release</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unreal Engine</span></div>
+            <span class="card-dates-inline">📅 Nov 2016 → Oct 2018</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-pizzabot">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/pizzabot_s1.webp" alt="Pizzabot screenshot 1" onerror="hideBodyCarousel('bc-pizzabot')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/pizzabot_s2.webp" alt="Pizzabot screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/pizzabot_s3.webp" alt="Pizzabot screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-pizzabot',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-pizzabot',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-pizzabot-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div>
+          <div class="info-text"><ul>
+            <li>🍕 Platformer-puzzle hybrid: navigate a delivery robot through obstacle-filled levels to get the pizza there on time.</li>
+            <li>🤖 Sprint and jetpack your way through the city (and sometimes shoot pizzas through windows).</li>
+            <li>📦 Multiple worlds with progressively harder puzzle layouts.</li>
+            <li>⭐ One of my first full releases. ~2 years of solo development from prototype to published game.</li>
+          </ul></div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div>
+          <div class="info-text"><ul>
+            <li>🎮 <strong>Game Design:</strong> All levels, mechanics and progression design.</li>
+            <li>💻 <strong>Code:</strong> Full gameplay systems in Unreal Engine.</li>
+            <li>🎨 <strong>Art:</strong> All 3D models, environments and UI.</li>
+          </ul></div>
+          <div class="info-label highlight">Tech</div><div class="info-text"><ul>
+            <li>⚙️ Unreal Engine 4 · ~2 years of solo development.</li>
+          </ul></div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Nov 24, 2016 → Oct 29, 2018</span><a class="card-link" href="https://3dgoblindev.itch.io/pizzabot" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-shootingstar" data-group="earlier" data-tags="jam" data-engines="eng-unreal" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-shootingstar')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/shooting_th.png" alt="Shooting Star" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Shooting Star: No Return</div>
+            <div class="card-meta"><span class="badge b-genre">Space Shooter</span><span class="badge b-scope">Jam Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unreal Engine</span></div>
+            <span class="card-dates-inline">📅 Jul 10 → 12, 2020</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-shootingstar">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/shooting_s1.webp" alt="Shooting Star screenshot 1" onerror="hideBodyCarousel('bc-shootingstar')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/shooting_s2.webp" alt="Shooting Star screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/shooting_s3.webp" alt="Shooting Star screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-shootingstar',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-shootingstar',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-shootingstar-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div><div class="info-text">A jam space shooter about a spaceship with a tendency to break down.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Unreal Engine · 2 days</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jul 10 → 12, 2020</span><a class="card-link" href="https://3dgoblindev.itch.io/shooting-star" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-platoswinged" data-group="earlier" data-tags="small-game" data-engines="eng-construct" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-platoswinged')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/plato_th.png" alt="Plato's Winged Chariot" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Plato's Winged Chariot</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Construct</span></div>
+            <span class="card-dates-inline">📅 Sep 12 → 17, 2019</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-platoswinged"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/plato_s1.webp" alt="" onerror="hideBodyCarousel('bc-platoswinged')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">An arcade game inspired by Plato's chariot myth of the soul.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Construct</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Sep 12 → 17, 2019</span><a class="card-link" href="https://gamejolt.com/games/PlatoChariot/442086" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-bussurfer" data-group="earlier" data-tags="small-game" data-engines="eng-construct" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-bussurfer')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/bus_th.webp" alt="Bus Surfer" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Bus Surfer</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Construct</span></div>
+            <span class="card-dates-inline">📅 May 2018</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-bussurfer"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/bus_th.webp" alt="" onerror="hideBodyCarousel('bc-bussurfer')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">Arcade about dodging grandmas in a bus.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Construct</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 May 18 → 25, 2018</span><a class="card-link" href="https://gamejolt.com/games/Bus_Surfer-Game/342224" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-bottomfly" data-group="earlier" data-tags="small-game" data-engines="eng-construct" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-bottomfly')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/bottomfly_th.webp" alt="Bottomfly" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Bottomfly</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Construct</span></div>
+            <span class="card-dates-inline">📅 Apr → Nov 2016</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-bottomfly"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/bottomfly_th.webp" alt="" onerror="hideBodyCarousel('bc-bottomfly')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">A small 2016 arcade game. Fly down. Don't stop. See how far you can go.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Construct</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Apr 1 → Nov 23, 2016</span><a class="card-link" href="https://gamejolt.com/games/bottomfly/211547" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-callbaby" data-group="earlier" data-tags="small-game" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-callbaby')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/baby_chulu_th.webp" alt="Baby Cthulhu" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">The Call of Baby Cthulhu</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 Apr → Jun 2016</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-callbaby"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/baby_chulu_s1.webp" alt="" onerror="hideBodyCarousel('bc-callbaby')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">Baby Cthulhu is calling. An early arcade experiment with cosmic horror aesthetics.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Unity</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Apr 1 → Jun 25, 2016</span><a class="card-link" href="https://gamejolt.com/games/the-call-of-baby-cthulhu/159745" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-godsandbox" data-group="earlier" data-tags="small-game" data-engines="eng-construct" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-godsandbox')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/sandbox_th.webp" alt="God of Sandbox" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">The God of Sandbox's Adventure</div>
+            <div class="card-meta"><span class="badge b-genre">Puzzle</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Construct</span></div>
+            <span class="card-dates-inline">📅 Jun → Jul 2016</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-godsandbox">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/sandbox_s1.webp" alt="God of Sandbox screenshot 1" onerror="hideBodyCarousel('bc-godsandbox')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/sandbox_s2.webp" alt="God of Sandbox screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/sandbox_s3.webp" alt="God of Sandbox screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-godsandbox',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-godsandbox',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-godsandbox-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div><div class="info-text">A 2016 puzzle adventure. You are the god of a sandbox and use elemental powers to solve situations. Inspired by Scribblenauts.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Construct</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jun 25 → Jul 4, 2016</span><a class="card-link" href="https://gamejolt.com/games/the-god-of-sandbox-s-adventure/161793" target="_blank">→ GameJolt</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-destroyearth" data-group="earlier" data-tags="small-game" data-engines="eng-construct" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-destroyearth')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/destroy_th.png" alt="Destroy the Earth" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Destroy the Earth like a Boss</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Construct</span></div>
+            <span class="card-dates-inline">📅 Jun 2014 → Sep 2015</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-destroyearth"><div class="body-carousel-inner"><div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/destroy_s1.jpg" alt="" onerror="hideBodyCarousel('bc-destroyearth')"></div></div></div>
+          <div class="info-label">About</div><div class="info-text">Arcade game where ancient gods play football with the earth.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and development.</div><div class="info-label highlight">Tech</div><div class="info-text">Construct</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 Jun 1, 2014 → Sep 2, 2015</span><a class="card-link" href="https://3dgoblindev.itch.io/destroy-the-earth-like-a-boss" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+      <div class="game-card" id="card-crazycar" data-group="earlier" data-tags="small-game" data-engines="eng-unity" data-itch-id="">
+        <div class="card-header" onclick="toggleCard('card-crazycar')">
+          <div class="card-media-col"><img loading="lazy" class="card-thumb-header" src="Images/portfolio/crazy_car_th.webp" alt="Crazy Car" onerror="this.style.display='none'"></div>
+          <div class="card-info-col">
+            <div class="card-name">Crazy Car</div>
+            <div class="card-meta"><span class="badge b-genre">Arcade</span><span class="badge b-genre">Driving</span><span class="badge b-scope">Small Game</span><span class="badge b-done">Done ✓</span><span class="badge b-engine">Unity</span></div>
+            <span class="card-dates-inline">📅 2015</span>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="body-carousel" id="bc-crazycar">
+            <div class="body-carousel-inner">
+              <div class="body-carousel-slide active"><img loading="lazy" src="Images/portfolio/crazy_car_s1.jpg" alt="Crazy Car screenshot 1" onerror="hideBodyCarousel('bc-crazycar')"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/crazy_car_s2.jpg" alt="Crazy Car screenshot 2"></div>
+              <div class="body-carousel-slide"><img loading="lazy" src="Images/portfolio/crazy_car_s3.jpg" alt="Crazy Car screenshot 3"></div>
+            </div>
+            <button class="body-carousel-btn body-carousel-prev" onclick="bodyCarousel('bc-crazycar',-1)">❮</button>
+            <button class="body-carousel-btn body-carousel-next" onclick="bodyCarousel('bc-crazycar',1)">❯</button>
+            <span class="body-carousel-counter" id="bc-crazycar-counter">1 / 3</span>
+          </div>
+          <div class="info-label">About</div><div class="info-text">Where it all started. A 2015 driving arcade where you race a baby, destroy eggs, among other things.</div>
+          <div class="tech-box"><div class="info-label highlight" style="margin-top:0;">My Role</div><div class="info-text">Design and code. The origin story.</div><div class="info-label highlight">Tech</div><div class="info-text">Unity · 2015</div></div>
+          <div class="card-footer-row"><span class="card-dates">📅 2015</span><a class="card-link" href="https://3dgoblindev.itch.io/crazy-car" target="_blank">→ itch.io</a></div>
+        </div></div>
+      </div>
+
+    </div><!-- /gamesList -->
+  </div><!-- /page -->
+
+  <script>
+    function toggleCard(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+    function bodyCarousel(id, dir) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const slides = c.querySelectorAll('.body-carousel-slide');
+      if (slides.length < 2) return;
+      let cur = 0;
+      slides.forEach((s, i) => { if (s.classList.contains('active')) { cur = i; s.classList.remove('active'); } });
+      let next = cur + dir;
+      if (next < 0) next = slides.length - 1;
+      if (next >= slides.length) next = 0;
+      slides[next].classList.add('active');
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + slides.length;
+    }
+    function hideBodyCarousel(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+    let activeType = 'all';
+    let activeEngine = 'all';
+    function filterGames(value, btn, filterKind) {
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (filterKind === 'type')   activeType   = value;
+      if (filterKind === 'engine') activeEngine = value;
+      applyFilters();
+    }
+    function applyFilters() {
+      const listCards = document.querySelectorAll('#gamesList .game-card');
+      const dividers  = document.querySelectorAll('#gamesList .year-divider');
+      listCards.forEach(card => {
+        const tags    = card.dataset.tags    || '';
+        const engines = card.dataset.engines || '';
+        const typeOk   = activeType   === 'all' || tags.includes(activeType);
+        const engineOk = activeEngine === 'all' || engines.includes(activeEngine);
+        card.style.display = (typeOk && engineOk) ? '' : 'none';
+      });
+      dividers.forEach(div => {
+        let next = div.nextElementSibling, visible = false;
+        while (next && !next.classList.contains('year-divider')) {
+          if (next.style.display !== 'none') visible = true;
+          next = next.nextElementSibling;
+        }
+        div.style.display = visible ? '' : 'none';
+      });
+      const featuredCards = document.querySelectorAll('.featured-grid .game-card');
+      const featuredSection = document.querySelector('.featured-grid');
+      const featuredLabel = featuredSection ? featuredSection.previousElementSibling : null;
+      let anyFeaturedVisible = false;
+      featuredCards.forEach(card => {
+        const tags    = card.dataset.tags    || '';
+        const engines = card.dataset.engines || '';
+        const typeOk   = activeType   === 'all' || tags.includes(activeType);
+        const engineOk = activeEngine === 'all' || engines.includes(activeEngine);
+        const visible  = typeOk && engineOk;
+        card.style.display = visible ? '' : 'none';
+        if (visible) anyFeaturedVisible = true;
+      });
+      if (featuredSection) featuredSection.style.display = anyFeaturedVisible ? '' : 'none';
+      if (featuredLabel && featuredLabel.classList.contains('section-label')) {
+        featuredLabel.style.display = anyFeaturedVisible ? '' : 'none';
+      }
+    }
+    function openFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const card = id && document.getElementById(id);
+      if (card && card.classList.contains('game-card')) {
+        card.classList.add('open');
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    document.addEventListener('DOMContentLoaded', openFromHash);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.body-carousel').forEach(bc => {
+        const slides = bc.querySelectorAll('.body-carousel-slide');
+        if (slides.length <= 1) {
+          bc.querySelectorAll('.body-carousel-btn').forEach(b => b.style.display = 'none');
+          const counter = bc.querySelector('.body-carousel-counter');
+          if (counter) counter.style.display = 'none';
+        }
+      });
+    });
+  </script>
+<script src="portfolio-deck.js"></script>
+</body>
+</html>
